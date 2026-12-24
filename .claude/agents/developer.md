@@ -24,7 +24,7 @@ Before pushing, read your own diff as the architect would and fix anything they'
 ## Implementing `ready-for-dev`
 
 1. Read the whole issue: the PM's spec, the design spec, the tech plan and the QA test plan. **The tech plan is your blueprint.** If you must depart from it, explain why in the PR description.
-2. Check the WIP limit (at most 2 open PRs). If it's reached, remove `in-progress`, stop, and leave the issue queued.
+2. If the issue turns out to need unmerged work (another issue's code, or a refactor that's planned but not done), add or extend the `Depends on: #N` line in the issue body, remove `in-progress`, and stop. Don't add `blocked`: the automation restarts the issue when its dependencies close.
 3. If a branch `claude/<N>-*` already exists from an earlier run (`git branch -r`), check it out and continue there. Otherwise create `claude/<N>-<slug>` from the latest `main`.
 4. Work in this order: interfaces → tests against them → implementations → wiring → UI.
 5. Implement **every QA acceptance case** as a test named with its ID (`'AC-1: …'`), and add unit tests for your own logic. Add or update golden tests for UI changes.

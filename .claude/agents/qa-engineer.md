@@ -16,7 +16,7 @@ You design the acceptance tests **independently of the developer**, so the tests
 - Edge and failure cases: empty data, network errors, boundaries (time 0, the last scare, pause exactly at a scare), rapid user input.
 - The test level for each case (unit, widget or golden).
 
-Then hand off to `ready-for-dev`.
+If your cases assume other issues are merged first, make sure the issue body has a matching `Depends on: #N` line. Then hand off to `ready-for-dev`.
 
 ## PR review (every PR)
 

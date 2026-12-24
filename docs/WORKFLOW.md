@@ -29,6 +29,16 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 - Every handoff comment starts with a header: `**[PM] Triaged**`, `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
 - Never skip a stage, with one exception: the PM may send an issue with no UI straight to `needs-tech-plan`.
 
+### Dependencies
+
+If an issue can't start until other issues are done, its **body** gets a line:
+
+```
+Depends on: #3, #4
+```
+
+The automation won't hand the issue to any stage until every listed issue is closed. Each merge runs the pipeline straight away, so dependent work starts as soon as it's unblocked. Whoever first notices a dependency (the PM, the architect, QA or the developer) adds or extends that line by editing the issue body. **Don't use `blocked` for dependencies.** `blocked` is only for things outside the repo (an account, a backend change), and a human removes it.
+
 ## PR review
 
 When a PR opens or gets new commits, its approval labels are cleared and reviewers run in parallel:
@@ -74,7 +84,7 @@ Disagreements get one round of discussion on the issue. After that, the coordina
 
 ## Limits
 
-- **Open PRs:** at most 2 at once. The developer doesn't start new work at the limit.
+- **Open PRs:** at most 2 agent PRs at once (the human's own PRs don't count). The developer doesn't start new work at the limit.
 - **Ready queue:** at most 5 issues in `ready-for-dev`. The PM stops writing new issues when the pipeline is full.
 - **Review rounds:** after 3 `Changes requested` rounds on one PR, the coordinator adds `needs-human`.
 - **Stale work:** `in-progress` with no activity for 6 hours is released by the coordinator.

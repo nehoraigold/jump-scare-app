@@ -1,0 +1,20 @@
+name: Agent on merge
+
+# A merged PR can free a WIP slot and close issues that others depend on,
+# so run the pipeline right away instead of waiting for its schedule.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  actions: write
+
+jobs:
+  run-pipeline:
+    if: github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
