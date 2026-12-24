@@ -1,0 +1,10 @@
+name: Set up Flutter
+description: Installs the pinned Flutter version used by every workflow. Bump it here only.
+runs:
+  using: composite
+  steps:
+    - uses: subosito/flutter-action@v2
+      with:
+        flutter-version: 3.50.4
+        channel: stable
+        cache: true
