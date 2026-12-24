@@ -1,6 +1,6 @@
 name: Agent pipeline
 
-# Moves issues through needs-design → needs-tech-plan → needs-test-plan → ready-for-dev → PR.
+# Moves issues through needs-triage → needs-design → needs-tech-plan → needs-test-plan → ready-for-dev → PR.
 # Label events give a fast path. The schedule is a safety net that picks up anything the events missed.
 
 on:
@@ -20,6 +20,16 @@ permissions:
   actions: read
 
 jobs:
+  triage:
+    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-triage')
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: product-manager
+      queue_label: needs-triage
+      setup_flutter: false
+      task: Triage the issue above (stage needs-triage), then hand off.
+
   design:
     if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-design')
     uses: ./.github/workflows/agent.yml

@@ -5,16 +5,20 @@ Owner: **coordinator**. Agents coordinate only through GitHub issues, PRs and la
 ## Issue pipeline
 
 ```
-(PM writes issue) ─▶ needs-design ─▶ needs-tech-plan ─▶ needs-test-plan ─▶ ready-for-dev ─▶ PR
-                     (skip if no UI)
+needs-triage ─▶ needs-design ─▶ needs-tech-plan ─▶ needs-test-plan ─▶ ready-for-dev ─▶ PR
+(owner's rough   (skip if no UI)
+ issues)
 ```
 
 | Label | Who acts | Output (as an issue comment) | Then |
 |---|---|---|---|
+| `needs-triage` | product-manager | The issue rewritten as a spec, with a priority; the owner's original text kept | → first stage that applies |
 | `needs-design` | designer | UX flow, states (loading/empty/error), layout, tokens used | → `needs-tech-plan` |
 | `needs-tech-plan` | architect | Interfaces to add or change, files touched, layer placement, risks | → `needs-test-plan` |
 | `needs-test-plan` | qa-engineer | Numbered acceptance test cases (Given/When/Then) | → `ready-for-dev` |
 | `ready-for-dev` | developer | A PR that says `Closes #N` | label removed when the PR opens |
+
+The owner files rough issues with `/open-issue` (or the GitHub issue templates), which adds `needs-triage`. Ideas go to `docs/IDEAS.md` with `/add-idea`.
 
 Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix goes straight to `ready-for-dev`. Anything that touches design or structure goes to `needs-tech-plan`.
 
@@ -22,7 +26,7 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 
 - The automation adds `in-progress` when an agent picks up an issue. An agent never picks up an issue labeled `in-progress`, `needs-human` or `blocked`.
 - To hand off, **first** remove your stage label and `in-progress`, **then** add the next stage label, as two separate commands.
-- Every handoff comment starts with a header: `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
+- Every handoff comment starts with a header: `**[PM] Triaged**`, `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
 - Never skip a stage, with one exception: the PM may send an issue with no UI straight to `needs-tech-plan`.
 
 ## PR review
