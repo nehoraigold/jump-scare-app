@@ -2,7 +2,7 @@
 import "package:flutter/material.dart";
 
 import "package:jump_scare_app/components/movie_tile.dart";
-import "package:jump_scare_app/model/movie.dart";
+import "package:jump_scare_app/domain/movie.dart";
 
 class MoviesScreen extends StatefulWidget {
   final List<Movie> allMovies;
