@@ -26,7 +26,7 @@ class PlaybackComponent extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withOpacity(0.8),
+                    color: Colors.grey.withValues(alpha: 0.8),
                     spreadRadius: 2,
                     blurRadius: 8,
                     offset: Offset(-3, 3), // changes position of shadow
@@ -47,7 +47,6 @@ class PlaybackComponent extends StatelessWidget {
                   child: IconButton(
                     onPressed: () => appState.toggle(),
                     color: theme.colorScheme.onPrimary,
-                    highlightColor: ,
                     icon: Icon(
                         appState.isPlaying() ? Icons.pause : Icons.play_arrow),
                   ))
