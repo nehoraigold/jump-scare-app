@@ -62,6 +62,17 @@ jobs:
       - name: Test
         run: flutter test --coverage
 
+      # Tools rewrite committed files when they're stale (for example the lockfile's sdks block, which
+      # --enforce-lockfile doesn't check, or Flutter's own migrations). Committed files must already match.
+      - name: Check that tools left committed files unchanged
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "::error::A tool changed or created files. Commit what the tools generate:"
+            git status --short
+            git diff
+            exit 1
+          fi
+
       - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v4
