@@ -47,7 +47,7 @@ When an issue needs a platform change:
 1. The architect's tech plan marks which part is platform work.
 2. The developer does everything else as usual. It pushes the branch, posts the platform change as a patch in an issue comment, removes `in-progress`, and adds `needs-platform`. It doesn't open the PR.
 3. The platform engineer applies the patch to the developer's branch, opens the PR from the owner's account with the `platform` label, removes `needs-platform`, and handles any review feedback on that PR.
-4. QA and the architect review platform PRs as usual. The developer never works on them.
+4. QA and the architect review platform PRs as usual, and the developer never works on them. **Exception:** when a platform PR changes a workflow, `claude-code-action` refuses to run until that workflow is on `main`. The review jobs then pass without reviewing anything, so the owner is the only reviewer. The platform engineer says so in the PR description.
 
 ## PR review
 
