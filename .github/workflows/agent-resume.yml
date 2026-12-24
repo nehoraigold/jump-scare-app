@@ -1,0 +1,28 @@
+name: Agent resume
+
+# When the owner replies to an issue labeled needs-human, clears the escalation and runs the pipeline,
+# so the reply alone resumes the work.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  resume:
+    if: github.actor == github.repository_owner && contains(github.event.issue.labels.*.name, 'needs-human')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Clear escalation
+        run: gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label "needs-human,in-progress"
+
+      - name: Run the pipeline
+        if: ${{ !github.event.issue.pull_request }}
+        run: gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
