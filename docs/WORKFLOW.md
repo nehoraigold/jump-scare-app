@@ -29,6 +29,10 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 - Every handoff comment starts with a header: `**[PM] Triaged**`, `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
 - Never skip a stage, with two exceptions: the PM may send an issue with no UI straight to `needs-tech-plan`, and the architect's dependency sweep sends Flutter and GitHub Actions upgrades straight to `needs-platform` (see "Platform changes").
 
+### Merge conflicts
+
+GitHub doesn't run `pull_request` workflows on a PR that conflicts with `main`, so neither the reviewers nor `changes-requested` can reach it. Instead, after every merge, `agent-on-merge.yml` finds open agent PRs that now conflict and dispatches `agent-fix-conflicts.yml`. In that run, the developer merges `main` into the branch (see "Merge conflicts" in its role file). The owner can also run that workflow by hand, with a PR number.
+
 ### Dependencies
 
 If an issue can't start until other issues are done, its **body** gets a line:
