@@ -68,8 +68,8 @@ Verify as described in your role file, including that every check or test named 
 
 The architect's weekly sweep files these when a newer stable Flutter exists. Work on the branch `platform/<N>-flutter-<X.Y.Z>`, starting from `origin/main`:
 
-1. **Change the version everywhere it's named.** Run `git grep -n "<old version>" -- ':!pubspec.lock'` and replace each hit: the pin in `.github/actions/setup-flutter/action.yml`, `CLAUDE.md` and `docs/TESTING.md`. The tooling test fails if these disagree.
-2. **Regenerate the lockfile and check the code** with the new version: `fvm install X.Y.Z`, then `fvm spawn X.Y.Z pub get` (never `upgrade`: package upgrades are separate issues), `fvm spawn X.Y.Z analyze`, `fvm spawn X.Y.Z test`, and the `dart format` check.
+1. **Follow the bump procedure** under "Toolchain" in `docs/TESTING.md`. It's the single source for which files to change and commit. Run the tools through fvm: `fvm install X.Y.Z`, then `fvm spawn X.Y.Z pub get` (never `upgrade`: package upgrades are separate issues), `analyze` and `test`, plus the `dart format` check. To find every place that names the old version, run `git grep -n "<old version>" -- ':!pubspec.lock'`.
+2. **Check the tree is clean** after running the tools again, the same way CI's last gate checks it (`git status --porcelain`).
 3. **If the new version breaks the code,** don't change Dart code yourself: that's the developer's job, and the developer can't work on platform PRs.
    - File one issue per breaking change with `tech-debt`, the bump issue's priority and `needs-tech-plan`. Include the failing output, and an acceptance criterion that the fix works on both the current pin and X.Y.Z wherever that's possible.
    - Add those issues to the bump issue's `Depends on:` line and comment `**[Platform] Waiting on breaking-change fixes**`.
@@ -89,7 +89,7 @@ gh pr create --head "<branch>" --base main --label platform --title "<title>" --
 ```
 
 - The PR body includes `Closes #N`, a summary, and a **Guardrails** line: either "unchanged" or each guardrail change the owner confirmed.
-- If the PR changes anything under `.github/workflows/`, add a line to the body: **"Agent reviewers can't run on this PR: `claude-code-action` skips PRs that change its workflows until they're on `main`. Please review it yourself."** Their checks will show green without a review.
+- If the PR changes `.github/workflows/agent*.yml` or `.github/workflows/claude*.yml`, add a line to the body: **"Agent reviewers can't run on this PR: `claude-code-action` skips PRs that change the workflows its job runs until they're on `main`. Please review it yourself."** Their checks will show green without a review. Changes to other workflows, such as `ci.yml`, get normal agent reviews.
 - **Don't** add `no-agent-review`: QA and the architect review platform PRs. The `platform` label lets them do that and keeps the developer off the PR.
 - On the issue, remove `needs-platform`, leave `in-progress` until the PR merges, and comment `**[Platform] Applied**` with the PR link.
 
