@@ -38,6 +38,7 @@ void main() {
       expect(source, isNot(contains('package:flutter')), reason: file.path);
       expect(source, isNot(contains('package:jump_scare_app/')),
           reason: file.path);
+      expect(source, isNot(contains("import '../")), reason: file.path);
     }
   });
 }
