@@ -57,11 +57,10 @@ The code predates these rules. The architect turns each item into a `tech-debt` 
 
 1. **Build is broken.** `lib/components/playback_component.dart` has `highlightColor: ,`, a syntax error. **P0.**
 2. `test/widget_test.dart` is the template counter test and cannot pass against this app.
-3. `lib/http/client.dart` hard-codes an ngrok host over plain `http`, exposes a global singleton (`final client`), and ignores non-200 responses.
 4. `AppState` mixes movie selection, the playback clock and haptics (breaks SRP). It depends on the concrete `Metronome` and `HapticFeedback` (breaks DIP), so it can't be tested. Playback state isn't reset when the movie changes.
-5. Widgets reach a global client and `AppState` directly (`MainScreen` calls `client.getMovies()`).
+5. Widgets reach `AppState` directly.
 6. Duration formatting is duplicated in `jump_scare_tile.dart` and `utils.dart` (breaks DRY).
-7. Dead code: `watch_movie_screen.dart` (entirely commented out), `movie_data_provider.dart` (empty class), the unused `english_words` dependency.
+7. Dead code: `watch_movie_screen.dart` (entirely commented out), the unused `english_words` dependency.
 8. `print` in `main_screen.dart`. `_MoviesScreenState` takes widget data through its constructor instead of `widget.`.
 9. The folder layout doesn't match the layers above yet.
 
@@ -71,3 +70,9 @@ Record each significant decision as `### ADR-NNN: Title` with **Context / Decisi
 
 ### ADR-001: State management with `provider` + `ChangeNotifier`
 **Context:** The app already uses `provider`. **Decision:** Keep it. State holders live in `application/` and receive their dependencies through constructors. **Consequences:** Simple and well known. Revisit if state becomes complex across screens.
+
+### ADR-002: Backend URL is build-time configuration, HTTPS only
+**Context:** The backend host was hard-coded (a temporary ngrok host over plain `http`). **Decision:** The base URL comes from `--dart-define=BACKEND_URL=https://<host>/`. The composition root validates it with `BackendUri.parse`: it must be absolute, use `https`, have a host, and have no query or fragment. A missing or invalid value fails fast at startup with a message naming `BACKEND_URL`. **Consequences:** No host is committed, and each build targets its backend explicitly. Local development against an `http://` backend needs a TLS tunnel. Relaxing HTTPS-only needs a new ADR.
+
+### ADR-003: Ports report failures as sealed exception types
+**Context:** Callers must handle every way a port can fail, and the UI must show a distinct message per failure. **Decision:** A port documents one `sealed` exception base (for example `MovieLoadFailure`) and its implementations translate every expected error into a subtype of it. Nothing else may escape, except `Error`s, which are bugs. Dart requires a sealed class's subtypes to live in the same library, so a sealed hierarchy may share one file. This is the only exception to "one public type per file". **Consequences:** `switch` over a failure is checked for exhaustiveness by the compiler, and adding a failure type breaks every switch that must handle it.

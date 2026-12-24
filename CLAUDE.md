@@ -13,7 +13,7 @@ flutter analyze                      # CI fails on any warning
 flutter test                         # all tests
 flutter test --coverage              # writes coverage/lcov.info
 flutter test --update-goldens        # only when a UI change is intended and approved
-flutter run -d chrome                # run the web build locally
+flutter run -d chrome --dart-define=BACKEND_URL=https://<host>/   # run the web build locally (HTTPS backend required)
 ```
 
 Before you push, run format, analyze and test, and make sure all three pass. A red CI run is never "someone else's problem".
