@@ -1,0 +1,44 @@
+# Testing
+
+Owner: **qa-engineer**.
+
+## Strategy
+
+| Level | What it covers | Location | Tools |
+|---|---|---|---|
+| Unit | Domain rules, parsing, state holders (with fake clock and haptics) | `test/domain`, `test/data`, `test/application` | `flutter_test` |
+| Widget | A screen or component reacting to state and user input | `test/ui` | `flutter_test` |
+| Golden | The visual appearance of every screen and component state | `test/ui/**/goldens` | `matchesGoldenFile` |
+| Integration | Critical end-to-end flows (pick a movie → watch → haptic fires) | `integration_test/` | `integration_test` (later) |
+
+Rules:
+- **Test behavior, not implementation.** Assert on outcomes through public interfaces.
+- **Use fakes, not mocks.** Hand-written fakes implement the domain interfaces. They are reused across tests, live in `test/fakes/`, and follow the same code standards as `lib/`.
+- **No real time, network or platform calls in tests.** Inject a fake clock, a fake movie source and fake haptics.
+- Test names state the behavior: `'vibrates when playback reaches a jump scare'`.
+- Every bug fix comes with a test that fails without the fix.
+
+## Acceptance test cases
+
+At the `needs-test-plan` stage, QA writes numbered cases on the issue:
+
+```
+AC-1  Given a movie with a scare at 00:00:05
+      When playback reaches 00:00:05
+      Then a haptic alert fires once
+```
+
+The developer implements each case as a test whose name includes its ID (`'AC-1: ...'`). On review, QA checks that every case exists and passes.
+
+## CI gates (`.github/workflows/ci.yml`)
+
+Every PR and every push to `main` runs:
+1. `dart format --set-exit-if-changed`
+2. `flutter analyze` (no warnings)
+3. `flutter test --coverage`
+
+**Coverage:** no gate yet. Once the build is green, QA adds a gate set at the current coverage and raises it as coverage improves. It never goes down.
+
+## Release (CD)
+
+*Not set up yet.* QA owns the plan. Signing credentials and store uploads stay behind a manual approval step and are never available to agents.

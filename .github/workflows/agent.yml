@@ -1,0 +1,98 @@
+name: Agent
+
+# Reusable: runs one Claude agent in a role defined in .claude/agents/<role>.md.
+# With queue_label set, the workflow first claims an issue from that queue and skips the run if the queue is empty.
+
+on:
+  workflow_call:
+    inputs:
+      role:
+        type: string
+        required: true
+      task:
+        type: string
+        required: true
+      model:
+        type: string
+        default: claude-sonnet-5-5
+      max_turns:
+        type: number
+        default: 40
+      timeout_minutes:
+        type: number
+        default: 30
+      queue_label:
+        type: string
+        default: ""
+      wip_limit:
+        type: string
+        default: ""
+      setup_flutter:
+        type: boolean
+        default: true
+      cancel_in_progress:
+        type: boolean
+        default: false
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout_minutes }}
+    concurrency:
+      group: agent-${{ inputs.role }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: ${{ inputs.cancel_in_progress }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Claim next issue
+        id: claim
+        if: inputs.queue_label != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_LABEL: ${{ inputs.queue_label }}
+          EVENT_ISSUE: ${{ github.event.issue.number }}
+          WIP_LIMIT: ${{ inputs.wip_limit }}
+        run: .github/scripts/claim-next-issue.sh
+
+      - name: Decide whether to run
+        id: gate
+        run: echo "go=${{ inputs.queue_label == '' || steps.claim.outputs.number != '' }}" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        if: steps.gate.outputs.go == 'true' && inputs.setup_flutter
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        if: steps.gate.outputs.go == 'true' && inputs.setup_flutter
+        run: flutter pub get
+
+      - uses: anthropics/claude-code-action@v1
+        if: steps.gate.outputs.go == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            You are the ${{ inputs.role }} agent on an autonomous AI team building ${{ github.repository }}.
+            Before doing anything else, read .claude/agents/${{ inputs.role }}.md and follow it as your role definition,
+            together with CLAUDE.md and docs/WORKFLOW.md. Use the gh CLI for all GitHub operations.
+            ${{ steps.claim.outputs.number && format('ISSUE: #{0}', steps.claim.outputs.number) || '' }}
+
+            TASK: ${{ inputs.task }}
+          claude_args: |
+            --model ${{ inputs.model }}
+            --max-turns ${{ inputs.max_turns }}
+            --permission-mode acceptEdits
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(gh:*),Bash(git:*),Bash(flutter:*),Bash(dart:*),Bash(ls:*),Bash(mkdir:*)"
