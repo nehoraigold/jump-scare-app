@@ -46,6 +46,8 @@ permissions:
 
 jobs:
   run:
+    # Spends the owner's Claude subscription, so only the owner or the agents' own bot may trigger it.
+    if: github.actor == github.repository_owner || github.actor == 'claude[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout_minutes }}
     concurrency:
