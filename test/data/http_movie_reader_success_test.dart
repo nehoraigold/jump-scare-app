@@ -33,6 +33,12 @@ void main() {
     expect(scares.last.time, const Duration(hours: 1, minutes: 5, seconds: 30));
   });
 
+  test('decoded jump scare lists cannot be modified', () async {
+    final movies = await MockBackend.respondingJson(twoMovies).readAll();
+
+    expect(() => movies.first.jumpScares.clear(), throwsUnsupportedError);
+  });
+
   test('AC-9: sends a GET to <base>/movies over https', () async {
     late http.BaseRequest sent;
     final reader = MockBackend.withHandler((request) async {

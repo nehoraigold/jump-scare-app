@@ -29,7 +29,7 @@ abstract final class MovieJsonDecoder {
   static List<JumpScare> _decodeJumpScares(Object? json) => switch (json) {
         null => const [],
         final List<Object?> items =>
-          items.map(JumpScareJsonDecoder.decode).toList(),
+          List.unmodifiable(items.map(JumpScareJsonDecoder.decode)),
         _ => throw const FormatException('"jumpScares" must be a JSON array'),
       };
 }
