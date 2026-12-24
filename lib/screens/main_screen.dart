@@ -8,7 +8,7 @@ import 'package:jump_scare_app/screens/movie_screen.dart';
 import 'package:jump_scare_app/screens/movies_screen.dart';
 
 class MainScreen extends StatefulWidget {
-  MainScreen({super.key});
+  const MainScreen({super.key});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -30,7 +30,7 @@ class _MainScreenState extends State<MainScreen> {
         if (snapshot.hasData) {
           return MoviesScreen(snapshot.requireData);
         } else if (snapshot.hasError) {
-          print(snapshot.error);
+          debugPrint('${snapshot.error}');
           return const Center(child: Text("Connection error!"));
         }
         return const Center(child: Text("Loading movies..."));

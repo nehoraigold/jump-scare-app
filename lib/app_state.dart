@@ -52,7 +52,6 @@ class AppState extends ChangeNotifier {
     sub = metronome.listen(
       (_) {
         _onTick();
-        ;
         notifyListeners();
       },
       onDone: pauseMovie,
