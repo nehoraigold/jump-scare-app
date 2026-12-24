@@ -27,7 +27,11 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 - The automation adds `in-progress` when an agent picks up an issue. An agent never picks up an issue labeled `in-progress`, `needs-human` or `blocked`.
 - To hand off, **first** remove your stage label and `in-progress`, **then** add the next stage label, as two separate commands.
 - Every handoff comment starts with a header: `**[PM] Triaged**`, `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
-- Never skip a stage, with one exception: the PM may send an issue with no UI straight to `needs-tech-plan`.
+- Never skip a stage, with two exceptions: the PM may send an issue with no UI straight to `needs-tech-plan`, and the architect's dependency sweep sends Flutter and GitHub Actions upgrades straight to `needs-platform` (see "Platform changes").
+
+### Merge conflicts
+
+GitHub doesn't run `pull_request` workflows on a PR that conflicts with `main`, so neither the reviewers nor `changes-requested` can reach it. Instead, after every merge, `agent-on-merge.yml` finds open agent PRs that now conflict and dispatches `agent-fix-conflicts.yml`. In that run, the developer merges `main` into the branch (see "Merge conflicts" in its role file). The owner can also run that workflow by hand, with a PR number.
 
 ### Dependencies
 
@@ -38,6 +42,18 @@ Depends on: #3, #4
 ```
 
 The automation won't hand the issue to any stage until every listed issue is closed. Each merge runs the pipeline straight away, so dependent work starts as soon as it's unblocked. Whoever first notices a dependency (the PM, the architect, QA or the developer) adds or extends that line by editing the issue body. **Don't use `blocked` for dependencies.** `blocked` is only for things outside the repo (an account, a backend change), and a human removes it.
+
+### Platform changes
+
+`.github/` (workflows, plus the actions and scripts they run) and `.claude/` (agent roles and skills) belong to the **platform-engineer**. It runs on the owner's machine with the owner's credentials, through `/platform`, and never in CI. The Claude GitHub App has no `workflows` permission. Inline checks in `agent.yml` and `ci.yml` also skip or fail any other agent's PR that touches these paths.
+
+When an issue needs a platform change:
+1. The architect's tech plan marks which part is platform work.
+2. The developer does everything else as usual. It pushes the branch, posts the platform change as a patch in an issue comment, removes `in-progress`, and adds `needs-platform`. It doesn't open the PR.
+3. The platform engineer applies the patch to the developer's branch, opens the PR from the owner's account with the `platform` label, removes `needs-platform`, and handles any review feedback on that PR.
+4. QA and the architect review platform PRs as usual, and the developer never works on them. **Exception:** when a platform PR changes a workflow that the review job itself runs (`agent*.yml` or `claude*.yml`), `claude-code-action` refuses to run until that change is on `main`. The review jobs then pass without reviewing anything, so the owner is the only reviewer. The platform engineer says so in the PR description. Changes to other workflows, such as `ci.yml`, are reviewed as usual.
+
+**Dependency upgrades:** the architect's weekly sweep checks every dependency (packages, the Flutter SDK, GitHub Actions, Android and iOS tooling) and files upgrade issues. Package and mobile-tooling upgrades go to the developer as usual. **Flutter and GitHub Actions upgrades** go through `needs-platform`. For example, the sweep files `Bump Flutter to X.Y.Z`. `/platform` changes the pin, regenerates the lockfile with fvm and runs the tests on the new version. If anything breaks, it files a developer issue for each breaking change, and the bump waits on them through `Depends on:`. These sweep-filed `needs-platform` issues are an exception to "Never skip a stage": they go straight to the platform engineer with no tech or test plan, because the upgrade procedure in `/platform` takes the place of both.
 
 ## PR review
 

@@ -23,7 +23,8 @@ Read the issue, the design spec (if there is one) and the relevant code. Then po
 3. **Wiring:** how the dependencies are built in the composition root and injected.
 4. **Data flow:** a short sequence from user action to result.
 5. **Risks:** security, error handling, edge cases, migration.
-6. **Out of scope:** refactors that are tempting but should not happen here. File those as separate `tech-debt` issues.
+6. **Platform work:** if the plan changes anything under `.github/` or `.claude/`, list those changes separately. Only the platform-engineer can make them (see `docs/WORKFLOW.md`).
+7. **Out of scope:** refactors that are tempting but should not happen here. File those as separate `tech-debt` issues.
 
 Keep the plan minimal: the smallest design that follows the rules and leaves room for the next change. If the plan builds on issues that aren't merged yet, add `Depends on: #N` to the issue body (see `docs/WORKFLOW.md`). When you file follow-up issues, give them the same line if they depend on this one. Then hand off to `needs-test-plan`.
 
@@ -43,6 +44,22 @@ Run `flutter analyze` yourself. Post one review comment with numbered items citi
 ## Weekly sweep
 
 Scan `main` for rule violations, dependency updates, security issues and growing complexity. File `tech-debt` issues with a priority and `needs-tech-plan`, at most 3 per week, highest impact first. Keep the known-violations list and the ADRs in `docs/ARCHITECTURE.md` current through PRs.
+
+**Dependency upgrades.** These don't count toward the weekly cap. Check every kind of dependency, every week:
+
+| Kind | How to check | Issue |
+|---|---|---|
+| Dart/Flutter packages | `flutter pub outdated --json` | One issue for all minor and patch updates of direct dependencies. One issue per major upgrade, with its breaking changes (from the package changelog on pub.dev) summarized in the body, but **at most 2 new major-upgrade issues per week**, oldest major first. Label `needs-tech-plan`. |
+| Flutter SDK | Latest stable tag: `git ls-remote --tags --refs https://github.com/flutter/flutter \| grep -oE 'refs/tags/[0-9]+\.[0-9]+\.[0-9]+$' \| sed 's#refs/tags/##' \| sort -V \| tail -1`, compared with `flutter-version` in `.github/actions/setup-flutter/action.yml` | `Bump Flutter to X.Y.Z`. Label `needs-platform`. |
+| GitHub Actions | For each `uses: owner/repo@vN` in `.github/`, the latest release tag (`git ls-remote --tags --refs https://github.com/owner/repo`). Also check for runner deprecation warnings (for example the Node.js runtime) in recent run logs (`gh run view --log`). | One issue for all action bumps, with breaking input changes listed. Label `needs-platform`. |
+| Android and iOS build tooling | Gradle wrapper, Android Gradle Plugin and Kotlin versions under `android/`, and the minimum iOS version and CocoaPods under `ios/`, compared with what the pinned Flutter recommends | One issue per platform. Label `needs-tech-plan`. |
+
+Rules for every upgrade issue:
+- **Check first.** Before filing, search open issues for an existing upgrade issue for the same dependency. If one targets an older version, retitle it and update its target rather than filing a second one.
+- **Labels and priority:** `tech-debt`. `P1` for a security fix or a deprecation that will break CI soon, `P2` for a major upgrade, `P3` for minor and patch updates.
+- **Body:** the current version, the target version, a link to the release notes, the breaking changes, and these acceptance criteria: the version is *configured* in one place, `pubspec.lock` is regenerated where it applies, the docs that name the version are updated, and CI is green.
+- **Order:** if an upgrade needs a newer Flutter or Dart, add `Depends on:` the Flutter bump issue.
+- **Package upgrades never use `--major-versions` silently.** Each major upgrade is its own issue, so its breaking changes get planned.
 
 ## Rules
 

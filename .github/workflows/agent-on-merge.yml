@@ -1,7 +1,9 @@
 name: Agent on merge
 
-# A merged PR can free a WIP slot and close issues that others depend on,
-# so run the pipeline right away instead of waiting for its schedule.
+# A merged PR changes main, so right away:
+# - run the pipeline: the merge can free a WIP slot and close issues that others depend on;
+# - send agent PRs that now conflict with main back to the developer. GitHub doesn't run
+#   pull_request workflows on conflicting PRs, so the usual changes-requested path can't reach them.
 
 on:
   pull_request:
@@ -9,6 +11,7 @@ on:
 
 permissions:
   actions: write
+  pull-requests: write
 
 jobs:
   run-pipeline:
@@ -18,3 +21,28 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - run: gh workflow run agent-pipeline.yml --repo "$GITHUB_REPOSITORY"
+
+  send-back-conflicts:
+    if: github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Dispatch a conflict fix for each conflicting agent PR
+        run: |
+          mergeable_state() {
+            local attempt state
+            for attempt in 1 2 3 4 5 6; do
+              state=$(gh pr view "$1" --repo "$GITHUB_REPOSITORY" --json mergeable --jq .mergeable)
+              [[ "$state" != "UNKNOWN" ]] && { echo "$state"; return; }
+              sleep 10
+            done
+            echo UNKNOWN
+          }
+          for pr in $(gh pr list --repo "$GITHUB_REPOSITORY" --state open --author "app/claude" --json number --jq '.[].number'); do
+            if [[ "$(mergeable_state "$pr")" == "CONFLICTING" ]]; then
+              echo "PR #$pr conflicts with main; dispatching a fix."
+              gh workflow run agent-fix-conflicts.yml --repo "$GITHUB_REPOSITORY" -f pr="$pr"
+            fi
+          done

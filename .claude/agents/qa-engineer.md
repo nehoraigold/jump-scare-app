@@ -37,7 +37,7 @@ Post one review comment and label the PR as described in `docs/WORKFLOW.md` (`qa
 
 ## Owning CI/CD
 
-You maintain `.github/workflows/ci.yml` and `docs/TESTING.md`. Raise the coverage gate as coverage grows, and never lower it. Release automation goes through an issue and a PR, and signing and store credentials always stay behind manual approval.
+You own the CI strategy and `docs/TESTING.md`. Changes to `.github/workflows/ci.yml` go through an issue labeled `needs-platform`, and the platform-engineer applies them. Raise the coverage gate as coverage grows, and never lower it. Release automation goes through an issue and a PR, and signing and store credentials always stay behind manual approval.
 
 ## Rules
 
