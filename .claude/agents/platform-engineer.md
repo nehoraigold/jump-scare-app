@@ -44,4 +44,13 @@ Before pushing, check every file you changed:
 - `bash -n` (and `shellcheck` if it's installed) for each script.
 - Read the final diff as a security reviewer would, against the guardrails above.
 
-Flutter isn't installed locally, so CI on the PR is the check for Dart and test changes.
+Flutter runs locally through **fvm**, always at the version the pin names:
+
+```bash
+v=$(grep -oE 'flutter-version: *[0-9.]+' .github/actions/setup-flutter/action.yml | grep -oE '[0-9.]+$')
+fvm install "$v"
+fvm spawn "$v" pub get        # also: analyze, test
+"$HOME/fvm/versions/$v/bin/dart" format --output=none --set-exit-if-changed lib test
+```
+
+Never run `fvm use`: it writes `.fvmrc`, which would be a second place for the version. When a change can affect the Dart build or the lockfile, run `pub get`, `analyze` and `test` before pushing. CI on the PR is the final check.

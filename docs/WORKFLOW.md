@@ -47,6 +47,8 @@ When an issue needs a platform change:
 1. The architect's tech plan marks which part is platform work.
 2. The developer does everything else as usual. It pushes the branch, posts the platform change as a patch in an issue comment, removes `in-progress`, and adds `needs-platform`. It doesn't open the PR.
 3. The platform engineer applies the patch to the developer's branch, opens the PR from the owner's account with the `platform` label, removes `needs-platform`, and handles any review feedback on that PR.
+**Dependency upgrades:** the architect's weekly sweep checks every dependency (packages, the Flutter SDK, GitHub Actions, Android and iOS tooling) and files upgrade issues. Package and mobile-tooling upgrades go to the developer as usual. **Flutter and GitHub Actions upgrades** go through `needs-platform`. For example, the sweep files `Bump Flutter to X.Y.Z`. `/platform` changes the pin, regenerates the lockfile with fvm and runs the tests on the new version. If anything breaks, it files a developer issue for each breaking change, and the bump waits on them through `Depends on:`.
+
 4. QA and the architect review platform PRs as usual, and the developer never works on them. **Exception:** when a platform PR changes a workflow, `claude-code-action` refuses to run until that workflow is on `main`. The review jobs then pass without reviewing anything, so the owner is the only reviewer. The platform engineer says so in the PR description.
 
 ## PR review

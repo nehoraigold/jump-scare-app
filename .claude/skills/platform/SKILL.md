@@ -18,7 +18,7 @@ gh issue list --state open --label needs-platform --json number,title
 gh pr list --state open --label platform --label changes-requested --json number,title,headRefName
 ```
 
-If a number was given, handle only that issue or PR. If there's no work, say so in one line and stop. When running on a loop, stay quiet when there's nothing to do.
+Skip any issue whose body has a `Depends on: #N` line naming an issue that's still open. Its turn comes when those close. If a number was given, handle only that issue or PR. If there's no work, say so in one line and stop. When running on a loop, stay quiet when there's nothing to do.
 
 Handle items one at a time, PRs with feedback first, then issues from highest to lowest priority.
 
@@ -45,11 +45,11 @@ git -C "$dir" merge --no-edit origin/main
 
 **Merge, never rebase.** Force-pushing isn't allowed, and the branch may already have a PR. Resolve any conflicts as follows:
 
-- **`pubspec.lock`:** regenerate it, never pick lines by hand, if you can. First resolve any `pubspec.yaml` conflict. Then, if `flutter --version` locally matches the version in `.github/actions/setup-flutter/action.yml`, take `main`'s lockfile and let pub apply the branch's `pubspec.yaml` to it:
+- **`pubspec.lock`:** regenerate it with the pinned Flutter, never pick lines by hand. First resolve any `pubspec.yaml` conflict. Then take `main`'s lockfile and let pub apply the branch's `pubspec.yaml` to it, with `$v` read from the pin as shown in your role file:
   ```bash
-  git -C "$dir" checkout origin/main -- pubspec.lock && (cd "$dir" && flutter pub get)
+  git -C "$dir" checkout origin/main -- pubspec.lock && (cd "$dir" && fvm install "$v" && fvm spawn "$v" pub get)
   ```
-  If Flutter is missing or the version differs, resolve each conflict section by hand:
+  Only if fvm can't install the pinned version, resolve each conflict section by hand:
   - **A package block:** keep it only if `main`'s lockfile has it, or the branch's `pubspec.yaml` deliberately adds a dependency that needs it.
   - **A version line:** take the branch's version when the branch's purpose is aligning the toolchain or SDK. Otherwise take `main`'s.
   - **Check what you dropped:** list the dropped packages and confirm that none of them is in `main`'s lockfile (`git show origin/main:pubspec.lock`).
@@ -63,6 +63,22 @@ git -C "$dir" merge --no-edit origin/main
 - **PR feedback:** fix every blocking item in the latest `Changes requested` comments. Reply to each comment with what changed, then remove `changes-requested`.
 
 Verify as described in your role file, including that every check or test named in the issue's test plan still holds after the merge. Then commit with an imperative message that references the issue (for example `Pin Flutter in CI via shared setup action (#13)`).
+
+### Flutter upgrades (issues titled `Bump Flutter to X.Y.Z`)
+
+The architect's weekly sweep files these when a newer stable Flutter exists. Work on the branch `platform/<N>-flutter-<X.Y.Z>`, starting from `origin/main`:
+
+1. **Change the version everywhere it's named.** Run `git grep -n "<old version>" -- ':!pubspec.lock'` and replace each hit: the pin in `.github/actions/setup-flutter/action.yml`, `CLAUDE.md` and `docs/TESTING.md`. The tooling test fails if these disagree.
+2. **Regenerate the lockfile and check the code** with the new version: `fvm install X.Y.Z`, then `fvm spawn X.Y.Z pub get` (never `upgrade`: package upgrades are separate issues), `fvm spawn X.Y.Z analyze`, `fvm spawn X.Y.Z test`, and the `dart format` check.
+3. **If the new version breaks the code,** don't change Dart code yourself: that's the developer's job, and the developer can't work on platform PRs.
+   - File one issue per breaking change with `tech-debt`, the bump issue's priority and `needs-tech-plan`. Include the failing output, and an acceptance criterion that the fix works on both the current pin and X.Y.Z wherever that's possible.
+   - Add those issues to the bump issue's `Depends on:` line and comment `**[Platform] Waiting on breaking-change fixes**`.
+   - Leave `needs-platform` on the bump issue and stop. It becomes ready again once the fixes merge.
+4. **If everything passes,** open the PR as below. In the body, link the release notes (https://docs.flutter.dev/release/release-notes) and list the packages that moved in the lockfile. This PR changes `.github/actions/`, not a workflow, so QA and the architect can review it.
+
+### GitHub Actions upgrades
+
+Update every `uses:` reference to the new version in one commit, across all of `.github/`. Read each action's release notes for renamed or removed inputs, and adjust them. If the upgrade touches a workflow, the agent reviewers can't run on the PR (see step 5), so list each breaking change you handled in the PR body for the owner.
 
 ## 5. Push and open the PR
 
