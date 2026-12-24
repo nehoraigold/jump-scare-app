@@ -34,7 +34,7 @@ on:
         type: boolean
         default: false
     secrets:
-      ANTHROPIC_API_KEY:
+      CLAUDE_CODE_OAUTH_TOKEN:
         required: true
 
 permissions:
@@ -83,7 +83,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         if: steps.gate.outputs.go == 'true'
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             You are the ${{ inputs.role }} agent on an autonomous AI team building ${{ github.repository }}.
             Before doing anything else, read .claude/agents/${{ inputs.role }}.md and follow it as your role definition,

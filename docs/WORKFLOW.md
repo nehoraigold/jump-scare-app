@@ -35,6 +35,8 @@ When a PR opens or gets new commits, its approval labels are cleared and reviewe
 | architect | `docs/ARCHITECTURE.md` rules, layering, interfaces, security, reliability | every PR |
 | designer | Matches the design spec and `docs/DESIGN.md`, golden images, accessibility | PRs that touch `lib/ui/`, `lib/screens/`, `lib/components/` |
 
+In addition, `claude-code-review.yml` runs `/code-review` and posts inline comments on line-level correctness bugs. The developer treats those like blocking review items, but they carry no approval label. Separately, the human can mention `@claude` in any comment for a one-off question or task (`claude.yml`).
+
 Each reviewer posts **one** comment. The header is `**[Role] Approved**` or `**[Role] Changes requested**`, followed by numbered, actionable items that cite `file:line`. Then the reviewer adds either `<role>-approved` (`qa-approved`, `arch-approved`, `design-approved`) or `changes-requested`.
 
 `changes-requested` sends the PR back to the developer. The developer fixes every item, replies to the review comment listing what changed, pushes, and removes `changes-requested`.
