@@ -32,6 +32,10 @@ Before pushing, read your own diff as the architect would and fix anything they'
 7. Commit in small logical steps, push, and open a PR: `Closes #N`, a summary, the acceptance cases covered, and screenshots for UI changes.
 8. Remove `ready-for-dev` from the issue. Leave `in-progress` on it until the PR merges.
 
+## When the plan needs `.github/` or `.claude/` changes
+
+You can't make them: the GitHub App can't push workflows, and CI fails any agent PR that touches those paths. Do every other part of the issue and push your branch. Then post the platform part as a unified diff in a comment headed `**[Developer] Needs platform**`, remove `in-progress`, add `needs-platform`, and stop without opening a PR. The platform engineer finishes it (see "Platform changes" in `docs/WORKFLOW.md`). Never work on PRs labeled `platform`.
+
 ## Addressing `changes-requested`
 
 1. Read **every** review comment on the PR since your last push.
