@@ -1,0 +1,79 @@
+# Workflow
+
+Owner: **coordinator**. Agents coordinate only through GitHub issues, PRs and labels. Each agent starts with no memory, so everything it needs must be written in the issue or PR.
+
+## Issue pipeline
+
+```
+(PM writes issue) ─▶ needs-design ─▶ needs-tech-plan ─▶ needs-test-plan ─▶ ready-for-dev ─▶ PR
+                     (skip if no UI)
+```
+
+| Label | Who acts | Output (as an issue comment) | Then |
+|---|---|---|---|
+| `needs-design` | designer | UX flow, states (loading/empty/error), layout, tokens used | → `needs-tech-plan` |
+| `needs-tech-plan` | architect | Interfaces to add or change, files touched, layer placement, risks | → `needs-test-plan` |
+| `needs-test-plan` | qa-engineer | Numbered acceptance test cases (Given/When/Then) | → `ready-for-dev` |
+| `ready-for-dev` | developer | A PR that says `Closes #N` | label removed when the PR opens |
+
+Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix goes straight to `ready-for-dev`. Anything that touches design or structure goes to `needs-tech-plan`.
+
+### Handoff rules
+
+- The automation adds `in-progress` when an agent picks up an issue. An agent never picks up an issue labeled `in-progress`, `needs-human` or `blocked`.
+- To hand off, **first** remove your stage label and `in-progress`, **then** add the next stage label, as two separate commands.
+- Every handoff comment starts with a header: `**[Designer] Design spec**`, `**[Architect] Tech plan**`, `**[QA] Test plan**`.
+- Never skip a stage, with one exception: the PM may send an issue with no UI straight to `needs-tech-plan`.
+
+## PR review
+
+When a PR opens or gets new commits, its approval labels are cleared and reviewers run in parallel:
+
+| Reviewer | Checks | Runs on |
+|---|---|---|
+| qa-engineer | CI is green, every acceptance case has a test, tests assert behavior | every PR |
+| architect | `docs/ARCHITECTURE.md` rules, layering, interfaces, security, reliability | every PR |
+| designer | Matches the design spec and `docs/DESIGN.md`, golden images, accessibility | PRs that touch `lib/ui/`, `lib/screens/`, `lib/components/` |
+
+In addition, `claude-code-review.yml` runs `/code-review` and posts inline comments on line-level correctness bugs. The developer treats those like blocking review items, but they carry no approval label. Separately, the human can mention `@claude` in any comment for a one-off question or task (`claude.yml`).
+
+Each reviewer posts **one** comment. The header is `**[Role] Approved**` or `**[Role] Changes requested**`, followed by numbered, actionable items that cite `file:line`. Then the reviewer adds either `<role>-approved` (`qa-approved`, `arch-approved`, `design-approved`) or `changes-requested`.
+
+`changes-requested` sends the PR back to the developer. The developer fixes every item, replies to the review comment listing what changed, pushes, and removes `changes-requested`.
+
+**A PR is ready for the human when** CI is green and it has every approval label that applies. Only the human merges.
+
+## Escalation: `needs-human`
+
+Add `needs-human` instead of guessing whenever:
+- requirements are ambiguous or contradict each other,
+- a decision belongs to the owner (scope, money, legal, store policy, privacy, deleting data),
+- you'd need a secret, an account or production access,
+- you've hit the same problem twice.
+
+Post a comment `**[Role] Needs human:**` with **one specific question** and the options you see, giving your recommendation first. Remove `in-progress`. When the human answers, they remove `needs-human`, and the queue picks the item up again.
+
+## Who decides
+
+| Topic | Decides | Can veto |
+|---|---|---|
+| What to build, priority, scope | product-manager | human |
+| UX and visual design | designer | human |
+| Code structure, tech choices, security | architect | human |
+| Whether quality is good enough to ship | qa-engineer | human |
+
+Disagreements get one round of discussion on the issue. After that, the coordinator adds `needs-human`.
+
+## Limits
+
+- **Open PRs:** at most 2 at once. The developer doesn't start new work at the limit.
+- **Ready queue:** at most 5 issues in `ready-for-dev`. The PM stops writing new issues when the pipeline is full.
+- **Review rounds:** after 3 `Changes requested` rounds on one PR, the coordinator adds `needs-human`.
+- **Stale work:** `in-progress` with no activity for 6 hours is released by the coordinator.
+
+## Conventions
+
+- Branches: `claude/<issue-number>-<short-slug>`.
+- Commits: imperative mood (`Add playback clock interface`), one logical change each.
+- PR description: `Closes #N`, a summary, the acceptance cases covered, screenshots for UI changes.
+- Priority labels: `P0` broken or unsafe, `P1` next up, `P2` soon, `P3` nice to have.

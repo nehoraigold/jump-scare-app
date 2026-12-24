@@ -12,11 +12,8 @@ on:
 
 jobs:
   claude-review:
-    # Optional: Filter by PR author
-    # if: |
-    #   github.event.pull_request.user.login == 'external-contributor' ||
-    #   github.event.pull_request.user.login == 'new-developer' ||
-    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'
+    # Spends the owner's Claude subscription, so only the owner or the agents' own bot may trigger it.
+    if: github.actor == github.repository_owner || github.actor == 'claude[bot]'
 
     runs-on: ubuntu-latest
     permissions:

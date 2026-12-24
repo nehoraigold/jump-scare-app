@@ -1,0 +1,75 @@
+name: Agent pipeline
+
+# Moves issues through needs-design → needs-tech-plan → needs-test-plan → ready-for-dev → PR.
+# Label events give a fast path. The schedule is a safety net that picks up anything the events missed.
+
+on:
+  issues:
+    types: [labeled]
+  pull_request:
+    types: [labeled]
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+jobs:
+  design:
+    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-design')
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: designer
+      queue_label: needs-design
+      setup_flutter: false
+      task: Write the design spec for the issue above (stage needs-design), then hand off.
+
+  tech-plan:
+    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-tech-plan')
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: architect
+      model: claude-opus-5-5
+      queue_label: needs-tech-plan
+      task: Write the tech plan for the issue above (stage needs-tech-plan), then hand off.
+
+  test-plan:
+    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'needs-test-plan')
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: qa-engineer
+      queue_label: needs-test-plan
+      setup_flutter: false
+      task: Write the acceptance test plan for the issue above (stage needs-test-plan), then hand off.
+
+  develop:
+    if: github.event_name != 'pull_request' && (github.event_name != 'issues' || github.event.label.name == 'ready-for-dev')
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: developer
+      model: claude-opus-5-5
+      queue_label: ready-for-dev
+      wip_limit: "2"
+      max_turns: 100
+      timeout_minutes: 60
+      task: Implement the issue above (stage ready-for-dev) and open a pull request.
+
+  address-review:
+    if: github.event_name == 'pull_request' && github.event.label.name == 'changes-requested'
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: developer
+      model: claude-opus-5-5
+      max_turns: 80
+      timeout_minutes: 45
+      task: Address the review feedback on PR #${{ github.event.pull_request.number }}, which is labeled changes-requested.

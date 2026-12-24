@@ -1,0 +1,59 @@
+name: Agent schedule
+
+# Recurring work that no event triggers. All times are UTC.
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # qa-engineer: nightly run
+    - cron: "0 5 * * 4" # architect: weekly sweep (Thu)
+    - cron: "0 6 * * 1" # product-manager: weekly grooming (Mon)
+    - cron: "0 7 * * *" # coordinator: daily digest
+  workflow_dispatch:
+    inputs:
+      role:
+        description: Agent to run now
+        type: choice
+        options: [coordinator, qa-engineer, product-manager, architect]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+jobs:
+  qa-nightly:
+    if: github.event.schedule == '0 3 * * *' || inputs.role == 'qa-engineer'
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: qa-engineer
+      task: Do your nightly run on main.
+
+  architect-sweep:
+    if: github.event.schedule == '0 5 * * 4' || inputs.role == 'architect'
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: architect
+      model: claude-opus-5-5
+      task: Do your weekly sweep of main.
+
+  pm-grooming:
+    if: github.event.schedule == '0 6 * * 1' || inputs.role == 'product-manager'
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: product-manager
+      setup_flutter: false
+      task: Do your weekly grooming.
+
+  coordinator-daily:
+    if: github.event.schedule == '0 7 * * *' || inputs.role == 'coordinator'
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: coordinator
+      setup_flutter: false
+      task: Do your daily run and post the digest.
