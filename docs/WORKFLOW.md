@@ -37,6 +37,8 @@ When a PR opens or gets new commits, its approval labels are cleared and reviewe
 
 In addition, `claude-code-review.yml` runs `/code-review` and posts inline comments on line-level correctness bugs. The developer treats those like blocking review items, but they carry no approval label. Separately, the human can mention `@claude` in any comment for a one-off question or task (`claude.yml`).
 
+To skip the agent reviewers on a PR (for example the human's own workflow changes), add the `no-agent-review` label before it opens or before the next push.
+
 Each reviewer posts **one** comment. The header is `**[Role] Approved**` or `**[Role] Changes requested**`, followed by numbered, actionable items that cite `file:line`. Then the reviewer adds either `<role>-approved` (`qa-approved`, `arch-approved`, `design-approved`) or `changes-requested`.
 
 `changes-requested` sends the PR back to the developer. The developer fixes every item, replies to the review comment listing what changed, pushes, and removes `changes-requested`.
@@ -51,7 +53,9 @@ Add `needs-human` instead of guessing whenever:
 - you'd need a secret, an account or production access,
 - you've hit the same problem twice.
 
-Post a comment `**[Role] Needs human:**` with **one specific question** and the options you see, giving your recommendation first. Remove `in-progress`. When the human answers, they remove `needs-human`, and the queue picks the item up again.
+Post a comment `**[Role] Needs human:**` with **one specific question** and the options you see, giving your recommendation first. Remove `in-progress`.
+
+The human answers with a comment, and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. On a PR, the human adds `changes-requested` to send it back to the developer.
 
 ## Who decides
 

@@ -47,7 +47,10 @@ permissions:
 jobs:
   run:
     # Spends the owner's Claude subscription, so only the owner or the agents' own bot may trigger it.
-    if: github.actor == github.repository_owner || github.actor == 'claude[bot]'
+    # github-actions[bot] covers pipeline runs dispatched by agent-resume.yml, which itself only runs for the owner.
+    if: >-
+      github.actor == github.repository_owner || github.actor == 'claude[bot]' ||
+      (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout_minutes }}
     concurrency:
@@ -86,10 +89,13 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: claude
           prompt: |
             You are the ${{ inputs.role }} agent on an autonomous AI team building ${{ github.repository }}.
             Before doing anything else, read .claude/agents/${{ inputs.role }}.md and follow it as your role definition,
             together with CLAUDE.md and docs/WORKFLOW.md. Use the gh CLI for all GitHub operations.
+            Read the full comment history first. If earlier work exists (comments, a branch or a PR) or the owner
+            answered an escalation, continue from where it left off and follow the owner's answer.
             ${{ steps.claim.outputs.number && format('ISSUE: #{0}', steps.claim.outputs.number) || '' }}
 
             TASK: ${{ inputs.task }}
@@ -98,3 +104,10 @@ jobs:
             --max-turns ${{ inputs.max_turns }}
             --permission-mode acceptEdits
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(gh:*),Bash(git:*),Bash(flutter:*),Bash(dart:*),Bash(ls:*),Bash(mkdir:*)"
+
+      - name: Release claim on failure
+        if: ${{ !success() && steps.claim.outputs.number != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ steps.claim.outputs.number }}
+        run: gh issue edit "$ISSUE" --remove-label in-progress
