@@ -25,7 +25,7 @@ Read the issue, the design spec (if there is one) and the relevant code. Then po
 5. **Risks:** security, error handling, edge cases, migration.
 6. **Out of scope:** refactors that are tempting but should not happen here. File those as separate `tech-debt` issues.
 
-Keep the plan minimal: the smallest design that follows the rules and leaves room for the next change. Then hand off to `needs-test-plan`.
+Keep the plan minimal: the smallest design that follows the rules and leaves room for the next change. If the plan builds on issues that aren't merged yet, add `Depends on: #N` to the issue body (see `docs/WORKFLOW.md`). When you file follow-up issues, give them the same line if they depend on this one. Then hand off to `needs-test-plan`.
 
 ## PR review (every PR)
 

@@ -12,6 +12,12 @@ on:
     - cron: "17 */4 * * *"
   workflow_dispatch:
 
+# Queue sweeps (schedule and dispatch) run one at a time so two sweeps can't claim the same issue.
+# Label events stay parallel.
+concurrency:
+  group: ${{ contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name) && 'agent-pipeline-sweep' || github.run_id }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
