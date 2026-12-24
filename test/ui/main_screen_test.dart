@@ -1,0 +1,77 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
+
+import '../fakes/fake_movie_reader.dart';
+import '../fakes/pending_movie_reader.dart';
+import '../fakes/sample_movies.dart';
+import 'main_screen_harness.dart';
+
+const _loadingText = 'Loading movies...';
+
+void main() {
+  testWidgets('AC-26: shows only the loading text while pending',
+      (tester) async {
+    await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
+
+    expect(find.text(_loadingText), findsOneWidget);
+    expect(find.text(SampleMovies.haunting.title), findsNothing);
+    expect(find.byType(MovieLoadErrorView), findsNothing);
+  });
+
+  testWidgets('AC-27: shows every loaded title', (tester) async {
+    await tester.pumpWidget(
+        MainScreenHarness(FakeMovieReader.returning(SampleMovies.two)));
+    await tester.pump();
+
+    for (final movie in SampleMovies.two) {
+      expect(find.text(movie.title), findsOneWidget);
+    }
+  });
+
+  testWidgets('AC-28: an empty list renders without the error view',
+      (tester) async {
+    await tester.pumpWidget(MainScreenHarness(FakeMovieReader.returning([])));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(MovieLoadErrorView), findsNothing);
+    expect(find.text(_loadingText), findsNothing);
+  });
+
+  testWidgets('AC-30: moves from loading to the error view', (tester) async {
+    final reader = PendingMovieReader();
+    await tester.pumpWidget(MainScreenHarness(reader));
+    expect(find.text(_loadingText), findsOneWidget);
+
+    reader.fail(const MovieNetworkFailure());
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(MovieLoadErrorView), findsOneWidget);
+    expect(find.text(_loadingText), findsNothing);
+  });
+
+  testWidgets('E-1: a movie without year or director still renders',
+      (tester) async {
+    const bare = Movie(title: 'Bare', jumpScares: []);
+    await tester
+        .pumpWidget(MainScreenHarness(FakeMovieReader.returning([bare])));
+    await tester.pump();
+
+    expect(find.text('Bare'), findsOneWidget);
+  });
+
+  testWidgets('E-5: extra frames while loading start no extra reads',
+      (tester) async {
+    final reader = PendingMovieReader();
+    await tester.pumpWidget(MainScreenHarness(reader));
+
+    for (var frame = 0; frame < 5; frame++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+
+    expect(reader.callCount, 1);
+  });
+}
