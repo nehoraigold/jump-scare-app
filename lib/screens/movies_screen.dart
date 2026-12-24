@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import "package:flutter/material.dart";
 
 import "package:jump_scare_app/components/movie_tile.dart";
@@ -6,16 +7,14 @@ import "package:jump_scare_app/model/movie.dart";
 class MoviesScreen extends StatefulWidget {
   final List<Movie> allMovies;
 
-  MoviesScreen(this.allMovies, {super.key});
+  const MoviesScreen(this.allMovies, {super.key});
 
   @override
-  State<MoviesScreen> createState() => _MoviesScreenState(allMovies);
+  State<MoviesScreen> createState() => _MoviesScreenState();
 }
 
 class _MoviesScreenState extends State<MoviesScreen> {
-  List<Movie>? _movies;
-
-  _MoviesScreenState(this._movies);
+  late List<Movie>? _movies = widget.allMovies;
 
   void _filterMovies(String search) {
     _movies = widget.allMovies

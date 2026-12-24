@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'package:quiver/async.dart';
@@ -52,7 +53,6 @@ class AppState extends ChangeNotifier {
     sub = metronome.listen(
       (_) {
         _onTick();
-        ;
         notifyListeners();
       },
       onDone: pauseMovie,

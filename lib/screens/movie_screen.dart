@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:jump_scare_app/components/playback_component.dart';
 import 'package:provider/provider.dart';
@@ -10,7 +11,7 @@ class MovieScreen extends StatelessWidget {
   final Movie movie;
   final Function() onBackButton;
 
-  MovieScreen(this.movie, this.onBackButton);
+  const MovieScreen(this.movie, this.onBackButton, {super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -1,10 +1,11 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:jump_scare_app/model/movie.dart';
 
 class JumpScareTile extends StatefulWidget {
   final JumpScare jumpScare;
 
-  JumpScareTile(this.jumpScare, {super.key});
+  const JumpScareTile(this.jumpScare, {super.key});
 
   @override
   State<JumpScareTile> createState() => _JumpScareTileState();
