@@ -25,7 +25,7 @@ Before pushing, read your own diff as the architect would and fix anything they'
 
 1. Read the whole issue: the PM's spec, the design spec, the tech plan and the QA test plan. **The tech plan is your blueprint.** If you must depart from it, explain why in the PR description.
 2. Check the WIP limit (at most 2 open PRs). If it's reached, remove `in-progress`, stop, and leave the issue queued.
-3. Create the branch `claude/<N>-<slug>` from the latest `main`.
+3. If a branch `claude/<N>-*` already exists from an earlier run (`git branch -r`), check it out and continue there. Otherwise create `claude/<N>-<slug>` from the latest `main`.
 4. Work in this order: interfaces → tests against them → implementations → wiring → UI.
 5. Implement **every QA acceptance case** as a test named with its ID (`'AC-1: …'`), and add unit tests for your own logic. Add or update golden tests for UI changes.
 6. Run `dart format lib test`, `flutter analyze` and `flutter test`. All must pass.

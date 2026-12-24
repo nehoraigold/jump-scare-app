@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   prepare:
-    if: ${{ !github.event.pull_request.draft }}
+    if: ${{ !github.event.pull_request.draft && !contains(github.event.pull_request.labels.*.name, 'no-agent-review') }}
     runs-on: ubuntu-latest
     outputs:
       touches_ui: ${{ steps.scope.outputs.touches_ui }}
