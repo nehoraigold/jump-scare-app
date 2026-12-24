@@ -35,14 +35,36 @@ git worktree add -q -B "<branch>" "$dir" "<start>"
 - **Issue:** if the developer's branch exists (`git branch -r --list "origin/claude/<N>-*"`), `<branch>` is that branch and `<start>` is `origin/<branch>`. Otherwise `<branch>` is `platform/<N>-<slug>` and `<start>` is `origin/main`.
 - **PR with feedback:** `<branch>` is the PR's head branch and `<start>` is `origin/<branch>`.
 
-## 3. Make the change
+## 3. Bring the branch up to date
 
-- **Issue:** read the issue body, the tech plan, the test plan and every comment. Apply the developer's patch if there is one (`git apply`). Otherwise implement the platform part of the tech plan. Change only what the plan needs.
+An existing branch has usually fallen behind while it waited for you. Merge `main` into it before changing anything, so your edits apply to the current files:
+
+```bash
+git -C "$dir" merge --no-edit origin/main
+```
+
+**Merge, never rebase.** Force-pushing isn't allowed, and the branch may already have a PR. Resolve any conflicts as follows:
+
+- **`pubspec.lock`:** regenerate it, never pick lines by hand, if you can. First resolve any `pubspec.yaml` conflict. Then, if `flutter --version` locally matches the version in `.github/actions/setup-flutter/action.yml`, take `main`'s lockfile and let pub apply the branch's `pubspec.yaml` to it:
+  ```bash
+  git -C "$dir" checkout origin/main -- pubspec.lock && (cd "$dir" && flutter pub get)
+  ```
+  If Flutter is missing or the version differs, resolve each conflict section by hand:
+  - **A package block:** keep it only if `main`'s lockfile has it, or the branch's `pubspec.yaml` deliberately adds a dependency that needs it.
+  - **A version line:** take the branch's version when the branch's purpose is aligning the toolchain or SDK. Otherwise take `main`'s.
+  - **Check what you dropped:** list the dropped packages and confirm that none of them is in `main`'s lockfile (`git show origin/main:pubspec.lock`).
+  - **Say so in the PR:** note that the lockfile was resolved by hand and that CI's `flutter pub get --enforce-lockfile` step is the check.
+- **ADR numbers in `docs/ARCHITECTURE.md`:** keep both ADRs. Renumber the branch's ADR to the next free number, and update any references and tests that name it.
+- **Code and other docs:** keep what both sides meant to do. If that needs a product, design or architecture decision, stop. Comment on the issue `**[Platform] Needs human:**` with the conflict and the options, and leave `needs-platform` on it.
+
+## 4. Make the change
+
+- **Issue:** read the issue body, the tech plan, the test plan and every comment. Apply the developer's patch if there is one (`git apply`). If it doesn't apply cleanly because the files changed after the merge, make the same edits by hand against the current files. Otherwise implement the platform part of the tech plan. Change only what the plan needs.
 - **PR feedback:** fix every blocking item in the latest `Changes requested` comments. Reply to each comment with what changed, then remove `changes-requested`.
 
-Verify as described in your role file, then commit with an imperative message that references the issue (for example `Pin Flutter in CI via shared setup action (#13)`).
+Verify as described in your role file, including that every check or test named in the issue's test plan still holds after the merge. Then commit with an imperative message that references the issue (for example `Pin Flutter in CI via shared setup action (#13)`).
 
-## 4. Push and open the PR
+## 5. Push and open the PR
 
 ```bash
 git -C "$dir" push -q origin "<branch>"
@@ -55,7 +77,7 @@ gh pr create --head "<branch>" --base main --label platform --title "<title>" --
 - **Don't** add `no-agent-review`: QA and the architect review platform PRs. The `platform` label lets them do that and keeps the developer off the PR.
 - On the issue, remove `needs-platform`, leave `in-progress` until the PR merges, and comment `**[Platform] Applied**` with the PR link.
 
-## 5. Clean up and report
+## 6. Clean up and report
 
 `git worktree remove --force "$dir"` and `git branch -D "<branch>"` (the local copy only). Then report one line per item: the issue or PR, what changed, and the PR link.
 
