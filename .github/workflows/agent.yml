@@ -124,7 +124,8 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          allowed_bots: claude
+          # github-actions: pipeline and conflict-fix runs dispatched by our own workflows (see the job's if).
+          allowed_bots: claude,github-actions
           prompt: |
             You are the ${{ inputs.role }} agent on an autonomous AI team building ${{ github.repository }}.
             Before doing anything else, read your role definition and the team rules from the trusted copies in

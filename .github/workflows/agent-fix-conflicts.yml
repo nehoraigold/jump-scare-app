@@ -1,0 +1,32 @@
+name: Agent fix conflicts
+
+# The developer merges main into a conflicting agent PR. Dispatched by agent-on-merge.yml,
+# or run manually by the owner with a PR number.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Number of the conflicting pull request
+        type: number
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+jobs:
+  fix:
+    uses: ./.github/workflows/agent.yml
+    secrets: inherit
+    with:
+      role: developer
+      model: claude-opus-5-5
+      max_turns: 80
+      timeout_minutes: 45
+      task: >-
+        PR #${{ inputs.pr }} conflicts with main. Resolve it as described under "Merge conflicts" in your
+        role file, then address any open review feedback on the PR.
