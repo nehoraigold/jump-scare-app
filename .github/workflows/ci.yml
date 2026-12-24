@@ -9,7 +9,36 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# CI runs code from the PR branch, so its token gets read access only.
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
+  # Inline on purpose: a branch can change scripts and actions, but not this file.
+  protected-paths:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Only the platform engineer may change .github/ and .claude/
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [[ "$AUTHOR" == "$OWNER" ]]; then
+            echo "PR by the owner: allowed."
+            exit 0
+          fi
+          protected=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -E '^\.(github|claude)/' || true)
+          if [[ -n "$protected" ]]; then
+            echo "::error::Only the platform engineer may change these files. Label the issue needs-platform instead:"
+            echo "$protected"
+            exit 1
+          fi
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20

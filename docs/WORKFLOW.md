@@ -39,6 +39,16 @@ Depends on: #3, #4
 
 The automation won't hand the issue to any stage until every listed issue is closed. Each merge runs the pipeline straight away, so dependent work starts as soon as it's unblocked. Whoever first notices a dependency (the PM, the architect, QA or the developer) adds or extends that line by editing the issue body. **Don't use `blocked` for dependencies.** `blocked` is only for things outside the repo (an account, a backend change), and a human removes it.
 
+### Platform changes
+
+`.github/` (workflows, plus the actions and scripts they run) and `.claude/` (agent roles and skills) belong to the **platform-engineer**. It runs on the owner's machine with the owner's credentials, through `/platform`, and never in CI. The Claude GitHub App has no `workflows` permission. Inline checks in `agent.yml` and `ci.yml` also skip or fail any other agent's PR that touches these paths.
+
+When an issue needs a platform change:
+1. The architect's tech plan marks which part is platform work.
+2. The developer does everything else as usual. It pushes the branch, posts the platform change as a patch in an issue comment, removes `in-progress`, and adds `needs-platform`. It doesn't open the PR.
+3. The platform engineer applies the patch to the developer's branch, opens the PR from the owner's account with the `platform` label, removes `needs-platform`, and handles any review feedback on that PR.
+4. QA and the architect review platform PRs as usual. The developer never works on them.
+
 ## PR review
 
 When a PR opens or gets new commits, its approval labels are cleared and reviewers run in parallel:
