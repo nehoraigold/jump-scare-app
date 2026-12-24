@@ -113,11 +113,8 @@ jobs:
           git show "origin/$DEFAULT_BRANCH:CLAUDE.md" > "$TRUSTED/CLAUDE.md"
           git show "origin/$DEFAULT_BRANCH:docs/WORKFLOW.md" > "$TRUSTED/WORKFLOW.md"
 
-      - uses: subosito/flutter-action@v2
+      - uses: ./.github/actions/setup-flutter
         if: steps.gate.outputs.go == 'true' && inputs.setup_flutter
-        with:
-          channel: stable
-          cache: true
 
       - name: Install dependencies
         if: steps.gate.outputs.go == 'true' && inputs.setup_flutter

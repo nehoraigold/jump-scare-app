@@ -33,9 +33,12 @@ The developer implements each case as a test whose name includes its ID (`'AC-1:
 ## CI gates (`.github/workflows/ci.yml`)
 
 Every PR and every push to `main` runs:
+0. `flutter pub get --enforce-lockfile` (fails if `pubspec.lock` is out of date for `pubspec.yaml` or the pinned SDK)
 1. `dart format --set-exit-if-changed`
 2. `flutter analyze` (no warnings)
 3. `flutter test --coverage`
+
+**Toolchain:** every workflow installs Flutter **3.50.4**, pinned in `.github/actions/setup-flutter/action.yml` (ADR-002). To bump it, open one dedicated PR that changes the version in that action, runs `flutter pub get` locally on the new version, commits the regenerated `pubspec.lock`, and updates the version named here and in `CLAUDE.md`. `test/tooling/toolchain_pin_test.dart` fails if the docs and the action disagree.
 
 **Coverage:** no gate yet. Once the build is green, QA adds a gate set at the current coverage and raises it as coverage improves. It never goes down.
 

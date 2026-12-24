@@ -388,3 +388,6 @@ Record each significant decision as `### ADR-NNN: Title` with **Context / Decisi
 
 ### ADR-001: State management with `provider` + `ChangeNotifier`
 **Context:** The app already uses `provider`. **Decision:** Keep it. State holders live in `application/` and receive their dependencies through constructors. **Consequences:** Simple and well known. Revisit if state becomes complex across screens.
+
+### ADR-002: Pin the Flutter toolchain in one composite action
+**Context:** CI installed whatever Flutter was current on `stable`. Flutter 3.47 turned `main` red without a code change, and the committed `pubspec.lock` was never the one CI tested. **Decision:** Pin one exact Flutter version in `.github/actions/setup-flutter/action.yml`, which every workflow that needs Flutter uses. CI runs `flutter pub get --enforce-lockfile`. Bumps happen only in a dedicated PR (see `docs/TESTING.md`). Rejected: `environment.flutter` + `flutter-version-file` (couples the pin to pub's loose constraint resolution and collides with `environment` changes), a repository variable (lives outside the repo, so a bump isn't reviewed), and repeating the version in each workflow (not DRY). **Consequences:** Builds are reproducible and toolchain changes get reviewed. Someone has to bump the version deliberately, and local developers should use the same version.

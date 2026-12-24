@@ -16,6 +16,8 @@ flutter test --update-goldens        # only when a UI change is intended and app
 flutter run -d chrome                # run the web build locally
 ```
 
+CI uses Flutter **3.50.4**, pinned in `.github/actions/setup-flutter/action.yml`. Use the same version locally. To bump it, follow the procedure under "Toolchain" in `docs/TESTING.md`.
+
 Before you push, run format, analyze and test, and make sure all three pass. A red CI run is never "someone else's problem".
 
 ## Code standards: non-negotiable
