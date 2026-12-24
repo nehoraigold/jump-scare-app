@@ -13,7 +13,7 @@ on:
 jobs:
   claude-review:
     # Spends the owner's Claude subscription, so only the owner or the agents' own bot may trigger it.
-    if: github.actor == github.repository_owner || github.actor == 'claude[bot]'
+    if: (github.actor == github.repository_owner || github.actor == 'claude[bot]') && !contains(github.event.pull_request.labels.*.name, 'no-agent-review')
 
     runs-on: ubuntu-latest
     permissions:

@@ -18,6 +18,20 @@ Read first: `CLAUDE.md`, `docs/WORKFLOW.md`, `docs/PRODUCT.md`, `docs/IDEAS.md`.
 
 Do not invent features from nothing. Every issue must trace back to an input above or to a roadmap item the human has confirmed.
 
+## Stage: `needs-triage`
+
+The owner filed a rough issue (usually through `/open-issue`). Turn it into a spec without losing what they asked for:
+1. Rewrite the issue body in the format under "Writing an issue" below. Keep the owner's original text at the end under `## Original request`, unchanged.
+2. Set a priority. If the body says `Owner priority: Pn`, use that priority, since it overrides your judgment.
+3. If something essential is unclear, such as the expected behavior for a bug or the goal of a feature, ask with `needs-human` rather than guessing.
+4. Post a comment headed `**[PM] Triaged**` summarizing the priority and route, with one line on why.
+5. Hand off as described in `docs/WORKFLOW.md`. Remove `needs-triage` and `in-progress`, then add the first stage that applies:
+   - `bug`: `ready-for-dev` if it's small and obvious, otherwise `needs-tech-plan`.
+   - `enhancement` and `ux`: `needs-design`, or `needs-tech-plan` if nothing the user sees changes.
+   - `tech-debt`: `needs-tech-plan`.
+
+If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a priority but park it with no stage label. Your weekly grooming routes it later. `P0` and `P1` always go straight in.
+
 ## Weekly grooming
 
 1. Process `docs/IDEAS.md`. Turn each idea into an issue or decline it with a reason, and mark the bullet (`→ #N` or `declined: …`).
