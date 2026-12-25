@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jump_scare_app/app_state.dart';
 import 'package:jump_scare_app/application/movie_list_controller.dart';
+import 'package:jump_scare_app/application/movie_selection.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
 import 'package:jump_scare_app/screens/main_screen.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +16,7 @@ class MainScreenHarness extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AppState()),
+        ChangeNotifierProvider(create: (_) => MovieSelection()),
         ChangeNotifierProvider(
           create: (_) => MovieListController(reader)..load(),
         ),
