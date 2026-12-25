@@ -89,7 +89,7 @@ gh pr create --head "<branch>" --base main --label platform --title "<title>" --
 ```
 
 - The PR body includes `Closes #N`, a summary, and a **Guardrails** line: either "unchanged" or each guardrail change the owner confirmed.
-- If the PR changes `.github/workflows/agent*.yml` or `.github/workflows/claude*.yml`, add a line to the body: **"Agent reviewers can't run on this PR: `claude-code-action` skips PRs that change the workflows its job runs until they're on `main`. Please review it yourself."** Their checks will show green without a review. Changes to other workflows, such as `ci.yml`, get normal agent reviews.
+- If the PR changes a workflow the review jobs run (listed in `docs/WORKFLOW.md`, "Platform changes", step 4), add a line to the body: **"Agent reviewers can't run on this PR: `claude-code-action` skips PRs that change the workflows its job runs until they're on `main`. Please review it yourself."** Their checks will show green without a review. Changes to other workflows get normal agent reviews.
 - **Don't** add `no-agent-review`: QA and the architect review platform PRs. The `platform` label lets them do that and keeps the developer off the PR.
 - On the issue, remove `needs-platform`, leave `in-progress` until the PR merges, and comment `**[Platform] Applied**` with the PR link.
 
