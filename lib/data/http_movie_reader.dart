@@ -7,12 +7,10 @@ import 'movie_payload_decoder.dart';
 
 class HttpMovieReader implements MovieReader {
   HttpMovieReader({
-    required http.Client client,
+    required this._client,
     required Uri baseUri,
-    Duration timeout = _defaultTimeout,
-  }) : _client = client,
-       _moviesUri = baseUri.resolve(_moviesPath),
-       _timeout = timeout;
+    this._timeout = _defaultTimeout,
+  }) : _moviesUri = baseUri.resolve(_moviesPath);
 
   static const _defaultTimeout = Duration(seconds: 10);
   static const _moviesPath = 'movies';

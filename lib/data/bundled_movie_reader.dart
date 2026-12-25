@@ -7,11 +7,7 @@ import '../domain/movie_reader.dart';
 import 'movie_payload_decoder.dart';
 
 class BundledMovieReader implements MovieReader {
-  BundledMovieReader({
-    required AssetBundle bundle,
-    String assetKey = defaultAssetKey,
-  }) : _bundle = bundle,
-       _assetKey = assetKey;
+  BundledMovieReader({required this._bundle, this._assetKey = defaultAssetKey});
 
   static const defaultAssetKey = 'assets/movies.json';
 
