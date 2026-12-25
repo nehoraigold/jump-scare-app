@@ -12,6 +12,9 @@ import 'package:provider/provider.dart';
 class PlaybackComponent extends StatelessWidget {
   const PlaybackComponent({super.key});
 
+  static const playLabel = 'Play';
+  static const pauseLabel = 'Pause';
+
   @override
   Widget build(BuildContext context) {
     final playback = context.watch<PlaybackController>();
@@ -46,6 +49,7 @@ class PlaybackComponent extends StatelessWidget {
                     ),
                     child: IconButton(
                       onPressed: playback.toggle,
+                      tooltip: playback.isPlaying ? pauseLabel : playLabel,
                       color: theme.colorScheme.onPrimary,
                       icon: Icon(
                         playback.isPlaying ? Icons.pause : Icons.play_arrow,
