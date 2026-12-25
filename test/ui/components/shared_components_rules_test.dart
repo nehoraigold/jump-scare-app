@@ -1,0 +1,62 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/ui/theme/app_color_scheme.dart';
+import 'package:jump_scare_app/ui/theme/app_sizes.dart';
+
+import '../../architecture/design_token_check.dart';
+import '../../architecture/source_file.dart';
+import '../theme/contrast_ratio.dart';
+
+const _componentFiles = {
+  'ui/components/primary_action_button.dart',
+  'ui/components/playback_control.dart',
+  'ui/components/app_header.dart',
+};
+
+final _sources = SourceFile.allUnder('lib');
+
+Iterable<SourceFile> _components() =>
+    _sources.where((file) => _componentFiles.contains(file.libPath));
+
+void main() {
+  test('AC-20: the new sizes stay at or above the spec tap targets', () {
+    expect(AppSizes.primaryActionHeight, greaterThanOrEqualTo(56));
+    expect(AppSizes.playbackControl, greaterThanOrEqualTo(72));
+    expect(_components(), hasLength(_componentFiles.length));
+    final problems = const DesignTokenCheck().problemsIn(_components());
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test('AC-21: onPrimary on primary, the only pair used, reaches 4.5:1', () {
+    const scheme = AppColorScheme.dark;
+
+    expect(
+      contrastRatio(scheme.onPrimary, scheme.primary),
+      greaterThanOrEqualTo(4.5),
+    );
+  });
+
+  test('AC-22: the components read no providers', () {
+    for (final file in _components()) {
+      expect(file.source, isNot(contains('package:provider/')));
+      expect(file.source, isNot(contains('context.watch')));
+      expect(file.source, isNot(contains('context.read')));
+    }
+  });
+
+  test('AC-22: no screen uses the new components yet', () {
+    final importers = _sources
+        .where((file) => file.libPath.startsWith('ui/screens/'))
+        .where((file) => _componentFiles.any(file.source.contains));
+
+    expect(importers.map((file) => file.libPath), isEmpty);
+  });
+
+  test('AC-18: the app title has no literal of its own', () {
+    final app = _sources.singleWhere(
+      (file) => file.libPath == 'app/jump_scare_app.dart',
+    );
+
+    expect(app.source, isNot(contains("'Jump Scare Alert'")));
+    expect(app.source, contains('title: appName'));
+  });
+}
