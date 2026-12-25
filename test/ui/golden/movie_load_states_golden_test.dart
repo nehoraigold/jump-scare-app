@@ -22,11 +22,18 @@ final _states = <String, Widget>{
   'error_data': MovieLoadErrorView(const MovieDataFailure(), onRetry: () {}),
 };
 
+const _criteria = {
+  'loading': 'AC-17',
+  'error_network': 'AC-18',
+  'error_server': 'AC-19',
+  'error_data': 'AC-20',
+};
+
 void main() {
   for (final MapEntry(key: name, value: state) in _states.entries) {
     for (final MapEntry(key: scaleName, value: scale) in _textScales.entries) {
       testGolden(
-        'AC-3, AC-4 (AC-31): $name at text scale $scaleName',
+        '${_criteria[name]} (#107): $name at text scale $scaleName',
         goldenFile: 'goldens/${name}_$scaleName.png',
         pumpState: (tester) async {
           await tester.pumpWidget(GoldenFrame(state, textScale: scale));

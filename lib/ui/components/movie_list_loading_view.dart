@@ -1,4 +1,4 @@
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
+import 'package:jump_scare_app/ui/components/status_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MovieListLoadingView extends StatelessWidget {
@@ -7,17 +7,10 @@ class MovieListLoadingView extends StatelessWidget {
   static const message = 'Loading movies...';
 
   @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircularProgressIndicator(semanticsLabel: message),
-          SizedBox(height: AppSpacing.stackGap),
-          // The indicator already announces the message to screen readers.
-          ExcludeSemantics(child: Text(message, textAlign: TextAlign.center)),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => StatusView(
+    leading: CircularProgressIndicator(
+      color: Theme.of(context).colorScheme.primary,
+    ),
+    detail: message,
+  );
 }

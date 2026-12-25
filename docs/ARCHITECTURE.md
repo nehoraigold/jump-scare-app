@@ -92,6 +92,8 @@ State holders in `application/` are `ChangeNotifier`s exposed with `provider`, a
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens watch state holders (why: #51).
 
+Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
+
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
@@ -153,7 +155,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21 and #51.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51 and #107.
 
 ```mermaid
 classDiagram
@@ -228,6 +230,9 @@ classDiagram
         class MovieScreen
         class AboutScreen
         class MovieLoadErrorView
+        class MovieListLoadingView
+        class StatusView
+        class MovieLoadFailureMessage
         class MovieTile
         class JumpScareTile
         class PlaybackComponent
@@ -258,6 +263,10 @@ classDiagram
     MainScreen --> MovieListController : watches
     MainScreen --> MoviesScreen
     MainScreen --> MovieLoadErrorView
+    MainScreen --> MovieListLoadingView
+    MovieLoadErrorView --> StatusView
+    MovieLoadErrorView --> MovieLoadFailureMessage
+    MovieListLoadingView --> StatusView
     MoviesScreen --> MovieTile
     MovieTile --> MovieRoute : opens
     MovieRoute --> MovieSelection : select

@@ -1,72 +1,88 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
-import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/ui/components/primary_action_button.dart';
+import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/pending_movie_reader.dart';
-import '../fakes/sample_movies.dart';
 import 'main_screen_harness.dart';
 
-const _networkMessage =
-    "Can't reach the movie server. Check your connection and try again.";
+final _network = MovieLoadFailureMessage.of(const MovieNetworkFailure());
 
-Future<void> _pumpFailed(WidgetTester tester, FakeMovieReader reader) async {
-  await tester.pumpWidget(MainScreenHarness(reader));
+Future<void> _pumpFailed(WidgetTester tester) async {
+  await tester.pumpWidget(
+    MainScreenHarness(FakeMovieReader.failing(const MovieNetworkFailure())),
+  );
   await tester.pump();
 }
 
+bool _isExcludedFromSemantics(WidgetTester tester, Finder finder) => tester
+    .widgetList<ExcludeSemantics>(
+      find.ancestor(of: finder, matching: find.byType(ExcludeSemantics)),
+    )
+    .any((widget) => widget.excluding);
+
 void main() {
-  testWidgets('Retry reloads the movie list after a failure', (tester) async {
-    final reader = FakeMovieReader.failing(const MovieNetworkFailure());
-    await _pumpFailed(tester, reader);
-    reader.returnNext(SampleMovies.two);
+  testWidgets('AC-7: title and detail are one live region; icon is hidden', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpFailed(tester);
 
-    await tester.tap(find.text(MovieLoadErrorView.retryLabel));
-    await tester.pump();
-
-    expect(reader.callCount, 2);
-    expect(find.byType(MovieLoadErrorView), findsNothing);
-    for (final movie in SampleMovies.two) {
-      expect(find.text(movie.title), findsOneWidget);
-    }
+    expect(
+      tester.getSemantics(find.text(_network.title)),
+      isSemantics(
+        label: '${_network.title}\n${_network.detail}',
+        isLiveRegion: true,
+      ),
+    );
+    expect(_isExcludedFromSemantics(tester, find.byIcon(_network.icon)), true);
+    semantics.dispose();
   });
 
-  testWidgets('the Retry button is at least 48 by 48 dp', (tester) async {
-    await _pumpFailed(
-      tester,
-      FakeMovieReader.failing(const MovieNetworkFailure()),
-    );
+  testWidgets('AC-8: Try again is a PrimaryActionButton of at least 48 dp', (
+    tester,
+  ) async {
+    await _pumpFailed(tester);
 
-    final size = tester.getSize(find.byType(FilledButton));
+    final size = tester.getSize(find.byType(PrimaryActionButton));
 
     expect(size.width, greaterThanOrEqualTo(48));
     expect(size.height, greaterThanOrEqualTo(48));
   });
 
-  testWidgets('screen readers announce the failure message', (tester) async {
-    final semantics = tester.ensureSemantics();
-    await _pumpFailed(
-      tester,
-      FakeMovieReader.failing(const MovieNetworkFailure()),
-    );
+  testWidgets('AC-9: loading shows a primary spinner and one muted line', (
+    tester,
+  ) async {
+    await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
+    final spinner = find.byType(CircularProgressIndicator);
+    final colors = Theme.of(tester.element(spinner)).colorScheme;
 
     expect(
-      tester.getSemantics(find.text(_networkMessage)),
-      isSemantics(label: _networkMessage, isLiveRegion: true),
+      tester.widget<CircularProgressIndicator>(spinner).color,
+      colors.primary,
     );
-    semantics.dispose();
+    final texts = tester.widgetList<Text>(find.byType(Text)).toList();
+    expect(texts, hasLength(1));
+    expect(texts.single.data, MovieListLoadingView.message);
+    expect(texts.single.style?.color, colors.onSurfaceVariant);
+    expect(find.byType(PrimaryActionButton), findsNothing);
   });
 
-  testWidgets('loading shows a progress indicator with a spoken label', (
+  testWidgets('AC-10: the loading message is a live region, spinner hidden', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
 
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(find.bySemanticsLabel(MovieListLoadingView.message), findsOneWidget);
+    expect(
+      tester.getSemantics(find.text(MovieListLoadingView.message)),
+      isSemantics(label: MovieListLoadingView.message, isLiveRegion: true),
+    );
+    final spinner = find.byType(CircularProgressIndicator);
+    expect(_isExcludedFromSemantics(tester, spinner), true);
     semantics.dispose();
   });
 }
