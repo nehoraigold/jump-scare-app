@@ -36,6 +36,19 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
   - A port reports failures as one `sealed` exception base that its implementations translate every expected error into. The subtypes share the base's file, the only exception to one public type per file (why: #4).
 - **Widgets are thin.** A widget renders state and forwards user intent. Logic lives in plain Dart classes that can be unit-tested without Flutter.
 
+### Lint baseline
+
+The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutter rules), included from `analysis_options.yaml`. Fix findings in code; never add `// ignore:` lines or disable a rule without a tech plan. Stricter rules come in #22 (why: #16).
+
+All the rules new in 6.0 support the standards above, so none is disabled:
+
+| Rule | Set | Verdict | Why |
+|---|---|---|---|
+| `strict_top_level_inference` | core | Keep | Explicit types on top-level and public members support interface-first design and clear contracts. |
+| `unnecessary_underscores` | recommended | Keep | Wildcard `_` is clearer than `__`/`___`. Clean code. |
+| `use_null_aware_elements` | recommended | Keep | `?x` in collection literals removes `if (x != null)` noise. |
+| `no_wildcard_variable_uses` | recommended | Keep | Reading a variable named `_` hides intent. Clear names. |
+
 ## Layers
 
 ```
