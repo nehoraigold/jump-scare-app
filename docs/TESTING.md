@@ -17,7 +17,7 @@ Rules:
 - **No real time, network or platform calls in tests.** Inject a fake clock, a fake movie source and fake haptics.
 - Test names state the behavior: `'vibrates when playback reaches a jump scare'`.
 - Every bug fix comes with a test that fails without the fix.
-- Golden tests live in test/ui/golden/, whose flutter_test_config.dart loads the real fonts (E1234 and Material icons from the asset manifest, Roboto from the pinned SDK); all other tests keep the test font. Regenerate goldens only on Linux with the pinned Flutter (why: #81).
+- Golden tests live in test/ui/golden/ and are declared only with testGolden, which fixes a 360×640 surface at pixel ratio 1, loads real fonts through the folder's flutter_test_config.dart, and skips off Linux; regenerate goldens only on Linux with the pinned Flutter (why: #81, #24).
 
 ### Golden fonts
 
@@ -26,9 +26,19 @@ Flutter tests draw text with a placeholder font that renders every glyph as a so
 - `SdkRobotoFontSource` reads `Roboto-*.ttf` from `$FLUTTER_ROOT/bin/cache/artifacts/material_fonts/`. Roboto is the theme's default text font on Android, and using the SDK's copy ties its version to the pinned toolchain, so no font files are committed.
 - `loadFonts` registers each family with `FontLoader`.
 
-If a font is missing, the config fails loudly instead of falling back to the placeholder font. Tests outside `test/ui/golden/` never run this config, so they keep the placeholder font. `test/architecture/golden_location_test.dart` fails if `matchesGoldenFile` appears in any test outside that folder.
+If a font is missing, the config fails loudly instead of falling back to the placeholder font. Tests outside `test/ui/golden/` never run this config, so they keep the placeholder font.
 
-Real-font anti-aliasing differs between operating systems, so regenerate goldens (`flutter test --update-goldens test/ui/golden`) only on Linux with the pinned Flutter, like CI.
+Every golden is declared with `testGolden` (`test/ui/golden/golden_test_case.dart`):
+- It fixes the surface to 360×640 (or the `surface` it's given) at pixel ratio 1, and resets the view afterwards.
+- It hides the debug banner, drives the UI to its state with `pumpState`, and compares the whole app (or the given `subject`) with `goldenFile`, relative to `test/ui/golden/`.
+- Components are hosted in `GoldenFrame`, which gives them the real `AppTheme`, a `Scaffold` and an optional text scale. Screens are pumped through `AppHarness`, so they get the real app over fakes.
+- Golden files are named `goldens/<screen-or-component>_<state>.png`. Pump to a settled frame before capturing, except for an infinite spinner, which gets a fixed pump.
+
+`test/architecture/golden_location_test.dart` fails if `matchesGoldenFile` appears anywhere under `test/` except that helper, or if `testGolden` is called in a test outside `test/ui/golden/`.
+
+**Skipped off Linux.** Real-font anti-aliasing differs between operating systems (0.3–1.7% on macOS). A tolerance big enough to absorb that would also hide real regressions, so goldens run only on Linux (`rendersGoldens` in `golden_host.dart`). Anywhere else they're reported as skipped, `flutter test` still passes, and `--update-goldens` writes nothing. CI is the judge.
+
+**Regenerating.** Only for an approved UI change, and only on Linux with the pinned Flutter, like CI: `flutter test --update-goldens test/ui/golden`. A failed comparison writes diff images to `test/ui/golden/failures/`, which git ignores.
 
 ## Acceptance test cases
 

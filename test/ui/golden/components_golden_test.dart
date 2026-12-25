@@ -1,10 +1,11 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/app_header.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'golden_frame.dart';
+import 'golden_test_case.dart';
 
 const _surfaceSize = Size(360, 160);
 
@@ -32,36 +33,19 @@ final _cases = <String, (Widget, double)>{
   'app_header': (const AppHeader(), 1.0),
 };
 
-Widget _framed(Widget component, double textScale) => MaterialApp(
-  debugShowCheckedModeBanner: false,
-  theme: AppTheme.build(),
-  home: MediaQuery(
-    data: MediaQueryData(
-      size: _surfaceSize,
-      textScaler: TextScaler.linear(textScale),
-    ),
-    child: Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(AppSpacing.screenEdge),
-        child: Center(child: component),
-      ),
-    ),
-  ),
+Widget _padded(Widget component) => Padding(
+  padding: const EdgeInsets.all(AppSpacing.screenEdge),
+  child: Center(child: component),
 );
 
 void main() {
   for (final MapEntry(key: name, value: (component, scale)) in _cases.entries) {
-    testWidgets('AC-19: $name', (tester) async {
-      tester.view.physicalSize = _surfaceSize;
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-
-      await tester.pumpWidget(_framed(component, scale));
-
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/components/$name.png'),
-      );
-    });
+    testGolden(
+      'AC-19 (#51): $name',
+      goldenFile: 'goldens/components/$name.png',
+      surface: _surfaceSize,
+      pumpState: (tester) =>
+          tester.pumpWidget(GoldenFrame(_padded(component), textScale: scale)),
+    );
   }
 }
