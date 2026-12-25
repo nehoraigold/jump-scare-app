@@ -46,8 +46,7 @@ void main() {
     expect(AppSpacing.stackGap, 16);
     expect(AppSpacing.screenTop, 100);
     expect(AppSizes.statusIcon, 48);
-    expect(AppSizes.timerPanelWidth, 300);
-    expect(AppSizes.timerPanelWidthFactor, 0.9);
+    expect(AppSizes.timerPanelMaxWidth, 300);
   });
 
   test('AC-9: the shadow and seed-era color tokens are gone', () {

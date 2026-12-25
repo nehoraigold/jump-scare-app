@@ -3,6 +3,7 @@ import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/scare_at.dart';
@@ -50,6 +51,21 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('Watch Movie'), findsOneWidget);
+  });
+
+  testWidgets('#78 E-7: the playing movie screen fits at text scale 2.0', (
+    tester,
+  ) async {
+    final app = await _pumpApp(tester, [_movie]);
+    await app.openMovie(tester, _movie.title);
+
+    await tester.tap(find.text('Watch Movie'));
+    await tester.pump();
+    app.clock.tickAt(const Duration(hours: 1, minutes: 59, seconds: 59));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byTooltip(PlaybackComponent.pauseLabel), findsOneWidget);
   });
 
   testWidgets('AC-23: the About tab fits at text scale 2.0', (tester) async {
