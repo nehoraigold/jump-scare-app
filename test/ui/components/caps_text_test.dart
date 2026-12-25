@@ -1,0 +1,52 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/ui/components/caps_text.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'component_harness.dart';
+
+void main() {
+  testWidgets('shows upper case and is read as written', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpComponent(tester, const CapsText('Next warning in'));
+
+    expect(find.text('NEXT WARNING IN'), findsOneWidget);
+    expect(find.bySemanticsLabel('Next warning in'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('passes style and alignment to the text', (tester) async {
+    const style = TextStyle(fontSize: 31);
+    await pumpComponent(
+      tester,
+      const CapsText('x', style: style, textAlign: TextAlign.center),
+    );
+
+    final text = tester.widget<Text>(find.text('X'));
+    expect(text.style, style);
+    expect(text.textAlign, TextAlign.center);
+  });
+
+  testWidgets('is not a heading on its own', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpComponent(tester, const CapsText('Plain'));
+
+    expect(
+      tester.getSemantics(find.text('PLAIN')),
+      isSemantics(label: 'Plain', isHeader: false),
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('the countdown hero label uses CapsText', (tester) async {
+    await pumpComponent(tester, const ScareCountdownHero(countdown: null));
+
+    expect(
+      find.descendant(
+        of: find.byType(ScareCountdownHero),
+        matching: find.byType(CapsText),
+      ),
+      findsOneWidget,
+    );
+  });
+}
