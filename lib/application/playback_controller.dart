@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:jump_scare_app/application/playback_status.dart';
 import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/domain/jump_scare_alert.dart';
 import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movie_end.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
 import 'package:jump_scare_app/domain/scare_countdown.dart';
 
@@ -33,14 +35,22 @@ class PlaybackController extends ChangeNotifier {
 
   Movie? _movie;
   JumpScareSchedule _schedule = JumpScareSchedule.empty;
+  MovieEnd _end = MovieEnd.unknown;
   Duration _checkedUntil = _beforeStart;
   bool _hasStarted = false;
+  bool _isFinished = false;
 
   Duration get elapsed => Duration(seconds: _clock.elapsed.inSeconds);
 
   bool get isPlaying => _clock.isRunning;
 
   bool get hasStarted => _hasStarted;
+
+  PlaybackStatus get status {
+    if (_isFinished) return PlaybackStatus.finished;
+    if (!_hasStarted) return PlaybackStatus.notStarted;
+    return isPlaying ? PlaybackStatus.playing : PlaybackStatus.paused;
+  }
 
   JumpScare? get nextJumpScare => _schedule.nextAfter(_checkedUntil);
 
@@ -55,7 +65,7 @@ class PlaybackController extends ChangeNotifier {
   double get progress => _schedule.progressAt(elapsed);
 
   void start() {
-    if (_movie == null || _clock.isRunning) return;
+    if (_movie == null || _clock.isRunning || _isFinished) return;
     _clock.start();
     _hasStarted = true;
     notifyListeners();
@@ -69,26 +79,49 @@ class PlaybackController extends ChangeNotifier {
 
   void toggle() => isPlaying ? pause() : start();
 
+  /// If the movie is over, goes back to [PlaybackStatus.notStarted] so it can
+  /// be watched again. Otherwise does nothing.
+  void dismissFinished() {
+    if (!_isFinished) return;
+    _resetSession();
+    notifyListeners();
+  }
+
   // Null means no movie has been opened yet. Going Back leaves the selection
   // as it was, so a viewer browsing the list mid-movie still gets warned.
   void _onSelectionChanged() {
     final movie = _selection.value;
     if (movie == null || identical(movie, _movie)) return;
     _movie = movie;
-    _clock.reset();
     _schedule = JumpScareSchedule(movie.jumpScares);
-    _checkedUntil = _beforeStart;
-    _hasStarted = false;
+    _end = MovieEnd(movie);
+    _resetSession();
     notifyListeners();
   }
 
+  void _resetSession() {
+    _clock.reset();
+    _checkedUntil = _beforeStart;
+    _hasStarted = false;
+    _isFinished = false;
+  }
+
+  // Alerts come before finishing, so a scare at the very end still warns.
   void _onTick(Duration _) {
+    if (_isFinished) return;
     final now = _clock.elapsed;
     final due = _schedule.dueBetween(after: _checkedUntil, upTo: now);
     final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
     _checkedUntil = now;
     if (due.isNotEmpty) _alert.warn(due.last);
+    if (_end.hasPassed(now)) return _finish();
     if (due.isNotEmpty || secondChanged) notifyListeners();
+  }
+
+  void _finish() {
+    _clock.pause();
+    _isFinished = true;
+    notifyListeners();
   }
 
   @override
