@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
-import '../small_test_text.dart';
 
 final _movie = movieWithScaresAt('Movie A', [seconds(5), seconds(9)]);
 
@@ -31,8 +30,6 @@ Future<void> _watchUntil(
 }
 
 void main() {
-  useSmallTestText();
-
   testWidgets('E-8: Back before starting leaves playback at 0:00', (
     tester,
   ) async {

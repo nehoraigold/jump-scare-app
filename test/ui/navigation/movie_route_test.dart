@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
-import '../small_test_text.dart';
 
 final _movie = movieWithScaresAt('Movie A', [seconds(5)]);
 
@@ -25,8 +24,6 @@ Future<AppHarness> _openMovie(WidgetTester tester) async {
 }
 
 void main() {
-  useSmallTestText();
-
   testWidgets('AC-1: opening a movie pushes a route', (tester) async {
     await _openMovie(tester);
 

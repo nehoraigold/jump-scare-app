@@ -4,7 +4,6 @@ import 'package:jump_scare_app/ui/components/playback_component.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
-import '../small_test_text.dart';
 
 const _watchMovie = 'Watch Movie';
 const _at5s = '0:00:05 (minor)';
@@ -26,8 +25,6 @@ double _top(WidgetTester tester, String text) =>
     tester.getTopLeft(find.text(text)).dy;
 
 void main() {
-  useSmallTestText();
-
   testWidgets('AC-11: shows the movie title', (tester) async {
     await _open(tester, _outOfOrder);
 

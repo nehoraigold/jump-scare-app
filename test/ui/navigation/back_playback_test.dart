@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
-import '../small_test_text.dart';
 
 final _movieA = movieWithScaresAt('Movie A', [seconds(5)]);
 final _movieB = movieWithScaresAt('Movie B', [seconds(8)]);
@@ -26,8 +25,6 @@ Future<AppHarness> _watchMovieA(WidgetTester tester) async {
 }
 
 void main() {
-  useSmallTestText();
-
   final backs = <String, Future<void> Function(WidgetTester)>{
     'system Back': (tester) => tester.binding.handlePopRoute(),
     'the on-screen button': (tester) => tester.tap(find.byType(BackButton)),

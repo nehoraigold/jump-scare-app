@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
-import '../small_test_text.dart';
 
 final _movie = movieWithScaresAt('The Haunting', [seconds(5)]);
 
@@ -43,8 +42,6 @@ void _expectShowsPlay() {
 }
 
 void main() {
-  useSmallTestText();
-
   testWidgets('AC-7: just after starting, the timer reads 0:00:00', (
     tester,
   ) async {

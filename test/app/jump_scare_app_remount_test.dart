@@ -36,19 +36,6 @@ Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
 }
 
 void main() {
-  setUp(() {
-    // The test font is wider than E1234 and the timer card is a fixed 300px.
-    TestWidgetsFlutterBinding
-            .instance
-            .platformDispatcher
-            .textScaleFactorTestValue =
-        0.5;
-  });
-  tearDown(
-    () => TestWidgetsFlutterBinding.instance.platformDispatcher
-        .clearTextScaleFactorTestValue(),
-  );
-
   testWidgets('AC-24: a remounted app warns once when a scare passes', (
     tester,
   ) async {
