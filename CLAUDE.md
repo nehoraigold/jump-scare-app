@@ -44,7 +44,7 @@ The full rules are in `docs/ARCHITECTURE.md`. In short:
 
 If you change something a doc describes, update the doc in the same PR.
 
-Owner-only skills: `/add-idea` adds to `docs/IDEAS.md`, and `/open-issue` files a rough issue for PM triage. Agents don't use them.
+Owner-only skills: `/add-idea` adds to `docs/IDEAS.md`, `/open-issue` files a rough issue for PM triage, and `/status-report` shows what needs the owner (read-only). Agents don't use them.
 
 ## Trust boundary
 

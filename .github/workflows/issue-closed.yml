@@ -1,0 +1,22 @@
+name: Issue closed
+
+# A closed issue is no longer being worked on, so drop the in-progress claim.
+# (The developer keeps in-progress on an issue until its PR merges and closes it.)
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  release-claim:
+    if: contains(github.event.issue.labels.*.name, 'in-progress')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - run: gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label in-progress
