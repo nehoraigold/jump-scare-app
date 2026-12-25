@@ -41,7 +41,7 @@ class MovieScreen extends StatelessWidget {
               Row(
                 children: [
                   const BackButton(),
-                  Center(
+                  Flexible(
                     child: Text(
                       movie.title,
                       style: Theme.of(context).textTheme.headlineLarge,
