@@ -28,7 +28,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 
 - **Names say what things are and do.** `PlaybackClock.elapsed`, not `currTime`. Booleans read as questions: `isPlaying`. Avoid abbreviations.
 - **Small functions:** about 20 lines or fewer, one level of abstraction each, three parameters or fewer (use a parameter object beyond that).
-- **Small files:** about 150 lines or fewer, **one public type per file**, with the file named after the type (`playback_clock.dart` → `PlaybackClock`).
+- **Small files:** 150 lines or fewer (checked by test), **one public type per file**, with the file named after the type (`playback_clock.dart` → `PlaybackClock`).
 - **Minimal comments.** Code explains *what*; a comment may explain *why* when the reason isn't obvious. No commented-out code, no `TODO`s without an issue number, no doc comments that restate the name.
 - **No magic values.** Durations, sizes, colors and strings go in named constants or the theme.
 - **Immutability by default:** `final` fields, `const` constructors, models that never change after creation.
@@ -45,18 +45,23 @@ The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutt
 ```
 lib/
   main.dart              # composition root: builds the object graph and calls runApp
+  app/                   # composition root helpers next to main.dart; may import every layer
   domain/                # pure Dart: models, interfaces (ports), business rules. No Flutter, no http.
   data/                  # implements domain interfaces: HTTP, JSON mapping, storage
   application/           # state holders (ChangeNotifier) that orchestrate domain interfaces
   ui/
     theme/               # design tokens and ThemeData. Owned by the designer.
-    screens/             # one folder per screen
+    screens/             # one file per screen; a folder only when it has private widgets
     components/          # reusable widgets
 ```
 
 **Dependency rule:** `ui → application → domain ← data`. Nothing imports from `ui`. `domain` imports nothing from the other layers. A violation is a blocking review comment.
 
+test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
+
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
+
+The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
 
@@ -94,7 +99,7 @@ The backend URL is build-time configuration (`--dart-define=BACKEND_URL`), check
 
 ```mermaid
 flowchart TB
-    main[main.dart<br/>composition root]
+    main[main.dart and app/<br/>composition root]
     subgraph ui[ui]
         screens[screens/]
         components[components/]
