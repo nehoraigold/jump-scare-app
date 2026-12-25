@@ -4,7 +4,7 @@
 **Status:** Inspiration only; nothing here is decided or required  
 **Platforms:** iOS and Android, mobile-first
 
-> **These are ideas, not requirements.** Nothing in this document or its mockups has to be implemented. The product manager and designer choose what to adopt, adapt or drop. Where the text sounds definite ("must", "required", "selected", "out of scope", "MVP"), read it as a suggestion. Decisions belong in issues, `docs/PRODUCT.md` and `docs/DESIGN.md`, which win wherever they differ from this document.
+> **These are ideas, not requirements.** Nothing in this document or its mockups has to be implemented. The product manager and designer choose what to adopt, adapt or drop. Where the text sounds definite ("must", "required", "selected", "out of scope", "MVP"), read it as a suggestion. Decisions belong in issues (including their tech plans), `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/ARCHITECTURE.md`, which win wherever they differ from this document. That includes its technical guidance, such as data modeling and background timers.
 
 > **The app's name is undecided.** "NoJump" in the text, mockups and logo is only a placeholder. "ScaredyCat" is another idea. Don't rename the app or build branding around either name until the owner decides.
 
