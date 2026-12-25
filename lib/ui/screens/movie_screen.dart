@@ -3,11 +3,10 @@ import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/jump_scare_tally.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
-import 'package:jump_scare_app/ui/components/playback_control.dart';
-import 'package:jump_scare_app/ui/components/playback_progress.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
-import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/components/scare_summary.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen/movie_timer_layout.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,7 +28,7 @@ class MovieScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: playback.hasStarted
-            ? _TimerLayout(movie.title, playback)
+            ? MovieTimerLayout(movie.title, playback)
             : _idleLayout(context, playback),
       ),
     );
@@ -38,7 +37,7 @@ class MovieScreen extends StatelessWidget {
   Widget _idleLayout(BuildContext context, PlaybackController playback) {
     final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
     final blocks = <Widget>[
-      _TitleRow(movie.title),
+      MovieTitleRow(movie.title),
       ..._idleBlocks(context, playback),
       if (jumpScares.isNotEmpty) const _SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
@@ -69,66 +68,6 @@ class MovieScreen extends StatelessWidget {
       ),
     ];
   }
-}
-
-/// Keeps the control in thumb reach, and scrolls rather than overflow.
-class _TimerLayout extends StatelessWidget {
-  const _TimerLayout(this.title, this.playback);
-
-  final String title;
-  final PlaybackController playback;
-
-  @override
-  Widget build(BuildContext context) => CustomScrollView(
-    slivers: [
-      SliverFillRemaining(
-        hasScrollBody: false,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.screenEdge),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _TitleRow(title),
-              const Spacer(),
-              ScareCountdownHero(countdown: playback.countdown),
-              const SizedBox(height: AppSpacing.xl),
-              PlaybackProgress(
-                progress: playback.progress,
-                elapsed: playback.elapsed,
-              ),
-              const Spacer(),
-              Center(
-                child: PlaybackControl(
-                  isPlaying: playback.isPlaying,
-                  onPressed: playback.toggle,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
-class _TitleRow extends StatelessWidget {
-  const _TitleRow(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      const BackButton(),
-      Flexible(
-        child: Text(
-          title,
-          style: Theme.of(context).textTheme.headlineLarge,
-          textAlign: TextAlign.center,
-        ),
-      ),
-    ],
-  );
 }
 
 /// Upper case only on screen, so screen readers say the words instead of

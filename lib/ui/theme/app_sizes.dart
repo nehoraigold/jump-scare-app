@@ -5,4 +5,8 @@ abstract final class AppSizes {
   static const double playbackControl = 72;
   static const double playbackControlIcon = 40;
   static const double progressBar = 6;
+
+  /// Below this width, scaled with the text, the adjust-time buttons wrap to
+  /// two rows of two.
+  static const double adjustTimeButtonMinWidth = 64;
 }

@@ -103,6 +103,8 @@ Jump scare order is known only to JumpScareSchedule; UI lists scares through Jum
 
 Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks only trigger re-evaluation, and `PlaybackController` alerts for every jump scare crossed since its last check (why: #5).
 
+Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`JumpScareSchedule.end`; it sets the alert boundary to the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109).
+
 The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `JumpScareSchedule.progressAt`; widgets never subtract scare times or compare against the threshold (why: #105).
 
 ## System
@@ -158,7 +160,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105 and #107.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #107 and #109.
 
 ```mermaid
 classDiagram
@@ -182,12 +184,20 @@ classDiagram
             +start()
             +pause()
             +reset()
+            +seekTo(Duration position)
+        }
+        class PlaybackRange {
+            +Duration end
+            +canMoveBack(Duration position) bool
+            +canMoveForward(Duration position) bool
+            +shift(Duration position, Duration offset) Duration
         }
         class JumpScareAlert {
             <<interface>>
             +warn(JumpScare jumpScare)
         }
         class JumpScareSchedule {
+            +Duration end
             +dueBetween(Duration after, Duration upTo) List
             +nextAfter(Duration elapsed) JumpScare
             +progressAt(Duration elapsed) double
@@ -231,9 +241,12 @@ classDiagram
             +JumpScare nextJumpScare
             +ScareCountdown countdown
             +double progress
+            +bool canMoveBack
+            +bool canMoveForward
             +start()
             +pause()
             +toggle()
+            +adjustBy(Duration offset)
         }
     }
     namespace ui {
@@ -259,6 +272,8 @@ classDiagram
         class PlaybackProgress
         class PrimaryActionButton
         class PlaybackControl
+        class AdjustTimeRow
+        class AdjustTimeButton
         class AppHeader
     }
 
@@ -305,6 +320,9 @@ classDiagram
     MovieScreen --> ScareCountdownHero
     MovieScreen --> PlaybackProgress
     MovieScreen --> PlaybackControl
+    MovieScreen --> AdjustTimeRow
+    AdjustTimeRow --> AdjustTimeButton
+    PlaybackController --> PlaybackRange
     ScareCountdownHero --> ScareCountdown
     PlaybackController --> ScareCountdown
     AppShell --> AppTheme
