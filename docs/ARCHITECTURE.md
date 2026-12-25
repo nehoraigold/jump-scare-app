@@ -53,7 +53,7 @@ Platform side effects (time, haptics, network, storage) always sit behind a doma
 
 ## System
 
-The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (ADR-006). Everything that touches the platform (network, assets, time, haptics) sits behind a domain interface.
+The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (why: #37). Everything that touches the platform (network, assets, time, haptics) sits behind a domain interface.
 
 ```mermaid
 flowchart LR
@@ -74,6 +74,8 @@ flowchart LR
     haptics -. feels it .-> viewer
     config -. configures .-> app
 ```
+
+Movie data source is chosen at build time in the composition root: a blank `BACKEND_URL` reads the bundled `assets/movies.json`, and a set but invalid value fails fast instead of falling back to bundled data (why: #37).
 
 ### Classes today (`main` at `eacd8c1`)
 
@@ -396,13 +398,10 @@ Record each significant decision as `### ADR-NNN: Title` with **Context / Decisi
 **Context:** CI installed whatever Flutter was current on `stable`. Flutter 3.47 turned `main` red without a code change, and the committed `pubspec.lock` was never the one CI tested. **Decision:** Pin one exact Flutter version in `.github/actions/setup-flutter/action.yml`, which every workflow that needs Flutter uses. CI runs `flutter pub get --enforce-lockfile`. Bumps happen only in a dedicated PR (see `docs/TESTING.md`). Rejected: `environment.flutter` + `flutter-version-file` (couples the pin to pub's loose constraint resolution and collides with `environment` changes), a repository variable (lives outside the repo, so a bump isn't reviewed), and repeating the version in each workflow (not DRY). **Consequences:** Builds are reproducible and toolchain changes get reviewed. Someone has to bump the version deliberately, and local developers should use the same version.
 
 ### ADR-003: Backend URL is build-time configuration, HTTPS only
-**Context:** The backend host was hard-coded (a temporary ngrok host over plain `http`). **Decision:** The base URL comes from `--dart-define=BACKEND_URL=https://<host>/`. The composition root validates it with `BackendUri.parse`: it must be absolute, use `https`, have a host, and have no query or fragment. A set but invalid value fails fast at startup with a message naming `BACKEND_URL`. A missing or blank value selects the bundled data instead (ADR-006). **Consequences:** No host is committed, and each build targets its backend explicitly. Local development against an `http://` backend needs a TLS tunnel. Relaxing HTTPS-only needs a new ADR.
+**Context:** The backend host was hard-coded (a temporary ngrok host over plain `http`). **Decision:** The base URL comes from `--dart-define=BACKEND_URL=https://<host>/`. The composition root validates it with `BackendUri.parse`: it must be absolute, use `https`, have a host, and have no query or fragment. A set but invalid value fails fast at startup with a message naming `BACKEND_URL`. A missing or blank value selects the bundled data instead (why: #37). **Consequences:** No host is committed, and each build targets its backend explicitly. Local development against an `http://` backend needs a TLS tunnel. Relaxing HTTPS-only needs a new ADR.
 
 ### ADR-004: Ports report failures as sealed exception types
 **Context:** Callers must handle every way a port can fail, and the UI must show a distinct message per failure. **Decision:** A port documents one `sealed` exception base (for example `MovieLoadFailure`) and its implementations translate every expected error into a subtype of it. Nothing else may escape, except `Error`s, which are bugs. Dart requires a sealed class's subtypes to live in the same library, so a sealed hierarchy may share one file. This is the only exception to "one public type per file". **Consequences:** `switch` over a failure is checked for exhaustiveness by the compiler, and adding a failure type breaks every switch that must handle it.
 
 ### ADR-005: Use `material_ui` instead of `package:flutter/material.dart`
 **Context:** Flutter 3.47 deprecated `package:flutter/material.dart`. The Material library now ships as the first-party pub package `material_ui`. Suppressing the deprecation hides other deprecated-API use from the analyzer. **Decision:** Depend on `material_ui` and import `package:material_ui/material_ui.dart` in UI code and widget tests. Non-UI layers import only `package:flutter/foundation.dart` (or nothing from Flutter). Never import both Material libraries, because their types are distinct. `test/tooling/material_ui_migration_test.dart` fails if a `flutter/material.dart` import or a deprecation suppression comes back. **Consequences:** Requires Flutter ≥ 3.47 and Dart ≥ 3.13 (CI pins 3.50.4, see ADR-002). Material updates now arrive through `pubspec` bumps instead of SDK upgrades. Packages that still use `flutter/material` types can't be mixed into our theme.
-
-### ADR-006: Movie data source chosen at build time: bundled asset by default, backend when `BACKEND_URL` is set
-**Context:** No backend is running, and the app must be usable now. **Decision:** `MovieReaderFactory` (`lib/app/`) picks the `MovieReader` in the composition root. A blank `BACKEND_URL` selects `BundledMovieReader`, which reads `assets/movies.json` through an injected `AssetBundle`. Any other value selects `HttpMovieReader`, and an invalid value still fails fast through `BackendUri.parse` rather than falling back silently to bundled data. Both readers decode through `MoviePayloadDecoder`, the one place that turns bytes into movies and maps decoding errors to `MovieDataFailure`. **Consequences:** The app works with no backend. Bundled data only changes with a release. Falling back to the bundled data when the backend is unreachable is a follow-up decorator over two `MovieReader`s.
