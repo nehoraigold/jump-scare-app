@@ -4,6 +4,7 @@ import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 import 'golden_test_case.dart';
 
 /// The second scare is past a third of the way, so the bar shows clearly.
@@ -17,8 +18,7 @@ Future<void> _playTo(WidgetTester tester, Duration elapsed) async {
   final app = AppHarness([_movie]);
   await app.pump(tester);
   await app.openMovie(tester, _movie.title);
-  await tester.tap(find.text(MovieScreen.watchLabel));
-  await tester.pumpAndSettle();
+  await watchMovie(tester);
   app.clock.tickAt(elapsed);
   await tester.pumpAndSettle();
 }

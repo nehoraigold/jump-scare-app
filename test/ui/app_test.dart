@@ -7,12 +7,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/pending_movie_reader.dart';
+import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
 JumpScareApp _app() => JumpScareApp(
   movieReader: PendingMovieReader(),
   createPlaybackClock: FakePlaybackClock.new,
   jumpScareAlert: RecordingJumpScareAlert(),
+  hapticDevice: RecordingHapticDevice(),
 );
 
 void main() {

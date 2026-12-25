@@ -1,6 +1,7 @@
 import 'package:jump_scare_app/ui/components/app_header.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
+import 'package:jump_scare_app/ui/components/secondary_action_button.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,6 +22,22 @@ final _cases = <String, (Widget, double)>{
   'primary_action_button_2x': (
     PrimaryActionButton(label: 'Start movie', onPressed: () {}),
     2.0,
+  ),
+  'secondary_action_button': (
+    SecondaryActionButton(
+      label: 'Test vibration',
+      icon: Icons.vibration,
+      onPressed: () {},
+    ),
+    1.0,
+  ),
+  'secondary_action_button_disabled': (
+    const SecondaryActionButton(
+      label: 'Test vibration',
+      icon: Icons.vibration,
+      onPressed: null,
+    ),
+    1.0,
   ),
   'playback_control_playing': (
     PlaybackControl(isPlaying: true, onPressed: () {}),

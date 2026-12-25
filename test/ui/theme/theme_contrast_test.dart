@@ -45,6 +45,12 @@ void main() {
     });
   });
 
+  test('#110 AC-12: the status card warning text reaches 4.5:1', () {
+    final ratio = contrastRatio(_scheme.error, _scheme.surfaceContainer);
+
+    expect(ratio, greaterThanOrEqualTo(_textMinimum));
+  });
+
   test('AC-8: the accent can be text and a component border', () {
     final ratio = contrastRatio(_scheme.primary, _scheme.surface);
 

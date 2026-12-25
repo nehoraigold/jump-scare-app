@@ -8,6 +8,8 @@ import 'package:jump_scare_app/ui/components/playback_progress.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/components/scare_summary.dart';
+import 'package:jump_scare_app/ui/components/section_heading.dart';
+import 'package:jump_scare_app/ui/navigation/ready_route.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,17 +32,17 @@ class MovieScreen extends StatelessWidget {
       body: SafeArea(
         child: playback.hasStarted
             ? _TimerLayout(movie.title, playback)
-            : _idleLayout(context, playback),
+            : _idleLayout(context),
       ),
     );
   }
 
-  Widget _idleLayout(BuildContext context, PlaybackController playback) {
+  Widget _idleLayout(BuildContext context) {
     final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
     final blocks = <Widget>[
       _TitleRow(movie.title),
-      ..._idleBlocks(context, playback),
-      if (jumpScares.isNotEmpty) const _SectionHeading(jumpScaresHeading),
+      ..._idleBlocks(context),
+      if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
     ];
     return Padding(
@@ -53,14 +55,14 @@ class MovieScreen extends StatelessWidget {
     );
   }
 
-  List<Widget> _idleBlocks(BuildContext context, PlaybackController playback) {
+  List<Widget> _idleBlocks(BuildContext context) {
     final tally = JumpScareTally(movie.jumpScares);
     return [
       if (!tally.isEmpty) ScareSummary(tally),
       PrimaryActionButton(
         label: watchLabel,
         icon: Icons.play_arrow_rounded,
-        onPressed: playback.start,
+        onPressed: () => ReadyRoute.open(context, movie),
       ),
       Text(
         watchHint,
@@ -128,23 +130,5 @@ class _TitleRow extends StatelessWidget {
         ),
       ),
     ],
-  );
-}
-
-/// Upper case only on screen, so screen readers say the words instead of
-/// spelling them out.
-class _SectionHeading extends StatelessWidget {
-  const _SectionHeading(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Text(
-      text.toUpperCase(),
-      semanticsLabel: text,
-      style: AppTypography.label(Theme.of(context)),
-    ),
   );
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
+import 'watch_movie.dart';
 
 const _watchMovie = 'Watch Movie';
 const _start = '0:00:00';
@@ -18,10 +19,7 @@ Future<AppHarness> _openMovie(WidgetTester tester, String title) async {
   return app;
 }
 
-Future<void> _watch(WidgetTester tester) async {
-  await tester.tap(find.text(_watchMovie));
-  await tester.pump();
-}
+Future<void> _watch(WidgetTester tester) => watchMovie(tester);
 
 void main() {
   testWidgets('AC-34: tapping a movie opens it ready to watch', (tester) async {

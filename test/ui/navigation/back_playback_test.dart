@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 
 final _movieA = movieWithScaresAt('Movie A', [seconds(5)]);
 final _movieB = movieWithScaresAt('Movie B', [seconds(8)]);
@@ -17,8 +18,7 @@ Future<AppHarness> _watchMovieA(WidgetTester tester) async {
   final app = AppHarness([_movieA, _movieB]);
   await app.pump(tester);
   await app.openMovie(tester, _movieA.title);
-  await tester.tap(find.text('Watch Movie'));
-  await tester.pump();
+  await watchMovie(tester);
   app.clock.tickAt(seconds(3));
   await tester.pump();
   return app;

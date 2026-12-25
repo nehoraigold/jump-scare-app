@@ -5,6 +5,7 @@ import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import '../../architecture/source_file.dart';
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 
 void main() {
   test('AC-25: MovieTile and the old empty text are gone from lib/', () {
@@ -31,8 +32,7 @@ void main() {
     await app.pump(tester);
 
     await app.openMovie(tester, SampleMovies.haunting.title);
-    await tester.tap(find.text('Watch Movie'));
-    await tester.pump();
+    await watchMovie(tester);
     app.clock.tickAt(SampleMovies.haunting.jumpScares.first.time);
     await tester.pump();
     expect(app.alert.warned, SampleMovies.haunting.jumpScares);
