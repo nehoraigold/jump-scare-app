@@ -1,0 +1,121 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'design_token_check.dart';
+import 'source_file.dart';
+import 'temp_project.dart';
+
+const _check = DesignTokenCheck();
+
+/// The first line of every planted widget file, so source lines start at 2.
+const _widgetImport = "import 'package:material_ui/material_ui.dart';\n";
+
+const _forbiddenLines = [
+  'color: Colors.red,',
+  "fontFamily: 'X',",
+  'fontFamily: "X",',
+  'width: 300,',
+  'height: 10,',
+  'size: 48,',
+  'radius: 4,',
+  'widthFactor: 0.9,',
+  'blurRadius: 8,',
+  'spreadRadius: 2,',
+  'elevation: 1,',
+  'vertical: 100,',
+  'horizontal: 20,',
+  'top: 5,',
+  'bottom: 5,',
+  'left: 5,',
+  'right: 5,',
+  'padding: const EdgeInsets.all(20.0),',
+  'padding: EdgeInsets.symmetric(vertical: 1),',
+  'EdgeInsets.only(left: 2),',
+  'borderRadius: BorderRadius.circular(20),',
+  'Radius.circular(4),',
+  'offset: const Offset(-3, 3),',
+  'static const _iconSize = 48;',
+  'const double _gap = 8.0;',
+];
+
+const _allowedLines = [
+  'padding: const EdgeInsets.all(AppSpacing.md),',
+  'width: AppSizes.timerPanelWidth,',
+  'width: double.infinity,',
+  'color: Theme.of(context).colorScheme.primary,',
+  'color: AppColors.playToggle,',
+  "static const message = 'Loading movies...';",
+  'fontFamily: AppTypography.countdownFontFamily,',
+];
+
+void main() {
+  late TempProject project;
+
+  setUp(() => project = TempProject());
+  tearDown(() => project.delete());
+
+  SourceFile planted(String libPath, String source) => SourceFile(
+    project.write('lib/$libPath', source),
+    libRoot: project.libRoot,
+  );
+
+  /// The problems of a widget file at [libPath] whose body is [source].
+  List<String> problemsOf(String libPath, String source) =>
+      _check.problemsIn([planted(libPath, '$_widgetImport$source')]);
+
+  test('AC-3b: each design literal in a widget file is reported', () {
+    for (final line in _forbiddenLines) {
+      final problems = problemsOf('ui/components/a.dart', line);
+
+      expect(problems, hasLength(1), reason: line);
+      expect(problems.single, 'lib/ui/components/a.dart:2: $line');
+    }
+  });
+
+  test('AC-3b: named tokens and theme lookups pass', () {
+    for (final line in _allowedLines) {
+      expect(problemsOf('ui/screens/a.dart', line), isEmpty, reason: line);
+    }
+  });
+
+  test('AC-3b and E-1: everything under lib/ui/theme/ is allowed', () {
+    final source = _forbiddenLines.join('\n');
+
+    expect(problemsOf('ui/theme/app_theme.dart', source), isEmpty);
+  });
+
+  test('AC-3b: literals outside lib/ui/ are not checked', () {
+    const source = 'const delay = Duration(seconds: 5);\nconst _max = 3;';
+
+    expect(problemsOf('application/a.dart', source), isEmpty);
+    expect(problemsOf('data/a.dart', 'width: 300,'), isEmpty);
+  });
+
+  test('E-2: no files and an empty lib/ui/ give no problems', () {
+    expect(_check.problemsIn(const []), isEmpty);
+    expect(problemsOf('ui/empty.dart', ''), isEmpty);
+    expect(_check.problemsIn([planted('ui/blank.dart', '')]), isEmpty);
+  });
+
+  test('a pure Dart helper under lib/ui/ is not a widget file', () {
+    final helper = planted('ui/formatting/f.dart', 'const _width = 2;');
+
+    expect(_check.problemsIn([helper]), isEmpty);
+  });
+
+  test('E-3: a problem names its line, and comments are checked too', () {
+    final problems = problemsOf('ui/a.dart', 'class A {}\n\n  // width: 300\n');
+
+    expect(problems, ['lib/ui/a.dart:4: // width: 300']);
+  });
+
+  test('E-4: several problems in one file are all reported', () {
+    final problems = problemsOf(
+      'ui/a.dart',
+      'width: 300,\nheight: AppSizes.x,\ncolor: Colors.red,\n',
+    );
+
+    expect(problems, hasLength(2));
+    expect(problems.first, startsWith('lib/ui/a.dart:2:'));
+    expect(problems.last, startsWith('lib/ui/a.dart:4:'));
+  });
+}
