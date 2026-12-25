@@ -7,6 +7,7 @@ abstract final class SampleMovies {
     title: 'The Haunting',
     director: 'Jane Doe',
     year: '1999',
+    runtime: Duration(minutes: 90),
     jumpScares: [
       JumpScare(
         time: Duration(minutes: 10),

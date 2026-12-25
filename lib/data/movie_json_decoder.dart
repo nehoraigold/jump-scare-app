@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:jump_scare_app/data/clock_time.dart';
 import 'package:jump_scare_app/data/json_field.dart';
 import 'package:jump_scare_app/data/jump_scare_json_decoder.dart';
 import 'package:jump_scare_app/domain/jump_scare.dart';
@@ -19,11 +20,21 @@ abstract final class MovieJsonDecoder {
       director: JsonField.optionalString(fields, 'director'),
       year: JsonField.optionalString(fields, 'year'),
       jumpScares: _decodeJumpScares(fields['jumpScares']),
+      runtime: _decodeRuntime(JsonField.optionalString(fields, 'runtime')),
     ),
     _ => throw const FormatException(
       'A movie must be an object with a string "title"',
     ),
   };
+
+  static Duration? _decodeRuntime(String? text) {
+    if (text == null) return null;
+    final runtime = ClockTime.parse(text);
+    if (runtime == Duration.zero) {
+      throw FormatException('"runtime" must be after 0:00:00', text);
+    }
+    return runtime;
+  }
 
   static List<JumpScare> _decodeJumpScares(Object? json) => switch (json) {
     null => const [],

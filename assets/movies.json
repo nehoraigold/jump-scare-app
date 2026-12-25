@@ -3,6 +3,7 @@
     "title": "Sample: The Hollow House",
     "director": "Sample Director",
     "year": "2024",
+    "runtime": "1:35:00",
     "jumpScares": [
       {
         "time": "0:12:30",
@@ -25,6 +26,7 @@
     "title": "Sample: Whispering Pines",
     "director": "Sample Director",
     "year": "2025",
+    "runtime": "1:28:00",
     "jumpScares": [
       {
         "time": "0:33:15",
