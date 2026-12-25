@@ -3,6 +3,7 @@ import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_type_style.dart';
 import 'package:jump_scare_app/ui/theme/app_radius.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
+import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A movie's scare counts as three equal stat tiles: total, major and minor.
@@ -57,14 +58,7 @@ class _StatTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           _fitted(Text('$count', style: theme.textTheme.headlineSmall)),
-          _fitted(
-            Text(
-              label,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
+          _fitted(Text(label, style: AppTypography.muted(theme))),
         ],
       ),
     ),

@@ -3,6 +3,7 @@ import 'package:jump_scare_app/ui/components/jump_scare_type_style.dart';
 import 'package:jump_scare_app/ui/formatting/format_duration.dart';
 import 'package:jump_scare_app/ui/theme/app_radius.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
+import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One jump scare: its type and time, with the description hidden until
@@ -67,19 +68,10 @@ class _JumpScareTileState extends State<JumpScareTile> {
         formatDuration(widget.jumpScare.time),
         style: theme.textTheme.titleLarge,
       ),
-      Text(
-        typeLabel,
-        style: theme.textTheme.bodyLarge?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
+      Text(typeLabel, style: AppTypography.muted(theme)),
     ],
   );
 
-  Widget _description(ThemeData theme) => Text(
-    widget.jumpScare.description,
-    style: theme.textTheme.bodyLarge?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    ),
-  );
+  Widget _description(ThemeData theme) =>
+      Text(widget.jumpScare.description, style: AppTypography.muted(theme));
 }

@@ -7,6 +7,7 @@ import 'package:jump_scare_app/ui/components/playback_component.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
 import 'package:jump_scare_app/ui/components/scare_summary.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
+import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -61,9 +62,7 @@ class MovieScreen extends StatelessWidget {
       Text(
         watchHint,
         textAlign: TextAlign.center,
-        style: theme.textTheme.bodyLarge?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
+        style: AppTypography.muted(theme),
       ),
     ];
   }
