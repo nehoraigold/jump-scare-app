@@ -15,11 +15,26 @@ The app is used **in a dark movie theater, mid-movie, often while scared**. That
 
 All design values live in code under `lib/ui/theme/`. Widgets must read them from `Theme.of(context)` or the token classes and never hard-code colors, sizes or fonts.
 
-| Token | Current value | Notes |
+**Look:** a dark, quiet horror mood. Blood red is the one signal color, used sparingly. Nothing glows, pulses or flashes. Dark only, no light theme. The countdown to the next scare is the main visual while watching. Inspiration, never copied: Shudder (mood), Letterboxd (browsing), Flighty (countdown as hero).
+
+The table below is the target. Issue #50 implements it; until then the code still uses `Colors.greenAccent` and the interim `AppSpacing` constants (`screenEdge` 20, `stackGap` 16).
+
+| Token | Value | Use |
 |---|---|---|
-| Color seed | `Colors.greenAccent` | Material 3 `ColorScheme.fromSeed` |
-| Timer font | `E1234` (`fonts/`) | Digital-clock look for the playback timer |
-| Spacing | `AppSpacing.screenEdge` 20, `AppSpacing.stackGap` 16 | Interim constants in `lib/ui/theme/app_spacing.dart`. Still needs a full scale. |
+| `background` | `#0B0B0D` | screen |
+| `surface` | `#16161A` | cards, search |
+| `surfaceHigh` | `#1F1F25` | expanded rows, pressed |
+| `outline` | `#2E2E36` | dividers |
+| `signal` | `#B3202A` | primary buttons, imminent countdown |
+| `onSignal` | `#F5F1EC` | text on signal |
+| `textPrimary` | `#E8E4DE` | body |
+| `textMuted` | `#A09A92` | meta text |
+| `error` | `#E5736F` | error text and icon |
+
+- **Type (1x):** `display` 28/w700, `headline` 24/w700, `title` 18/w600, `body` 16/w400, `label` 13/w500 uppercase, `countdown` 96. The `E1234` font (`fonts/`) is used for the countdown and timestamps. Headings may use a bundled OFL display font once the owner approves it.
+- **Spacing:** `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32. **Radius:** `card` 12, `button` 12. **Elevation:** none; use surface steps, not shadows.
+- **Motion:** 150 ms fades only, honoring reduce-motion. **Haptics:** at each scare, plus a light tap on Start and play/pause.
+- **Icons:** bundled Material rounded/outlined icons only, one per jump scare type, `warning_amber` as the fallback.
 
 ## Screens
 
