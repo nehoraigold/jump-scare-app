@@ -4,6 +4,7 @@ import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/scare_at.dart';
@@ -84,6 +85,9 @@ void main() {
     tester,
   ) async {
     final app = await _pumpApp(tester, [_longMovie]);
+    // At 2x the header and search field push the card below the fold.
+    await tester.ensureVisible(find.text(_longMovie.title));
+    await tester.pumpAndSettle();
     await app.openMovie(tester, _longMovie.title);
 
     final tile = find.text('0:42:00 (major)');
@@ -104,7 +108,7 @@ void main() {
     await _pumpApp(tester, const []);
 
     expect(tester.takeException(), isNull);
-    expect(find.text('No movies.'), findsOneWidget);
+    expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
   });
 
   testWidgets('E-7: the load error view fits at text scale 2.0', (

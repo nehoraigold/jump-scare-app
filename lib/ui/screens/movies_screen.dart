@@ -1,6 +1,11 @@
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movies_matching_title.dart';
-import 'package:jump_scare_app/ui/components/movie_tile.dart';
+import 'package:jump_scare_app/ui/components/app_header.dart';
+import 'package:jump_scare_app/ui/components/centered_message.dart';
+import 'package:jump_scare_app/ui/components/movie_card.dart';
+import 'package:jump_scare_app/ui/components/movie_search_field.dart';
+import 'package:jump_scare_app/ui/components/section_heading.dart';
+import 'package:jump_scare_app/ui/navigation/movie_route.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +14,10 @@ class MoviesScreen extends StatefulWidget {
 
   const MoviesScreen(this.allMovies, {super.key});
 
+  static const listHeading = 'All movies';
+  static const emptyTitle = 'No movies found';
+  static const emptyDetail = 'Try a different title.';
+
   @override
   State<MoviesScreen> createState() => _MoviesScreenState();
 }
@@ -16,29 +25,53 @@ class MoviesScreen extends StatefulWidget {
 class _MoviesScreenState extends State<MoviesScreen> {
   String _query = '';
 
-  Widget _movieTitles(List<Movie> movies) {
-    if (movies.isEmpty) {
-      return const Center(child: Text('No movies.'));
-    }
-    return Wrap(children: [for (final movie in movies) MovieTile(movie)]);
-  }
-
   @override
   Widget build(BuildContext context) {
     final movies = moviesMatchingTitle(widget.allMovies, _query);
     return SafeArea(
-      child: ListView(
-        children: [
-          Padding(
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(padding: _headerPadding, sliver: _header()),
+          SliverPadding(
             padding: const EdgeInsets.all(AppSpacing.screenEdge),
-            child: SearchBar(
-              leading: const Icon(Icons.search_rounded),
-              onChanged: (value) => setState(() => _query = value),
-            ),
+            sliver: movies.isEmpty ? _empty() : _results(movies),
           ),
-          _movieTitles(movies),
         ],
       ),
     );
   }
+
+  static const _headerPadding = EdgeInsets.fromLTRB(
+    AppSpacing.screenEdge,
+    AppSpacing.screenEdge,
+    AppSpacing.screenEdge,
+    0,
+  );
+
+  Widget _header() => SliverList.list(
+    children: [
+      const AppHeader(),
+      const SizedBox(height: AppSpacing.stackGap),
+      MovieSearchField(onChanged: (value) => setState(() => _query = value)),
+    ],
+  );
+
+  Widget _results(List<Movie> movies) => SliverList.separated(
+    itemCount: movies.length + 1,
+    separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.stackGap),
+    itemBuilder: (context, index) => index == 0
+        ? const SectionHeading(MoviesScreen.listHeading)
+        : _card(context, movies[index - 1]),
+  );
+
+  Widget _card(BuildContext context, Movie movie) =>
+      MovieCard(movie: movie, onTap: () => MovieRoute.open(context, movie));
+
+  Widget _empty() => const SliverFillRemaining(
+    hasScrollBody: false,
+    child: CenteredMessage(
+      title: MoviesScreen.emptyTitle,
+      detail: MoviesScreen.emptyDetail,
+    ),
+  );
 }

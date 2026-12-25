@@ -72,6 +72,6 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byType(MoviesScreen), findsOneWidget);
-    expect(find.text('No movies.'), findsOneWidget);
+    expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
   });
 }

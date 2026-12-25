@@ -1,82 +1,87 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/application/movie_selection.dart';
 import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/ui/components/movie_tile.dart';
+import 'package:jump_scare_app/domain/movies_matching_title.dart';
+import 'package:jump_scare_app/ui/components/movie_card.dart';
+import 'package:jump_scare_app/ui/components/movie_search_field.dart';
+import 'package:jump_scare_app/ui/components/section_heading.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 
 import '../../fakes/sample_movies.dart';
+import 'movies_screen_harness.dart';
 
 const _alien = Movie(title: 'Alien', jumpScares: []);
-const _hauntingAgain = Movie(title: 'Haunted Hill', jumpScares: []);
-
-Widget _host(List<Movie> movies) => ChangeNotifierProvider(
-  create: (_) => MovieSelection(),
-  child: MaterialApp(home: Scaffold(body: MoviesScreen(movies))),
-);
-
-Future<void> _search(WidgetTester tester, String query) async {
-  await tester.enterText(find.byType(SearchBar), query);
-  await tester.pump();
-}
-
-void _expectOnlyTitles(List<String> titles) {
-  expect(find.byType(MovieTile), findsNWidgets(titles.length));
-  for (final title in titles) {
-    expect(find.text(title), findsOneWidget);
-  }
-}
+const _hauntedHill = Movie(title: 'Haunted Hill', jumpScares: []);
+const _three = [...SampleMovies.two, _alien];
 
 void main() {
-  testWidgets('AC-9: every movie shows on first build', (tester) async {
-    await tester.pumpWidget(_host(SampleMovies.two));
+  testWidgets('AC-1: one MovieCard per movie, in input order', (tester) async {
+    await pumpMoviesScreen(tester, _three);
 
-    _expectOnlyTitles(['The Haunting', 'Quiet Film']);
+    expect(shownTitles(tester), [for (final movie in _three) movie.title]);
+    expect(find.byType(ElevatedButton), findsNothing);
   });
 
-  testWidgets('AC-10: typing filters the list, ignoring case', (tester) async {
-    await tester.pumpWidget(_host(SampleMovies.two));
+  testWidgets('AC-13: search field, then heading, then the first card', (
+    tester,
+  ) async {
+    await pumpMoviesScreen(tester, _three);
 
-    for (final partial in ['h', 'ha', 'hau', 'haun', 'haunt']) {
-      await _search(tester, partial);
+    final search = tester.getRect(find.byType(MovieSearchField));
+    final heading = tester.getRect(find.byType(SectionHeading));
+    final firstCard = tester.getRect(find.byType(MovieCard).first);
+    expect(find.text(MovieSearchField.hint), findsOneWidget);
+    expect(find.text(MoviesScreen.listHeading.toUpperCase()), findsOneWidget);
+    expect(search.bottom, lessThanOrEqualTo(heading.top));
+    expect(heading.bottom, lessThanOrEqualTo(firstCard.top));
+  });
+
+  testWidgets('AC-14: a query shows only matches, and clearing restores all', (
+    tester,
+  ) async {
+    await pumpMoviesScreen(tester, _three);
+
+    await searchMovies(tester, 'haunt');
+    expect(shownTitles(tester), [SampleMovies.haunting.title]);
+
+    await searchMovies(tester, '');
+    expect(shownTitles(tester), [for (final movie in _three) movie.title]);
+  });
+
+  testWidgets('AC-15: case and spaces filter like moviesMatchingTitle', (
+    tester,
+  ) async {
+    await pumpMoviesScreen(tester, _three);
+
+    for (final query in ['HAUNT', '  quiet  ', 'aLiEn']) {
+      await searchMovies(tester, query);
+      expect(shownTitles(tester), [
+        for (final movie in moviesMatchingTitle(_three, query)) movie.title,
+      ]);
     }
-    _expectOnlyTitles(['The Haunting']);
-
-    await _search(tester, 'HAUNT');
-    _expectOnlyTitles(['The Haunting']);
   });
 
-  testWidgets('AC-11: clearing the query shows every movie again', (
+  testWidgets('AC-19: rapid typing shows the result of the last query', (
     tester,
   ) async {
-    await tester.pumpWidget(_host(SampleMovies.two));
-    await _search(tester, 'haunt');
+    await pumpMoviesScreen(tester, _three);
 
-    await _search(tester, '');
+    for (final query in ['z', 'zz', 'q', 'qu', 'h', 'ha', 'x', 'a', 'al']) {
+      await tester.enterText(find.byType(SearchBar), query);
+    }
+    await searchMovies(tester, 'alien');
 
-    _expectOnlyTitles(['The Haunting', 'Quiet Film']);
+    expect(shownTitles(tester), [_alien.title]);
   });
 
-  testWidgets('AC-12: a query matching nothing shows "No movies."', (
+  testWidgets('new movies from the parent keep the current query', (
     tester,
   ) async {
-    await tester.pumpWidget(_host(SampleMovies.two));
+    await pumpMoviesScreen(tester, SampleMovies.two);
+    await searchMovies(tester, 'haunt');
 
-    await _search(tester, 'zzz');
+    await pumpMoviesScreen(tester, [_alien, _hauntedHill]);
 
-    expect(find.text('No movies.'), findsOneWidget);
-    expect(find.byType(MovieTile), findsNothing);
-  });
-
-  testWidgets('AC-13: new movies from the parent keep the current query', (
-    tester,
-  ) async {
-    await tester.pumpWidget(_host(SampleMovies.two));
-    await _search(tester, 'haunt');
-
-    await tester.pumpWidget(_host([_alien, _hauntingAgain]));
-
-    _expectOnlyTitles(['Haunted Hill']);
+    expect(shownTitles(tester), [_hauntedHill.title]);
   });
 }

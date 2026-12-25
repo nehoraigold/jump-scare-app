@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/ui/components/movie_card.dart';
 import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
-import 'package:jump_scare_app/ui/components/movie_tile.dart';
 import 'package:jump_scare_app/ui/components/playback_component.dart';
 import 'package:jump_scare_app/ui/screens/about_screen.dart';
 import 'package:jump_scare_app/ui/screens/main_screen.dart';
@@ -46,7 +46,7 @@ void main() {
       await _expectRendersCleanly(
         tester,
         const MoviesScreen([]),
-        find.text('No movies.'),
+        find.text(MoviesScreen.emptyTitle),
       );
     });
 
@@ -66,10 +66,10 @@ void main() {
       );
     });
 
-    testWidgets('AC-9: MovieTile', (tester) async {
+    testWidgets('AC-9: MovieCard', (tester) async {
       await _expectRendersCleanly(
         tester,
-        const MovieTile(testMovie),
+        MovieCard(movie: testMovie, onTap: () {}),
         find.text(testMovie.title),
       );
     });

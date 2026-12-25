@@ -1,9 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:jump_scare_app/ui/app_shell.dart';
+import 'package:jump_scare_app/ui/components/movie_card.dart';
 import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
-import 'package:jump_scare_app/ui/components/movie_tile.dart';
 import 'package:jump_scare_app/ui/navigation/app_destination.dart';
+import 'package:jump_scare_app/ui/navigation/movie_route.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,8 +16,17 @@ import '../material_app_harness.dart';
 AppDestination _tabWithTile(String label) => AppDestination(
   label: label,
   icon: Icons.circle,
-  builder: (_) =>
-      Column(children: [Text('$label screen'), const MovieTile(testMovie)]),
+  builder: (_) => Column(
+    children: [
+      Text('$label screen'),
+      Builder(
+        builder: (context) => MovieCard(
+          movie: testMovie,
+          onTap: () => MovieRoute.open(context, testMovie),
+        ),
+      ),
+    ],
+  ),
 );
 
 int _selectedIndex(WidgetTester tester) =>
@@ -69,12 +79,12 @@ void main() {
     tester,
   ) async {
     await AppHarness(const []).pump(tester);
-    expect(find.text('No movies.'), findsOneWidget);
+    expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
 
     await _tapAndSettle(tester, find.text('About'));
     await _tapAndSettle(tester, find.text('Movies'));
 
-    expect(find.text('No movies.'), findsOneWidget);
+    expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
     expect(await tester.binding.handlePopRoute(), isFalse);
   });
 
