@@ -294,19 +294,18 @@ classDiagram
 The code predates these rules. Every item has a `tech-debt` issue. Whoever fixes an item removes it from this list in the same PR.
 
 1. **Unpinned toolchain.** CI installs the latest `stable` Flutter, and the committed `pubspec.lock` doesn't match it, so a `pub get` on CI rewrites about 20 entries. → #13
-2. **`AppState`** mixes movie selection, the playback clock and haptics (breaks SRP). It builds the concrete `Metronome` and calls `HapticFeedback` directly (breaks DIP), so it can't be tested. Playback isn't reset when the movie changes. A jump scare only fires when a tick lands on exactly its second, so a late tick skips it. → #5
-3. **DRY and dead code.** Duration formatting is duplicated in `jump_scare_tile.dart` and `utils.dart`. `watch_movie_screen.dart` is entirely commented out. `english_words` is unused. `MoviesScreen` copies the movie list into its state (the copy goes stale) and filters inside the widget. → #6
-4. **Unused `google_fonts`** pulls in `path_provider` and its native plugins, and is 3 major versions behind. → #14
-5. **Outdated packages:** `flutter_lints` 5 → 6 (major) → #16. The minor and patch updates are done (#15).
-6. **Ten `// ignore: deprecated_member_use` lines** on `package:flutter/material.dart` imports hide every deprecation on those lines. → #9
-7. **`environment.sdk: ^3.1.1`** is lower than the dependency graph needs, and it pins language version 3.1. → #11
-8. **Folder layout** doesn't match the layers, and only review enforces the dependency rule and the file-size limit. → #18
-9. **Navigation.** `MainScreen` swaps `MovieScreen` in place, so the system Back gesture leaves the app. The tab `switch` throws `UnimplementedError` (breaks open/closed). The root widgets keep the template names `MyApp` and `MyHomePage`. → #20
-10. **Magic values.** Colors, sizes, radii, shadows, padding and the `'E1234'` font family string are hard-coded in widgets. `ThemeData` lives in `lib/ui/theme/app_theme.dart` but still has no dark variant. → #21
-11. **Lint rules** are the unmodified Flutter template. Strict casts, unhandled futures and immutability aren't checked. → #22
-12. **Test coverage is about 10%** (see the baseline below). There is no coverage gate, there are no widget tests for most UI, and there are no golden tests. → #17, #23, #24
+2. **DRY and dead code.** Duration formatting is duplicated in `jump_scare_tile.dart` and `utils.dart`. `watch_movie_screen.dart` is entirely commented out. `english_words` is unused. `MoviesScreen` copies the movie list into its state (the copy goes stale) and filters inside the widget. → #6
+3. **Unused `google_fonts`** pulls in `path_provider` and its native plugins, and is 3 major versions behind. → #14
+4. **Outdated packages:** `flutter_lints` 5 → 6 (major) → #16. The minor and patch updates are done (#15).
+5. **Ten `// ignore: deprecated_member_use` lines** on `package:flutter/material.dart` imports hide every deprecation on those lines. → #9
+6. **`environment.sdk: ^3.1.1`** is lower than the dependency graph needs, and it pins language version 3.1. → #11
+7. **Folder layout** doesn't match the layers, and only review enforces the dependency rule and the file-size limit. → #18
+8. **Navigation.** `MainScreen` swaps `MovieScreen` in place, so the system Back gesture leaves the app. The tab `switch` throws `UnimplementedError` (breaks open/closed). The root widgets keep the template names `MyApp` and `MyHomePage`. → #20
+9. **Magic values.** Colors, sizes, radii, shadows, padding and the `'E1234'` font family string are hard-coded in widgets. `ThemeData` lives in `lib/ui/theme/app_theme.dart` but still has no dark variant. → #21
+10. **Lint rules** are the unmodified Flutter template. Strict casts, unhandled futures and immutability aren't checked. → #22
+11. **Test coverage is about 10%** (see the baseline below). There is no coverage gate, there are no widget tests for most UI, and there are no golden tests. → #17, #23, #24
 
-Fixed since the list was written: the broken build and the template widget test (#3, PR #8), `_MoviesScreenState` taking data through its constructor (#3), and movie loading through a hard-coded global HTTP client (#4, PR #19).
+Fixed since the list was written: the broken build and the template widget test (#3, PR #8), `_MoviesScreenState` taking data through its constructor (#3), movie loading through a hard-coded global HTTP client (#4, PR #19), and `AppState` mixing selection, timing and haptics, which also skipped a jump scare on a late tick and kept the old movie's time (#5).
 
 ## Tech-debt roadmap
 
@@ -316,20 +315,20 @@ The owner's goal is a clean codebase with no tech debt. The issues below clear t
 |---|---|---|---|---|
 | 1 | #13 Pin the Flutter version in CI and commit a matching lockfile | P1 | none | 1 |
 | 2 | #4 Put movie loading behind an interface (PR #19) | P1 | none | done |
-| 3 | #14 Remove the unused `google_fonts` dependency | P2 | none | 4 |
-| 4 | #16 Upgrade `flutter_lints` to 6.0.0 | P2 | #13 | 5 (part) |
-| 5 | #15 Apply all minor and patch dependency updates | P2 | #13, #14 | 5 (part) |
-| 6 | #17 Add a CI coverage gate that counts untested files | P2 | #13 | 12 (part) |
-| 7 | #9 Migrate to `material_ui` and remove the suppressions | P2 | #13 | 6 |
-| 8 | #5 Split `AppState` into selection, playback clock and alert | P2 | #4 | 2 |
-| 9 | #6 Remove duplicated duration formatting and dead code | P3 | #4 | 3 |
-| 10 | #11 Raise the pubspec SDK constraint | P3 | #9 | 7 |
-| 11 | #22 Enforce the code standards with stricter analyzer rules | P2 | #16, #5, #6, #11 | 11 |
-| 12 | #18 Move UI into `lib/ui/` and enforce the layer rule with a test | P2 | #5, #6, #11 | 8 |
-| 13 | #20 Make navigation route-based | P2 | #18 | 9 |
-| 14 | #21 Move hard-coded design values into theme tokens | P2 | #18 | 10 |
-| 15 | #23 Widget tests for the remaining screens and components | P2 | #17, #18, #20 | 12 (part) |
-| 16 | #24 Golden tests for every screen and component state | P3 | #21, #23 | 12 (part) |
+| 3 | #14 Remove the unused `google_fonts` dependency | P2 | none | 3 |
+| 4 | #16 Upgrade `flutter_lints` to 6.0.0 | P2 | #13 | 4 (part) |
+| 5 | #15 Apply all minor and patch dependency updates | P2 | #13, #14 | 4 (part) |
+| 6 | #17 Add a CI coverage gate that counts untested files | P2 | #13 | 11 (part) |
+| 7 | #9 Migrate to `material_ui` and remove the suppressions | P2 | #13 | 5 |
+| 8 | #5 Split `AppState` into selection, playback clock and alert | P2 | #4 | done |
+| 9 | #6 Remove duplicated duration formatting and dead code | P3 | #4 | 2 |
+| 10 | #11 Raise the pubspec SDK constraint | P3 | #9 | 6 |
+| 11 | #22 Enforce the code standards with stricter analyzer rules | P2 | #16, #5, #6, #11 | 10 |
+| 12 | #18 Move UI into `lib/ui/` and enforce the layer rule with a test | P2 | #5, #6, #11 | 7 |
+| 13 | #20 Make navigation route-based | P2 | #18 | 8 |
+| 14 | #21 Move hard-coded design values into theme tokens | P2 | #18 | 9 |
+| 15 | #23 Widget tests for the remaining screens and components | P2 | #17, #18, #20 | 11 (part) |
+| 16 | #24 Golden tests for every screen and component state | P3 | #21, #23 | 11 (part) |
 
 ```mermaid
 flowchart LR
@@ -396,3 +395,6 @@ Record each significant decision as `### ADR-NNN: Title` with **Context / Decisi
 
 ### ADR-004: Ports report failures as sealed exception types
 **Context:** Callers must handle every way a port can fail, and the UI must show a distinct message per failure. **Decision:** A port documents one `sealed` exception base (for example `MovieLoadFailure`) and its implementations translate every expected error into a subtype of it. Nothing else may escape, except `Error`s, which are bugs. Dart requires a sealed class's subtypes to live in the same library, so a sealed hierarchy may share one file. This is the only exception to "one public type per file". **Consequences:** `switch` over a failure is checked for exhaustiveness by the compiler, and adding a failure type breaks every switch that must handle it.
+
+### ADR-005: Playback timing
+**Context:** `AppState` counted seconds by adding one on each tick of a periodic timer, and fired a jump scare only when the count equalled its time. A late or dropped tick drifted the clock and skipped the scare, and none of it could be tested without real time. **Decision:** Elapsed time comes from a monotonic `Stopwatch` behind the `PlaybackClock` port (`TimerPlaybackClock`). Its periodic ticks only trigger re-evaluation and never carry the time. On each tick, `PlaybackController` alerts for the jump scares *crossed* since its last check (`JumpScareSchedule.dueBetween`, `after` exclusive, `upTo` inclusive), with one alert per tick even when several are crossed. `fake_async` and `clock` are dev dependencies, so the real clock is tested deterministically by injecting `clock.stopwatch()` inside `fakeAsync`. **Consequences:** A late tick can't skip a scare and the displayed time can't drift. Scares crossed while the app was suspended collapse into one buzz on resume, which is acceptable until background alerts get their own issue.
