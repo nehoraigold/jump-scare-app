@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
@@ -63,14 +63,14 @@ void main() {
       await _open(tester, _outOfOrder);
 
       expect(find.text(_watchMovie), findsOneWidget);
-      expect(find.byType(PlaybackComponent), findsNothing);
+      expect(find.byType(ScareCountdownHero), findsNothing);
       expect(find.text('0:00:00'), findsNothing);
     },
   );
 
   // AC-35 in playback_flow_test.dart covers the toggle; this adds that the
   // Watch Movie button goes away.
-  testWidgets('AC-15: Watch Movie is replaced by the playback component', (
+  testWidgets('AC-15: Watch Movie is replaced by the countdown timer', (
     tester,
   ) async {
     await _open(tester, _outOfOrder);
@@ -78,7 +78,7 @@ void main() {
     await tester.tap(find.text(_watchMovie));
     await tester.pump();
 
-    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(find.text(_watchMovie), findsNothing);
   });
 
@@ -101,7 +101,7 @@ void main() {
     await tester.pump();
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
   });
 
   testWidgets('E-4: double-tapping Watch Movie starts one playback', (
@@ -114,7 +114,7 @@ void main() {
     await tester.pump();
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(app.createdClocks, hasLength(1));
     expect(app.clock.isRunning, isTrue);
   });

@@ -31,7 +31,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **Small files:** 150 lines or fewer (checked by test), **one public type per file**, with the file named after the type (`playback_clock.dart` → `PlaybackClock`).
 - **Minimal comments.** Code explains *what*; a comment may explain *why* when the reason isn't obvious. No commented-out code, no `TODO`s without an issue number, no doc comments that restate the name.
 - **No magic values.** Durations, sizes, colors and strings go in named constants or the theme.
-  - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppTypography) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
+  - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppTypography, AppMotion) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
   - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded, and widgets read colors only through it; test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50).
   - A jump scare type's label, icon and color come only from JumpScareTypeStyle, and the type is always shown as text or icon as well as color (why: #104).
 - **Immutability by default:** `final` fields, `const` constructors, models that never change after creation.
@@ -103,6 +103,8 @@ Jump scare order is known only to JumpScareSchedule; UI lists scares through Jum
 
 Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks only trigger re-evaluation, and `PlaybackController` alerts for every jump scare crossed since its last check (why: #5).
 
+The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `JumpScareSchedule.progressAt`; widgets never subtract scare times or compare against the threshold (why: #105).
+
 ## System
 
 The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (why: #37). Everything that touches the platform (network, assets, time, haptics) sits behind a domain interface.
@@ -156,7 +158,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104 and #107.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105 and #107.
 
 ```mermaid
 classDiagram
@@ -188,6 +190,11 @@ classDiagram
         class JumpScareSchedule {
             +dueBetween(Duration after, Duration upTo) List
             +nextAfter(Duration elapsed) JumpScare
+            +progressAt(Duration elapsed) double
+        }
+        class ScareCountdown {
+            +Duration remaining
+            +bool isImminent
         }
         class JumpScareTally {
             +int total
@@ -222,6 +229,8 @@ classDiagram
             +Duration elapsed
             +bool isPlaying
             +JumpScare nextJumpScare
+            +ScareCountdown countdown
+            +double progress
             +start()
             +pause()
             +toggle()
@@ -246,7 +255,8 @@ classDiagram
         class JumpScareTile
         class JumpScareTypeStyle
         class ScareSummary
-        class PlaybackComponent
+        class ScareCountdownHero
+        class PlaybackProgress
         class PrimaryActionButton
         class PlaybackControl
         class AppHeader
@@ -292,8 +302,11 @@ classDiagram
     ScareSummary --> JumpScareTally
     ScareSummary --> JumpScareTypeStyle
     JumpScareTile --> JumpScareTypeStyle
-    MovieScreen --> PlaybackComponent
-    PlaybackComponent --> PlaybackController : watches
+    MovieScreen --> ScareCountdownHero
+    MovieScreen --> PlaybackProgress
+    MovieScreen --> PlaybackControl
+    ScareCountdownHero --> ScareCountdown
+    PlaybackController --> ScareCountdown
     AppShell --> AppTheme
 ```
 

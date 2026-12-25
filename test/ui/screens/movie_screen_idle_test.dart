@@ -3,8 +3,8 @@ import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/components/scare_summary.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -93,11 +93,12 @@ void main() {
     await tester.tap(find.text(MovieScreen.watchLabel));
     await tester.pump();
 
-    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(find.byType(ScareSummary), findsNothing);
     expect(find.byType(PrimaryActionButton), findsNothing);
     expect(find.text(MovieScreen.watchHint), findsNothing);
-    expect(find.byType(JumpScareTile), findsNWidgets(_mixed.jumpScares.length));
+    // #105 AC-25 hides the scare list while the timer runs.
+    expect(find.byType(JumpScareTile), findsNothing);
   });
 
   testWidgets('#104 AC-14: the JUMP SCARES heading sits above the tiles', (

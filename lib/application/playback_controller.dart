@@ -7,6 +7,7 @@ import 'package:jump_scare_app/domain/jump_scare_alert.dart';
 import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
+import 'package:jump_scare_app/domain/scare_countdown.dart';
 
 /// Lets a jump scare at 0:00:00 fire on the very first tick.
 const _beforeStart = Duration(microseconds: -1);
@@ -42,6 +43,16 @@ class PlaybackController extends ChangeNotifier {
   bool get hasStarted => _hasStarted;
 
   JumpScare? get nextJumpScare => _schedule.nextAfter(_checkedUntil);
+
+  /// Null when no jump scare is left.
+  ScareCountdown? get countdown {
+    final next = nextJumpScare;
+    if (next == null) return null;
+    return ScareCountdown.until(next.time, elapsed: _clock.elapsed);
+  }
+
+  /// Whole seconds, like [elapsed], so the bar moves with the elapsed display.
+  double get progress => _schedule.progressAt(elapsed);
 
   void start() {
     if (_movie == null || _clock.isRunning) return;
