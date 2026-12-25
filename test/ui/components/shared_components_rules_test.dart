@@ -10,6 +10,10 @@ const _componentFiles = {
   'ui/components/primary_action_button.dart',
   'ui/components/playback_control.dart',
   'ui/components/app_header.dart',
+  'ui/components/movie_card.dart',
+  'ui/components/movie_search_field.dart',
+  'ui/components/section_heading.dart',
+  'ui/components/centered_message.dart',
 };
 
 final _sources = SourceFile.allUnder('lib');
@@ -41,14 +45,6 @@ void main() {
       expect(file.source, isNot(contains('context.watch')));
       expect(file.source, isNot(contains('context.read')));
     }
-  });
-
-  test('AC-22: no screen uses the new components yet', () {
-    final importers = _sources
-        .where((file) => file.libPath.startsWith('ui/screens/'))
-        .where((file) => _componentFiles.any(file.source.contains));
-
-    expect(importers.map((file) => file.libPath), isEmpty);
   });
 
   test('AC-18: the app title has no literal of its own', () {
