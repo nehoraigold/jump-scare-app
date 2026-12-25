@@ -13,7 +13,4 @@ abstract final class AppSpacing {
 
   /// Space between stacked elements inside one block.
   static const double stackGap = md;
-
-  /// Space above the About screen's content.
-  static const double screenTop = 100;
 }

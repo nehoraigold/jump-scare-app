@@ -42,7 +42,7 @@ void main() {
     expect(find.text(_longTitle.title), findsOneWidget);
   });
 
-  testWidgets('the About tab fits 200 px', (tester) async {
+  testWidgets('#52 AC-11: the About tab fits 200 px', (tester) async {
     _useNarrowSurface(tester);
     await AppHarness([_longTitle]).pump(tester);
 

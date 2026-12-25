@@ -44,7 +44,6 @@ void main() {
     expect(AppSpacing.xl, 32);
     expect(AppSpacing.screenEdge, 20);
     expect(AppSpacing.stackGap, 16);
-    expect(AppSpacing.screenTop, 100);
     expect(AppSizes.statusIcon, 48);
     expect(AppSizes.timerPanelMaxWidth, 300);
   });

@@ -1,7 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/screens/about_screen.dart';
+import 'package:jump_scare_app/ui/theme/app_spacing.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../material_app_harness.dart';
+
+const _copy =
+    'This app was created by Ori Gold after being dragged kicking and '
+    'screaming to countless scary movies by his partner.';
 
 void main() {
   testWidgets('AC-17: shows the About heading and the body text', (
@@ -12,6 +18,38 @@ void main() {
     expect(find.text('About'), findsOneWidget);
     expect(
       find.textContaining('dragged kicking and screaming'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('AC-1: the heading and the copy are unchanged word for word', (
+    tester,
+  ) async {
+    await pumpInMaterialApp(tester, const AboutScreen());
+
+    expect(find.text('About'), findsOneWidget);
+    expect(find.text(_copy), findsOneWidget);
+  });
+
+  testWidgets('AC-6: the heading and body are one stackGap apart', (
+    tester,
+  ) async {
+    await pumpInMaterialApp(tester, const AboutScreen());
+
+    final headingBottom = tester.getBottomLeft(find.text('About')).dy;
+    final bodyTop = tester.getTopLeft(find.text(_copy)).dy;
+
+    expect(bodyTop - headingBottom, AppSpacing.stackGap);
+  });
+
+  testWidgets('AC-6: the content sits inside a SafeArea', (tester) async {
+    await pumpInMaterialApp(tester, const AboutScreen());
+
+    expect(
+      find.ancestor(
+        of: find.byType(SingleChildScrollView),
+        matching: find.byType(SafeArea),
+      ),
       findsOneWidget,
     );
   });
