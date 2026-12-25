@@ -5,8 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
-import 'package:jump_scare_app/app_state.dart';
+import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/components/playback_component.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+
+import '../../fakes/fake_playback_clock.dart';
+import '../../fakes/recording_jump_scare_alert.dart';
 
 const _timerFontFamily = 'E1234';
 const _timerFontAssets = ['fonts/E1234.ttf', 'fonts/E1234-Italic.ttf'];
@@ -18,7 +22,11 @@ Future<void> _pumpPlayback(WidgetTester tester) {
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   return tester.pumpWidget(
     ChangeNotifierProvider(
-      create: (_) => AppState(),
+      create: (_) => PlaybackController(
+        selection: ValueNotifier<Movie?>(null),
+        clock: FakePlaybackClock(),
+        alert: RecordingJumpScareAlert(),
+      ),
       child: const MaterialApp(home: Scaffold(body: PlaybackComponent())),
     ),
   );

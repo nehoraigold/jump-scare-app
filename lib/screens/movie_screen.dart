@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:jump_scare_app/components/playback_component.dart';
 import 'package:provider/provider.dart';
 
-import 'package:jump_scare_app/app_state.dart';
+import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 
@@ -15,18 +15,16 @@ class MovieScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appState = context.watch<AppState>();
+    final playback = context.watch<PlaybackController>();
 
     final widgets = <Widget>[];
-    if (appState.currTime.compareTo(const Duration()) != 0) {
+    if (playback.hasStarted) {
       widgets.add(PlaybackComponent());
     } else {
       widgets.add(ElevatedButton.icon(
           icon: Icon(Icons.movie),
           label: Text("Watch Movie"),
-          onPressed: () {
-            appState.startMovie();
-          }));
+          onPressed: playback.start));
     }
 
     for (var js in movie.jumpScares) {
