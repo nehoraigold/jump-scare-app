@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import 'package:jump_scare_app/app_state.dart';
+import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/ui/formatting/format_duration.dart';
 
 class PlaybackComponent extends StatelessWidget {
@@ -9,11 +9,10 @@ class PlaybackComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appState = context.watch<AppState>();
+    final playback = context.watch<PlaybackController>();
     final theme = Theme.of(context);
     final textStyle = theme.textTheme.displaySmall!
         .copyWith(fontFamily: 'E1234', color: theme.colorScheme.onPrimary);
-    // final nextJumpScare = appState.nextJumpScare();
 
     return FractionallySizedBox(
         widthFactor: 0.9,
@@ -36,7 +35,7 @@ class PlaybackComponent extends StatelessWidget {
               Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: Text(
-                    formatDuration(appState.currTime),
+                    formatDuration(playback.elapsed),
                     style: textStyle,
                   )),
               Ink(
@@ -45,10 +44,10 @@ class PlaybackComponent extends StatelessWidget {
                     shape: CircleBorder(),
                   ),
                   child: IconButton(
-                    onPressed: () => appState.toggle(),
+                    onPressed: playback.toggle,
                     color: theme.colorScheme.onPrimary,
                     icon: Icon(
-                        appState.isPlaying() ? Icons.pause : Icons.play_arrow),
+                        playback.isPlaying ? Icons.pause : Icons.play_arrow),
                   ))
             ]),
           ),

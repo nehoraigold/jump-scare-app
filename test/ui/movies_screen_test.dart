@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:jump_scare_app/app_state.dart';
+import 'package:jump_scare_app/application/movie_selection.dart';
 import 'package:jump_scare_app/components/movie_tile.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/screens/movies_screen.dart';
@@ -12,7 +12,7 @@ const _alien = Movie(title: 'Alien', jumpScares: []);
 const _hauntingAgain = Movie(title: 'Haunted Hill', jumpScares: []);
 
 Widget _host(List<Movie> movies) => ChangeNotifierProvider(
-      create: (_) => AppState(),
+      create: (_) => MovieSelection(),
       child: MaterialApp(home: Scaffold(body: MoviesScreen(movies))),
     );
 

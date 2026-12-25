@@ -46,12 +46,18 @@ void main() {
     expect(pubspec, contains('uses-material-design: true'));
   });
 
-  test('AC-5: app_state.dart imports no Material library', () {
-    final imports = _importLines(File('lib/app_state.dart')).toList();
+  // #5 replaced app_state.dart with these two state holders.
+  for (final path in [
+    'lib/application/movie_selection.dart',
+    'lib/application/playback_controller.dart',
+  ]) {
+    test('AC-5: $path imports no Material library', () {
+      final imports = _importLines(File(path)).toList();
 
-    expect(imports, contains("import 'package:flutter/foundation.dart';"));
-    expect(imports.where((line) => line.contains('material')), isEmpty);
-  });
+      expect(imports, contains("import 'package:flutter/foundation.dart';"));
+      expect(imports.where((line) => line.contains('material')), isEmpty);
+    });
+  }
 
   test('AC-6: material_ui imports use single quotes', () {
     final doubleQuoted = _dartFiles().where(

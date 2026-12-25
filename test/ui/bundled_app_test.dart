@@ -1,11 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/components/movie_load_error_view.dart';
 import 'package:jump_scare_app/data/bundled_movie_reader.dart';
+import 'package:jump_scare_app/domain/movie_reader.dart';
 import 'package:jump_scare_app/main.dart';
 
 import '../fakes/fake_asset_bundle.dart';
+import '../fakes/fake_playback_clock.dart';
 import '../fakes/mock_backend.dart';
 import '../fakes/movie_payloads.dart';
+import '../fakes/recording_jump_scare_alert.dart';
+
+MyApp _app(MovieReader movieReader) => MyApp(
+      movieReader: movieReader,
+      playbackClock: FakePlaybackClock(),
+      jumpScareAlert: RecordingJumpScareAlert(),
+    );
 
 void main() {
   const key = BundledMovieReader.defaultAssetKey;
@@ -14,7 +23,7 @@ void main() {
       "We couldn't read the movie list. Please try again later.";
 
   Future<void> pumpBundledApp(WidgetTester tester, FakeAssetBundle bundle) =>
-      tester.pumpWidget(MyApp(movieReader: BundledMovieReader(bundle: bundle)));
+      tester.pumpWidget(_app(BundledMovieReader(bundle: bundle)));
 
   testWidgets('AC-20: the bundled app shows the bundled movies',
       (tester) async {
@@ -31,7 +40,7 @@ void main() {
       (tester) async {
     final reader = MockBackend.respondingBytes(MoviePayloads.twoMovies);
 
-    await tester.pumpWidget(MyApp(movieReader: reader));
+    await tester.pumpWidget(_app(reader));
     await tester.pumpAndSettle();
 
     for (final title in titles) {
