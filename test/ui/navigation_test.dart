@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:jump_scare_app/application/movie_selection.dart';
-import 'package:jump_scare_app/screens/movie_screen.dart';
-import 'package:jump_scare_app/screens/movies_screen.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 
 import 'material_app_harness.dart';
 

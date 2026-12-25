@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:jump_scare_app/components/jump_scare_tile.dart';
-import 'package:jump_scare_app/components/movie_list_loading_view.dart';
-import 'package:jump_scare_app/components/movie_tile.dart';
-import 'package:jump_scare_app/components/playback_component.dart';
-import 'package:jump_scare_app/screens/about_screen.dart';
-import 'package:jump_scare_app/screens/main_screen.dart';
-import 'package:jump_scare_app/screens/movie_screen.dart';
-import 'package:jump_scare_app/screens/movies_screen.dart';
+import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
+import 'package:jump_scare_app/ui/components/movie_tile.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/screens/about_screen.dart';
+import 'package:jump_scare_app/ui/screens/main_screen.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 
 import '../fakes/pending_movie_reader.dart';
 import 'main_screen_harness.dart';

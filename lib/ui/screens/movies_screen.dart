@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import "package:jump_scare_app/components/movie_tile.dart";
+import "package:jump_scare_app/ui/components/movie_tile.dart";
 import "package:jump_scare_app/domain/movie.dart";
 import "package:jump_scare_app/domain/movies_matching_title.dart";
 import "package:jump_scare_app/ui/theme/app_spacing.dart";

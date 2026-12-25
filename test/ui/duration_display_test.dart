@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:jump_scare_app/components/jump_scare_tile.dart';
-import 'package:jump_scare_app/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
 import 'package:provider/provider.dart';
 
 import '../application/playback_rig.dart';

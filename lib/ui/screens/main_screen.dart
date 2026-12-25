@@ -4,10 +4,10 @@ import 'package:provider/provider.dart';
 import 'package:jump_scare_app/application/movie_list_controller.dart';
 import 'package:jump_scare_app/application/movie_list_state.dart';
 import 'package:jump_scare_app/application/movie_selection.dart';
-import 'package:jump_scare_app/components/movie_list_loading_view.dart';
-import 'package:jump_scare_app/components/movie_load_error_view.dart';
-import 'package:jump_scare_app/screens/movie_screen.dart';
-import 'package:jump_scare_app/screens/movies_screen.dart';
+import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
+import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
