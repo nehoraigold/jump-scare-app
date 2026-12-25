@@ -79,8 +79,38 @@ jobs:
       timeout_minutes: 60
       task: Implement the issue above (stage ready-for-dev) and open a pull request.
 
-  address-review:
+  # Inline on purpose: agents can't change this file, so they can't lift the cap.
+  # A round is one addition of changes-requested. Removing needs-human (the owner's decision) starts a new count.
+  review-round-cap:
     if: github.event_name == 'pull_request' && github.event.label.name == 'changes-requested'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      allowed: ${{ steps.count.outputs.allowed }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      MAX_ROUNDS: 3
+    steps:
+      - name: Count review rounds
+        id: count
+        run: |
+          rounds=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/timeline" --paginate --jq '.[]
+            | select((.event == "labeled" and .label.name == "changes-requested")
+                  or (.event == "unlabeled" and .label.name == "needs-human"))
+            | .event' | awk '/^unlabeled$/ { n = 0; next } /^labeled$/ { n++ } END { print n + 0 }')
+          echo "PR #$PR is on review round $rounds of $MAX_ROUNDS."
+          if (( rounds < MAX_ROUNDS )); then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "allowed=false" >> "$GITHUB_OUTPUT"
+          gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label needs-human
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "**[Automation] Review round limit reached ($rounds of $MAX_ROUNDS).** The developer won't be sent back again automatically. Owner: merge as is, rule on what's still open in the latest reviews, or reply and then remove and re-add \`changes-requested\` to allow more rounds (removing \`needs-human\` resets the count)."
+
+  address-review:
+    needs: review-round-cap
+    if: needs.review-round-cap.outputs.allowed == 'true'
     uses: ./.github/workflows/agent.yml
     secrets: inherit
     with:

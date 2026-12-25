@@ -102,7 +102,7 @@ Disagreements get one round of discussion on the issue. After that, the coordina
 
 - **Open PRs:** at most 2 agent PRs at once (the human's own PRs don't count). The developer doesn't start new work at the limit.
 - **Ready queue:** at most 5 issues in `ready-for-dev`. The PM stops writing new issues when the pipeline is full.
-- **Review rounds:** after 3 `Changes requested` rounds on one PR, the coordinator adds `needs-human`.
+- **Review rounds:** at most 3 per PR. A round is one addition of `changes-requested`. On the 3rd, `agent-pipeline.yml` doesn't start the developer: it adds `needs-human` and comments instead. The owner can merge as is, rule on what's open, or reply and remove and re-add `changes-requested` to allow more rounds. Removing `needs-human` resets the count.
 - **Stale work:** `in-progress` with no activity for 6 hours is released by the coordinator.
 
 ## Conventions
