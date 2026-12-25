@@ -4,6 +4,7 @@ import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
 import 'package:jump_scare_app/ui/screens/about_screen.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
+import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/fake_movie_reader.dart';
@@ -11,7 +12,9 @@ import '../main_screen_harness.dart';
 import '../material_app_harness.dart';
 
 void main() {
-  testWidgets('AC-5b: AboutScreen keeps its 100/20 padding', (tester) async {
+  testWidgets('#52 AC-6: AboutScreen pads with screenEdge and xl', (
+    tester,
+  ) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
     final scrollView = tester.widget<SingleChildScrollView>(
@@ -23,7 +26,12 @@ void main() {
 
     expect(
       scrollView.padding,
-      const EdgeInsets.symmetric(vertical: 100, horizontal: 20),
+      const EdgeInsets.fromLTRB(
+        AppSpacing.screenEdge,
+        AppSpacing.xl,
+        AppSpacing.screenEdge,
+        AppSpacing.xl,
+      ),
     );
   });
 

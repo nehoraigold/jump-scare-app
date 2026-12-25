@@ -4,24 +4,34 @@ import 'package:material_ui/material_ui.dart';
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
+  static const String heading = 'About';
+  static const String body =
+      'This app was created by Ori Gold after being dragged kicking and screaming to countless scary movies by his partner.';
+
+  /// The tab's [Scaffold] has no app bar, so [SafeArea] keeps the heading out
+  /// from under the status bar and notch.
   @override
   Widget build(BuildContext context) {
-    final headlineStyle = Theme.of(context).textTheme.headlineLarge;
-    final textColor = Theme.of(context).colorScheme.primary;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(
-        vertical: AppSpacing.screenTop,
-        horizontal: AppSpacing.screenEdge,
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('About', style: headlineStyle, selectionColor: textColor),
-          const Text(
-            'This app was created by Ori Gold after being dragged kicking and screaming to countless scary movies by his partner.',
-          ),
-        ],
+    final textTheme = Theme.of(context).textTheme;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screenEdge,
+          AppSpacing.xl,
+          AppSpacing.screenEdge,
+          AppSpacing.xl,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(heading, style: textTheme.headlineSmall),
+            ),
+            const SizedBox(height: AppSpacing.stackGap),
+            Text(body, style: textTheme.bodyLarge),
+          ],
+        ),
       ),
     );
   }

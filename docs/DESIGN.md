@@ -21,7 +21,7 @@ The token classes hold the target below. The screens move onto it in #51 to #55,
 
 | Token class | Current values |
 |---|---|
-| `AppSpacing` | scale `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32; roles `screenEdge` 20, `stackGap` 16 (= `md`), `screenTop` 100 |
+| `AppSpacing` | scale `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32; roles `screenEdge` 20, `stackGap` 16 (= `md`) |
 | `AppRadius` | `card` 12, `button` 12 |
 | `AppSizes` | `statusIcon` 48, `timerPanelMaxWidth` 300 (the timer panel narrows below it when the screen is narrower, and the countdown shrinks to fit) |
 | `AppColors` | the palette in the table below. Only `AppColorScheme` reads it |
@@ -54,6 +54,8 @@ The token classes hold the target below. The screens move onto it in #51 to #55,
 | Movies | Search and pick a movie | loading, error/offline, empty search, list |
 | Movie | Scare list and Watch | idle, playing, paused, finished |
 | About | App info | — |
+
+**About layout:** `headline` heading, `body` text, `screenEdge` sides, `xl` top and bottom, `stackGap` between them, safe-area aware.
 
 ## Accessibility
 
