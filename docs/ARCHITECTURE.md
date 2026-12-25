@@ -233,4 +233,6 @@ classDiagram
 
 Flutter is pinned to one exact version in `.github/actions/setup-flutter/action.yml`, which every workflow uses. CI runs `flutter pub get --enforce-lockfile`, and bumps follow "Toolchain" in `docs/TESTING.md` (why: #13).
 
+CI fails when line coverage of all of `lib/` falls below the ratcheting gate in `tool/coverage/coverage_config.dart`. Every `lib/` file counts, untested ones as 0%, and only generated code may be excluded (why: #17).
+
 UI code and widget tests import `package:material_ui/material_ui.dart`, never `package:flutter/material.dart`. Non-UI layers import at most `package:flutter/foundation.dart` (why: #9).
