@@ -74,6 +74,7 @@ import 'package:jump_scare_app/ui/navigation/ready_route.dart';
 import 'package:jump_scare_app/ui/screens/about_screen.dart';
 import 'package:jump_scare_app/ui/screens/main_screen.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen/movie_timer_controls.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
