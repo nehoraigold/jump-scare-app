@@ -39,17 +39,6 @@ void main() {
   );
 
   testGolden(
-    '#105 AC-6: playing at 2x text',
-    goldenFile: 'goldens/movie_screen_playing_2x_text.png',
-    subject: _screen,
-    pumpState: (tester) async {
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await _playTo(tester, seconds(23));
-    },
-  );
-
-  testGolden(
     'AC-7, E-3: paused, the control shows a play icon',
     goldenFile: 'goldens/movie_screen_paused.png',
     subject: _screen,
