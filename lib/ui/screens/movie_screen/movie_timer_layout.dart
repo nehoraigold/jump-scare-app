@@ -28,34 +28,34 @@ class MovieTimerLayout extends StatelessWidget {
   );
 
   // A minimum height instead of SliverFillRemaining, which measures intrinsic
-  // heights that AdjustTimeRow's LayoutBuilder can't report.
+  // heights that a LayoutBuilder can't report.
+  Widget _topBlock() => LayoutBuilder(
+    builder: (context, constraints) => SingleChildScrollView(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        child: _topContent(_isLargeText(context)),
+      ),
+    ),
+  );
+
   // spaceBetween over an empty last child keeps the timer centered between
   // the title and the controls, where it sat before they were pinned; the
   // symmetric padding adds the md gap above the controls without moving it.
-  Widget _topBlock() => LayoutBuilder(
-    builder: (context, constraints) {
-      final isLargeText = _isLargeText(context);
-      return SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              MovieTitleRow(title, maxLines: isLargeText ? 1 : 2),
-              Padding(
-                padding: EdgeInsets.only(
-                  top: isLargeText ? 0 : AppSpacing.md,
-                  bottom: AppSpacing.md,
-                ),
-                child: _timer(),
-              ),
-              const SizedBox.shrink(),
-            ],
-          ),
+  // At large text the top gap goes, so the block fits a phone (#131).
+  Widget _topContent(bool isLargeText) => Column(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      MovieTitleRow(title, maxLines: isLargeText ? 1 : 2),
+      Padding(
+        padding: EdgeInsets.only(
+          top: isLargeText ? 0 : AppSpacing.md,
+          bottom: AppSpacing.md,
         ),
-      );
-    },
+        child: _timer(),
+      ),
+      const SizedBox.shrink(),
+    ],
   );
 
   static bool _isLargeText(BuildContext context) =>
