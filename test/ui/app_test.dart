@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:jump_scare_app/app/my_app.dart';
+import 'package:jump_scare_app/ui/screens/about_screen.dart';
+import 'package:jump_scare_app/ui/screens/main_screen.dart';
 import 'package:jump_scare_app/ui/theme/app_theme.dart';
 
 import '../fakes/fake_playback_clock.dart';
@@ -24,6 +26,22 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Movies'), findsOneWidget);
     expect(find.text('About'), findsOneWidget);
+  });
+
+  testWidgets('the navigation bar switches between Movies and About', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app());
+
+    await tester.tap(find.text('About'));
+    await tester.pump();
+    expect(find.byType(AboutScreen), findsOneWidget);
+    expect(find.byType(MainScreen), findsNothing);
+
+    await tester.tap(find.text('Movies'));
+    await tester.pump();
+    expect(find.byType(MainScreen), findsOneWidget);
+    expect(find.byType(AboutScreen), findsNothing);
   });
 
   testWidgets('AC-8: the theme below MaterialApp is AppTheme', (tester) async {

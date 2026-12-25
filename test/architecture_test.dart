@@ -2,6 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'architecture/architecture_check.dart';
+import 'architecture/layer.dart';
+import 'architecture/source_file.dart';
+
 Iterable<File> _dartFilesUnder(String directory) =>
     Directory(directory)
         .listSync(recursive: true)
@@ -23,12 +27,7 @@ void main() {
   test(
     'AC-3: only the data layer and composition root import package:http',
     () {
-      const httpFree = [
-        'lib/domain',
-        'lib/application',
-        'lib/screens',
-        'lib/components',
-      ];
+      const httpFree = ['lib/domain', 'lib/application', 'lib/ui'];
       for (final directory in httpFree) {
         for (final file in _dartFilesUnder(directory)) {
           expect(
@@ -80,13 +79,7 @@ void main() {
   });
 
   test('AC-25: only the composition root knows where movies come from', () {
-    const sourceAgnostic = [
-      'lib/domain',
-      'lib/application',
-      'lib/ui',
-      'lib/screens',
-      'lib/components',
-    ];
+    const sourceAgnostic = ['lib/domain', 'lib/application', 'lib/ui'];
     const sourceDetails = [
       'bundled_movie_reader.dart',
       'http_movie_reader.dart',
@@ -106,16 +99,51 @@ void main() {
     expect(rootBundleUsers, ['lib/main.dart']);
   });
 
-  test('the domain layer imports no Flutter and no other layer', () {
-    for (final file in _dartFilesUnder('lib/domain')) {
-      final source = file.readAsStringSync();
-      expect(source, isNot(contains('package:flutter')), reason: file.path);
-      expect(
-        source,
-        isNot(contains('package:jump_scare_app/')),
-        reason: file.path,
-      );
-      expect(source, isNot(contains("import '../")), reason: file.path);
+  test('AC-1: lib/ holds only the layer folders and main.dart', () {
+    final allowed = {
+      for (final layer in Layer.values) layer.folder,
+      Layer.entryPoint,
+    };
+    final entries = Directory('lib')
+        .listSync()
+        .map((entry) => entry.path.replaceAll(r'\', '/').split('/').last)
+        .toSet();
+
+    expect(entries.difference(allowed), isEmpty);
+  });
+
+  test('AC-3: lib/ui/ holds the screens, and MyApp lives in lib/app/', () {
+    expect(Directory('lib/ui/screens').existsSync(), isTrue);
+    expect(Directory('lib/ui/components').existsSync(), isTrue);
+    expect(_declaresClass('lib/app/my_app.dart', 'MyApp'), isTrue);
+    expect(_declaresClass('lib/main.dart', 'MyApp'), isFalse);
+    final main = File('lib/main.dart').readAsStringSync();
+    expect(_topLevelDeclaration.allMatches(main), hasLength(1));
+  });
+
+  test('AC-4: test/ mirrors the lib/ layers', () {
+    const folders = ['domain', 'data', 'application', 'app', 'ui'];
+    for (final folder in [...folders, 'ui/screens', 'ui/components']) {
+      expect(Directory('test/$folder').existsSync(), isTrue, reason: folder);
     }
+    expect(File('test/widget_test.dart').existsSync(), isFalse);
+  });
+
+  test('AC-14 and AC-16: lib/ follows the layer rules and the size limit', () {
+    final problems = const ArchitectureCheck().problemsIn(
+      SourceFile.allUnder('lib'),
+    );
+
+    expect(problems, isEmpty, reason: problems.join('\n'));
   });
 }
+
+final _topLevelDeclaration = RegExp(
+  r'^(class|enum|mixin|\w+ \w+\()',
+  multiLine: true,
+);
+
+bool _declaresClass(String path, String name) =>
+    File(path)
+        .readAsStringSync()
+        .contains(RegExp('^class $name ', multiLine: true));

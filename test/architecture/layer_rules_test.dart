@@ -1,0 +1,96 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'architecture_check.dart';
+import 'temp_project.dart';
+
+const _own = 'package:jump_scare_app';
+const _check = ArchitectureCheck();
+
+void main() {
+  late TempProject project;
+
+  setUp(() => project = TempProject());
+  tearDown(() => project.delete());
+
+  /// The problems of one file importing [uri], planted at [libPath].
+  List<String> problemsOf(String libPath, String uri) {
+    final file = project.importing(libPath, [uri]);
+    return [..._check.layerProblems(file), ..._check.packageProblems(file)];
+  }
+
+  void expectFails(String libPath, String uri) {
+    final problems = problemsOf(libPath, uri);
+    expect(problems, hasLength(1), reason: '$libPath importing $uri');
+    expect(problems.single, contains(libPath));
+    expect(problems.single, contains(uri));
+  }
+
+  void expectPasses(String libPath, String uri) =>
+      expect(problemsOf(libPath, uri), isEmpty, reason: '$libPath → $uri');
+
+  test('AC-5: a domain file may not import Flutter or http', () {
+    expectFails('domain/a.dart', 'package:flutter/foundation.dart');
+    expectFails('domain/a.dart', 'package:http/http.dart');
+    expectPasses('domain/a.dart', 'dart:async');
+  });
+
+  test('AC-6: a domain file may not import any other layer', () {
+    for (final folder in ['data', 'application', 'ui', 'app']) {
+      expectFails('domain/a.dart', '$_own/$folder/x.dart');
+    }
+    expectPasses('domain/a.dart', '$_own/domain/x.dart');
+  });
+
+  test('AC-7: application may import domain, not data, ui or app', () {
+    for (final folder in ['data', 'ui', 'app']) {
+      expectFails('application/a.dart', '$_own/$folder/x.dart');
+    }
+    expectPasses('application/a.dart', '$_own/domain/x.dart');
+  });
+
+  test('AC-8: ui may import application and domain, not data or app', () {
+    for (final folder in ['data', 'app']) {
+      expectFails('ui/a.dart', '$_own/$folder/x.dart');
+    }
+    expectPasses('ui/a.dart', '$_own/application/x.dart');
+    expectPasses('ui/a.dart', '$_own/domain/x.dart');
+  });
+
+  test('AC-9: data may import domain, not application, ui or app', () {
+    for (final folder in ['application', 'ui', 'app']) {
+      expectFails('data/a.dart', '$_own/$folder/x.dart');
+    }
+    expectPasses('data/a.dart', '$_own/domain/x.dart');
+  });
+
+  test('AC-10: main.dart and app/ may import every layer', () {
+    for (final folder in ['domain', 'data', 'application', 'ui', 'app']) {
+      expectPasses('main.dart', '$_own/$folder/x.dart');
+      expectPasses('app/a.dart', '$_own/$folder/x.dart');
+    }
+    expectPasses('main.dart', 'package:http/http.dart');
+  });
+
+  test('AC-11: relative imports and exports are enforced too', () {
+    final relative = problemsOf('ui/screens/a.dart', '../../data/x.dart');
+    expect(relative.single, contains('$_own/data/x.dart'));
+    project.write('lib/domain/b.dart', "export '../ui/x.dart';\n");
+
+    final problems = project.problems();
+    expect(problems, hasLength(2));
+    final exportProblem = allOf(
+      contains('domain/b.dart'),
+      contains('$_own/ui/x.dart'),
+    );
+    expect(problems, contains(exportProblem));
+  });
+
+  test('AC-12: single- and double-quoted directives are both parsed', () {
+    project.write(
+      'lib/ui/a.dart',
+      "import \"$_own/data/x.dart\";\nimport '$_own/data/y.dart';\n",
+    );
+
+    expect(project.problems(), hasLength(2));
+  });
+}
