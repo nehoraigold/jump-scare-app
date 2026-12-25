@@ -1,0 +1,90 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../domain/jump_scare.dart';
+import '../domain/jump_scare_alert.dart';
+import '../domain/jump_scare_schedule.dart';
+import '../domain/movie.dart';
+import '../domain/playback_clock.dart';
+
+/// Lets a jump scare at 0:00:00 fire on the very first tick.
+const _beforeStart = Duration(microseconds: -1);
+
+/// Runs playback of the selected movie and alerts at each jump scare.
+///
+/// Owns the [PlaybackClock] it receives and disposes it.
+class PlaybackController extends ChangeNotifier {
+  PlaybackController({
+    required ValueListenable<Movie?> selection,
+    required PlaybackClock clock,
+    required JumpScareAlert alert,
+  })  : _selection = selection,
+        _clock = clock,
+        _alert = alert {
+    _selection.addListener(_onSelectionChanged);
+    _ticks = _clock.ticks.listen(_onTick);
+    _onSelectionChanged();
+  }
+
+  final ValueListenable<Movie?> _selection;
+  final PlaybackClock _clock;
+  final JumpScareAlert _alert;
+  late final StreamSubscription<Duration> _ticks;
+
+  Movie? _movie;
+  JumpScareSchedule _schedule = JumpScareSchedule.empty;
+  Duration _checkedUntil = _beforeStart;
+  bool _hasStarted = false;
+
+  Duration get elapsed => Duration(seconds: _clock.elapsed.inSeconds);
+
+  bool get isPlaying => _clock.isRunning;
+
+  bool get hasStarted => _hasStarted;
+
+  JumpScare? get nextJumpScare => _schedule.nextAfter(_checkedUntil);
+
+  void start() {
+    if (_movie == null || _clock.isRunning) return;
+    _clock.start();
+    _hasStarted = true;
+    notifyListeners();
+  }
+
+  void pause() {
+    if (!_clock.isRunning) return;
+    _clock.pause();
+    notifyListeners();
+  }
+
+  void toggle() => isPlaying ? pause() : start();
+
+  void _onSelectionChanged() {
+    final movie = _selection.value;
+    if (movie == null || identical(movie, _movie)) return;
+    _movie = movie;
+    _clock.reset();
+    _schedule = JumpScareSchedule(movie.jumpScares);
+    _checkedUntil = _beforeStart;
+    _hasStarted = false;
+    notifyListeners();
+  }
+
+  void _onTick(Duration _) {
+    final now = _clock.elapsed;
+    final due = _schedule.dueBetween(after: _checkedUntil, upTo: now);
+    final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
+    _checkedUntil = now;
+    if (due.isNotEmpty) _alert.warn(due.last);
+    if (due.isNotEmpty || secondChanged) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _selection.removeListener(_onSelectionChanged);
+    unawaited(_ticks.cancel());
+    unawaited(_clock.dispose());
+    super.dispose();
+  }
+}
