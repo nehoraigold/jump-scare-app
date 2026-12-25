@@ -18,9 +18,13 @@ const _mirror = JumpScare(
   description: 'Face in the mirror',
   type: JumpScareType.minor,
 );
+const _silent = JumpScare(
+  time: Duration(seconds: 120),
+  description: '',
+  type: JumpScareType.unknown,
+);
 
-final _doorSlamTitle = '${formatDuration(_doorSlam.time)} (major)';
-final _mirrorTitle = '${formatDuration(_mirror.time)} (minor)';
+final _doorSlamTime = formatDuration(_doorSlam.time);
 
 Future<void> _pumpTiles(WidgetTester tester, List<JumpScare> scares) =>
     pumpInMaterialApp(
@@ -28,8 +32,8 @@ Future<void> _pumpTiles(WidgetTester tester, List<JumpScare> scares) =>
       Column(children: [for (final scare in scares) JumpScareTile(scare)]),
     );
 
-Future<void> _tap(WidgetTester tester, String title) async {
-  await tester.tap(find.text(title));
+Future<void> _tap(WidgetTester tester, String text) async {
+  await tester.tap(find.text(text));
   await tester.pumpAndSettle();
 }
 
@@ -38,91 +42,105 @@ void _expectHidden(String description) {
   expect(find.bySemanticsLabel(description), findsNothing);
 }
 
-void _expectArrow({required bool pointsUp}) {
-  final up = find.byIcon(Icons.arrow_drop_up_sharp);
-  final down = find.byIcon(Icons.arrow_drop_down_sharp);
-  expect(up, pointsUp ? findsOneWidget : findsNothing);
-  expect(down, pointsUp ? findsNothing : findsOneWidget);
+void _expectChevron({required bool isExpanded}) {
+  final up = find.byIcon(JumpScareTile.expandedIcon);
+  final down = find.byIcon(JumpScareTile.collapsedIcon);
+  expect(up, isExpanded ? findsOneWidget : findsNothing);
+  expect(down, isExpanded ? findsNothing : findsOneWidget);
 }
 
 void main() {
-  testWidgets('AC-1: the title shows the formatted time and the type', (
+  testWidgets('#104 AC-16: time and type are separate texts with an icon', (
     tester,
   ) async {
-    await _pumpTiles(tester, [_doorSlam]);
+    await _pumpTiles(tester, [_doorSlam, _mirror, _silent]);
 
-    expect(find.text('0:01:05 (major)'), findsOneWidget);
+    expect(find.text('0:01:05'), findsOneWidget);
+    expect(find.text('Major'), findsOneWidget);
+    expect(find.byIcon(Icons.bolt_rounded), findsOneWidget);
+    expect(find.text('Minor'), findsOneWidget);
+    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
+    expect(find.text('Unknown'), findsOneWidget);
+    expect(find.byIcon(Icons.help_outline_rounded), findsOneWidget);
   });
 
-  testWidgets('AC-2: the description starts hidden, even from screen readers', (
+  testWidgets('#104 AC-17 and AC-2: a fresh tile hides its description', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     await _pumpTiles(tester, [_doorSlam]);
 
     _expectHidden(_doorSlam.description);
+    _expectChevron(isExpanded: false);
     semantics.dispose();
   });
 
-  testWidgets('AC-3: tapping a collapsed tile shows the description', (
-    tester,
-  ) async {
-    await _pumpTiles(tester, [_doorSlam]);
-
-    await _tap(tester, _doorSlamTitle);
-
-    expect(find.text(_doorSlam.description), findsOneWidget);
-  });
-
-  testWidgets('AC-4: tapping an expanded tile hides the description again', (
+  testWidgets('#104 AC-18 and AC-3 to AC-5: tapping toggles the description', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     await _pumpTiles(tester, [_doorSlam]);
-    await _tap(tester, _doorSlamTitle);
 
-    await _tap(tester, _doorSlamTitle);
+    await _tap(tester, _doorSlamTime);
+    expect(find.text(_doorSlam.description), findsOneWidget);
+    _expectChevron(isExpanded: true);
 
+    await _tap(tester, _doorSlamTime);
     _expectHidden(_doorSlam.description);
+    _expectChevron(isExpanded: false);
     semantics.dispose();
   });
 
-  testWidgets('AC-5: the arrow flips each time the tile expands or collapses', (
+  testWidgets(
+    '#104 AC-19 and AC-6: expanding one tile keeps the other hidden',
+    (tester) async {
+      await _pumpTiles(tester, [_doorSlam, _mirror]);
+
+      await _tap(tester, _doorSlamTime);
+
+      expect(find.text(_doorSlam.description), findsOneWidget);
+      expect(find.text(_mirror.description), findsNothing);
+      expect(find.text(formatDuration(_mirror.time)), findsOneWidget);
+    },
+  );
+
+  testWidgets('#104 AC-20: the type is announced once, not by the icon', (
     tester,
   ) async {
+    final semantics = tester.ensureSemantics();
     await _pumpTiles(tester, [_doorSlam]);
-    _expectArrow(pointsUp: false);
 
-    await _tap(tester, _doorSlamTitle);
-    _expectArrow(pointsUp: true);
-
-    await _tap(tester, _doorSlamTitle);
-    _expectArrow(pointsUp: false);
+    final icon = find.byIcon(Icons.bolt_rounded);
+    expect(
+      find.ancestor(of: icon, matching: find.byType(ExcludeSemantics)),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel(RegExp('Major')), findsOneWidget);
+    semantics.dispose();
   });
 
-  testWidgets('AC-6: expanding one tile keeps the other hidden', (
+  testWidgets('#104 AC-21: an unknown scare with no description expands', (
     tester,
   ) async {
-    await _pumpTiles(tester, [_doorSlam, _mirror]);
+    await _pumpTiles(tester, [_silent]);
 
-    await _tap(tester, _doorSlamTitle);
+    await _tap(tester, 'Unknown');
 
-    expect(find.text(_doorSlam.description), findsOneWidget);
-    expect(find.text(_mirror.description), findsNothing);
-    expect(find.text(_mirrorTitle), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    _expectChevron(isExpanded: true);
   });
 
   testWidgets('E-2: a scare at zero shows the zero time', (tester) async {
     await _pumpTiles(tester, [scareAt(Duration.zero)]);
 
-    expect(find.text('0:00:00 (minor)'), findsOneWidget);
+    expect(find.text('0:00:00'), findsOneWidget);
   });
 
   testWidgets('E-4: five quick taps leave the tile expanded', (tester) async {
     await _pumpTiles(tester, [_doorSlam]);
 
     for (var i = 0; i < 5; i++) {
-      await tester.tap(find.text(_doorSlamTitle));
+      await tester.tap(find.text(_doorSlamTime));
       await tester.pump();
     }
     await tester.pumpAndSettle();

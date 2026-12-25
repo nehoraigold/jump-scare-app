@@ -17,7 +17,8 @@ void main() {
       MaterialApp(home: Scaffold(body: JumpScareTile(scare))),
     );
 
-    expect(find.text('0:10:00 (minor)'), findsOneWidget);
+    expect(find.text('0:10:00'), findsOneWidget);
+    expect(find.text('Minor'), findsOneWidget);
   });
 
   testWidgets('AC-6: the playback timer shows the current time as h:mm:ss', (

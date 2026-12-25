@@ -43,9 +43,13 @@ void main() {
     }
   });
 
-  test('AC-22: no screen uses the new components yet', () {
+  // Each screen redesign (#104 for MovieScreen) adopts these on purpose, and
+  // the rest wait for theirs.
+  test('AC-22: no screen uses the new components before its redesign', () {
+    const redesigned = {'ui/screens/movie_screen.dart'};
     final importers = _sources
         .where((file) => file.libPath.startsWith('ui/screens/'))
+        .where((file) => !redesigned.contains(file.libPath))
         .where((file) => _componentFiles.any(file.source.contains));
 
     expect(importers.map((file) => file.libPath), isEmpty);

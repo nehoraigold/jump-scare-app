@@ -1,0 +1,141 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/domain/jump_scare.dart';
+import 'package:jump_scare_app/domain/jump_scare_type.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/primary_action_button.dart';
+import 'package:jump_scare_app/ui/components/scare_summary.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../fakes/scare_at.dart';
+import '../app_harness.dart';
+
+JumpScare _scare(int second, JumpScareType type) => JumpScare(
+  time: Duration(seconds: second),
+  description: 'Scare at $second',
+  type: type,
+);
+
+final _mixed = Movie(
+  title: 'Mixed Film',
+  jumpScares: [
+    _scare(90, JumpScareType.minor),
+    _scare(10, JumpScareType.major),
+    _scare(50, JumpScareType.unknown),
+    _scare(30, JumpScareType.minor),
+  ],
+);
+
+const _heading = 'JUMP SCARES';
+
+/// Tall enough that every block and tile is built.
+Future<void> _open(WidgetTester tester, Movie movie) async {
+  tester.view.physicalSize = const Size(800, 2000);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final app = AppHarness([movie]);
+  await app.pump(tester);
+  await app.openMovie(tester, movie.title);
+}
+
+Finder _inSummary(String text) =>
+    find.descendant(of: find.byType(ScareSummary), matching: find.text(text));
+
+int _countOf(JumpScareType type) =>
+    _mixed.jumpScares.where((scare) => scare.type == type).length;
+
+void main() {
+  testWidgets('#104 AC-10: the summary matches the movie scare list', (
+    tester,
+  ) async {
+    await _open(tester, _mixed);
+
+    expect(_inSummary('${_mixed.jumpScares.length}'), findsOneWidget);
+    expect(_inSummary('${_countOf(JumpScareType.major)}'), findsOneWidget);
+    expect(_inSummary('${_countOf(JumpScareType.minor)}'), findsOneWidget);
+    expect(find.byType(JumpScareTile), findsNWidgets(_mixed.jumpScares.length));
+  });
+
+  testWidgets('#104 AC-11: no scares hides the summary, Watch still shows', (
+    tester,
+  ) async {
+    await _open(tester, movieWithScaresAt('Quiet Film', const []));
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(ScareSummary), findsNothing);
+    expect(find.byType(JumpScareTile), findsNothing);
+    expect(find.text(MovieScreen.watchLabel), findsOneWidget);
+    expect(find.text(MovieScreen.watchHint), findsOneWidget);
+  });
+
+  testWidgets('#104 AC-12: Watch Movie is the primary action, with the hint', (
+    tester,
+  ) async {
+    await _open(tester, _mixed);
+
+    expect(
+      find.widgetWithText(PrimaryActionButton, 'Watch Movie'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Tap when the movie itself begins, after trailers and ads.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('#104 AC-13: Watch swaps the idle blocks for the timer', (
+    tester,
+  ) async {
+    await _open(tester, _mixed);
+
+    await tester.tap(find.text(MovieScreen.watchLabel));
+    await tester.pump();
+
+    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.byType(ScareSummary), findsNothing);
+    expect(find.byType(PrimaryActionButton), findsNothing);
+    expect(find.text(MovieScreen.watchHint), findsNothing);
+    expect(find.byType(JumpScareTile), findsNWidgets(_mixed.jumpScares.length));
+  });
+
+  testWidgets('#104 AC-14: the JUMP SCARES heading sits above the tiles', (
+    tester,
+  ) async {
+    await _open(tester, _mixed);
+
+    final headingBottom = tester.getBottomLeft(find.text(_heading)).dy;
+    final firstTileTop = tester.getTopLeft(find.byType(JumpScareTile).first).dy;
+    expect(headingBottom, lessThan(firstTileTop));
+    expect(find.bySemanticsLabel('Jump scares'), findsOneWidget);
+  });
+
+  testWidgets('#104 AC-15: tiles show in time order', (tester) async {
+    await _open(tester, _mixed);
+
+    final tops = [
+      for (final time in ['0:00:10', '0:00:30', '0:00:50', '0:01:30'])
+        tester.getTopLeft(find.text(time)).dy,
+    ];
+    expect(tops, orderedEquals([...tops]..sort()));
+  });
+
+  testWidgets('#104 AC-23: Watch and the tiles are at least 48 by 48', (
+    tester,
+  ) async {
+    await _open(tester, _mixed);
+
+    for (final target in [
+      find.byType(PrimaryActionButton),
+      ...find
+          .byType(JumpScareTile)
+          .evaluate()
+          .map((element) => find.byWidget(element.widget)),
+    ]) {
+      final size = tester.getSize(target);
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+    }
+  });
+}

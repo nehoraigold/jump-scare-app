@@ -114,6 +114,13 @@ void main() {
 
     await _tap(tester, _pauseButton);
 
-    expect(find.text('0:00:05'), findsOneWidget);
+    // The scare tile below shows the same time, so look only in the timer.
+    expect(
+      find.descendant(
+        of: find.byType(PlaybackComponent),
+        matching: find.text('0:00:05'),
+      ),
+      findsOneWidget,
+    );
   });
 }

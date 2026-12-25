@@ -37,4 +37,14 @@ void main() {
     expect(style.fontWeight, FontWeight.w700);
     expect(style.color, theme.colorScheme.onPrimary);
   });
+
+  test('the muted style is bodyLarge in onSurfaceVariant', () {
+    final theme = AppTheme.build();
+
+    final style = AppTypography.muted(theme);
+
+    expect(style.fontSize, theme.textTheme.bodyLarge?.fontSize);
+    expect(style.fontWeight, theme.textTheme.bodyLarge?.fontWeight);
+    expect(style.color, theme.colorScheme.onSurfaceVariant);
+  });
 }
