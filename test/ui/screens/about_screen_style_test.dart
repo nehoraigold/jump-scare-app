@@ -40,7 +40,7 @@ void main() {
     expect(body.style, _textTheme(tester).bodyLarge);
   });
 
-  testWidgets('AC-4: text inherits onSurface and never uses the signal', (
+  testWidgets('AC-4: text inherits onSurface and never uses the accent', (
     tester,
   ) async {
     await _openAbout(tester);
