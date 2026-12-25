@@ -4,3 +4,4 @@ Owner: **human**. Write rough ideas, feedback or annoyances here, one bullet eac
 
 - icons for movies - show movie poster in search and when selecting the movie
 - maintain existing movie state beyond the selected movie screen. Navigating away from the movie screen or elsewhere in the app (or even moving the app to the background) should not stop the timer. We can display it in a small bar on the bottom with the currently playing movie and the time to next jump scare or something.
+- settings page to configure preferences (how to be notified of each jump scare, how many seconds before, etc.). This should be flexible as it perhaps may later include other settings (appearance, notifications, privacy, location, etc.).
