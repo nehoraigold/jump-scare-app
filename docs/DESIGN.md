@@ -17,7 +17,16 @@ All design values live in code under `lib/ui/theme/`. Widgets must read them fro
 
 **Look:** a dark, quiet horror mood. Blood red is the one signal color, used sparingly. Nothing glows, pulses or flashes. Dark only, no light theme. The countdown to the next scare is the main visual while watching. Inspiration, never copied: Shudder (mood), Letterboxd (browsing), Flighty (countdown as hero).
 
-The table below is the target. Issue #50 implements it; until then the code still uses `Colors.greenAccent` and the interim `AppSpacing` constants (`screenEdge` 20, `stackGap` 16).
+The table below is the target. Issue #50 implements it by editing only the token classes. Until then they hold today's values:
+
+| Token class | Current values |
+|---|---|
+| `AppSpacing` | scale `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32; roles `screenEdge` 20, `stackGap` 16 (= `md`), `screenTop` 100 |
+| `AppRadius` | `card` 20 |
+| `AppSizes` | `statusIcon` 48, `timerPanelWidth` 300, `timerPanelWidthFactor` 0.9 |
+| `AppShadows` | `timerPanel`: one shadow, `AppColors.timerShadow`, spread 2, blur 8, offset (-3, 3) |
+| `AppColors` | `seed` `Colors.greenAccent` (seeds the `ColorScheme`), `playToggle` `Colors.yellow`, `timerShadow` `Colors.grey` at alpha 0.8 |
+| `AppTypography` | `countdownFontFamily` `E1234`; `timer` = `displaySmall` in `E1234` on `onPrimary` |
 
 | Token | Value | Use |
 |---|---|---|

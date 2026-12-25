@@ -21,7 +21,7 @@ final class SourceFile {
   /// [file]'s path relative to `lib/`, always with `/` separators.
   final String libPath;
 
-  late final String _source = file.readAsStringSync();
+  late final String source = file.readAsStringSync();
 
   /// Every `.dart` file under [libRoot], recursively.
   static List<SourceFile> allUnder(String libRoot) =>
@@ -34,14 +34,14 @@ final class SourceFile {
 
   Layer? get layer => Layer.ofPath(libPath);
 
-  int get lineCount => const LineSplitter().convert(_source).length;
+  int get lineCount => const LineSplitter().convert(source).length;
 
   /// Every `import` and `export` URI, with relative ones resolved to
   /// `package:` URIs.
   Iterable<Uri> get imports {
     final self = Uri.parse('package:${Layer.package}/$libPath');
     return _directive
-        .allMatches(_source)
+        .allMatches(source)
         .map((match) => self.resolve(match.group(2)!));
   }
 

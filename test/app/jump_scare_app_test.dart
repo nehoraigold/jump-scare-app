@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/app/jump_scare_app.dart';
 import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -93,5 +94,18 @@ void main() {
     final source = File('lib/main.dart').readAsStringSync();
 
     expect(source, contains('createPlaybackClock: TimerPlaybackClock.new'));
+  });
+
+  testWidgets('AC-1b: JumpScareApp passes AppTheme.build() to MaterialApp', (
+    tester,
+  ) async {
+    await AppHarness(SampleMovies.two).pump(tester);
+
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    final main = File('lib/main.dart').readAsStringSync();
+
+    expect(app.theme, AppTheme.build());
+    expect(main, isNot(contains('ColorScheme.fromSeed')));
+    expect(main, isNot(contains('Colors.')));
   });
 }
