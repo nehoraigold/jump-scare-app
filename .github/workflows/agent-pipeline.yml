@@ -118,3 +118,75 @@ jobs:
       max_turns: 80
       timeout_minutes: 45
       task: Address the review feedback on PR #${{ github.event.pull_request.number }}, which is labeled changes-requested.
+
+  # Nothing else retries PR work, so a failure (usually the subscription's usage limit) would leave a PR stuck.
+  # Issue stages are left out: they release their claim on failure, and the next sweep picks them up again.
+  # Inline on purpose: agents can't change this file, so they can't lift the retry cap.
+  retry-failed-runs:
+    if: contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAX_RETRIES: 3
+      LOOKBACK_DAYS: 7
+    steps:
+      - name: Re-run failed agent runs on open PRs
+        shell: bash
+        run: |
+          since=$(date -u -d "$LOOKBACK_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 \
+            --json number,headRefName,headRefOid,isCrossRepository,labels,mergeable)
+
+          # Prints "<run id> <PR number or -> <retry, or the reason to skip>" for each failed run.
+          # Run ids only grow, so the highest id is the newest run.
+          # Skipped runs don't replace a failed one: every label added to a PR creates one.
+          judge_failed_runs() {
+            local workflow=$1 event=$2 kind=$3
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=$event&created=%3E%3D$since&per_page=100" |
+              jq -rs --argjson prs "$open_prs" --arg kind "$kind" --argjson max "$MAX_RETRIES" '
+                def pr_number:
+                  if $kind == "conflict" then (.display_title | capture("PR #(?<n>[0-9]+)$").n | tonumber)? // null
+                  else . as $run | first($prs[]
+                    | select(.headRefName == $run.head_branch and (.isCrossRepository | not)
+                        and $run.head_repository.full_name == $run.repository.full_name)
+                    | .number) // null end;
+                def verdict($pr; $newest):
+                  ($pr.labels // [] | map(.name)) as $labels
+                  | if $pr == null then "no open PR found for it"
+                    elif $pr.isCrossRepository then "the PR comes from a fork"
+                    elif .id != $newest then "a newer run replaced it"
+                    elif .run_attempt > $max then "it reached the cap of \($max) retries"
+                    elif $kind == "review" and .head_sha != $pr.headRefOid then "the PR has newer commits"
+                    elif $kind == "feedback" and ($labels | index("changes-requested") | not) then "the PR no longer has changes-requested"
+                    elif $kind == "feedback" and ($labels | index("needs-human")) then "the PR is waiting for the owner (needs-human)"
+                    elif $kind == "conflict" and $pr.mergeable != "CONFLICTING" then "the PR is not reported as conflicting (\($pr.mergeable))"
+                    else "retry" end;
+                [.[].workflow_runs[] | select(.conclusion != "skipped") | .pr = pr_number]
+                | group_by(.pr)[]
+                | (map(.id) | max) as $newest
+                | .[] | select(.conclusion == "failure")
+                | .pr as $number
+                | "\(.id) \($number // "-") \(verdict(first($prs[] | select(.number == $number)) // null; $newest))"'
+          }
+
+          retry_failed_runs() {
+            local workflow=$1 run pr verdict
+            judge_failed_runs "$@" | while read -r run pr verdict; do
+              if [[ "$verdict" != "retry" ]]; then
+                echo "Skipped $workflow run $run (PR $pr): $verdict."
+              elif gh run rerun "$run" --repo "$GITHUB_REPOSITORY" --failed < /dev/null; then
+                echo "Re-ran the failed jobs of $workflow run $run (PR $pr)."
+              else
+                echo "::warning::Could not re-run $workflow run $run (PR $pr)."
+              fi
+            done
+          }
+
+          retry_failed_runs agent-review.yml pull_request review || echo "::warning::Could not check agent-review.yml."
+          retry_failed_runs claude-code-review.yml pull_request review || echo "::warning::Could not check claude-code-review.yml."
+          retry_failed_runs agent-pipeline.yml pull_request feedback || echo "::warning::Could not check agent-pipeline.yml."
+          retry_failed_runs agent-fix-conflicts.yml workflow_dispatch conflict || echo "::warning::Could not check agent-fix-conflicts.yml."

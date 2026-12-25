@@ -1,4 +1,6 @@
 name: Agent fix conflicts
+# The sweep's retry-failed-runs job (agent-pipeline.yml) reads the PR number from this name.
+run-name: "Agent fix conflicts: PR #${{ inputs.pr }}"
 
 # The developer merges main into a conflicting agent PR. Dispatched by agent-on-merge.yml,
 # or run manually by the owner with a PR number.
