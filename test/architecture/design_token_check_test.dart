@@ -11,6 +11,7 @@ const _widgetImport = "import 'package:material_ui/material_ui.dart';\n";
 
 const _forbiddenLines = [
   'color: Colors.red,',
+  'color: AppColors.signal,',
   "fontFamily: 'X',",
   'fontFamily: "X",',
   'width: 300,',
@@ -42,7 +43,8 @@ const _allowedLines = [
   'width: AppSizes.timerPanelWidth,',
   'width: double.infinity,',
   'color: Theme.of(context).colorScheme.primary,',
-  'color: AppColors.playToggle,',
+  'colorScheme: AppColorScheme.dark,',
+  'final ColorScheme scheme = theme.colorScheme;',
   "static const message = 'Loading movies...';",
   'fontFamily: AppTypography.countdownFontFamily,',
 ];
@@ -81,6 +83,19 @@ void main() {
     final source = _forbiddenLines.join('\n');
 
     expect(problemsOf('ui/theme/app_theme.dart', source), isEmpty);
+  });
+
+  test('AC-11: AppColors is reported outside lib/ui/theme/ only', () {
+    const line = 'color: AppColors.surface,';
+
+    expect(problemsOf('ui/components/a.dart', line), [
+      'lib/ui/components/a.dart:2: $line',
+    ]);
+    expect(problemsOf('ui/theme/app_color_scheme.dart', line), isEmpty);
+    expect(
+      problemsOf('ui/a.dart', 'colorScheme: AppColorScheme.dark,'),
+      isEmpty,
+    );
   });
 
   test('AC-3b: literals outside lib/ui/ are not checked', () {
