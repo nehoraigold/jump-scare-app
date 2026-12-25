@@ -17,16 +17,18 @@ All design values live in code under `lib/ui/theme/`. Widgets must read them fro
 
 **Look:** a dark, quiet horror mood. Blood red is the one signal color, used sparingly. Nothing glows, pulses or flashes. Dark only, no light theme. The countdown to the next scare is the main visual while watching. Inspiration, never copied: Shudder (mood), Letterboxd (browsing), Flighty (countdown as hero).
 
-The table below is the target. Issue #50 implements it by editing only the token classes. Until then they hold today's values:
+The token classes hold the target below. The screens move onto it in #51 to #55, so the spacing roles keep their current values until then:
 
 | Token class | Current values |
 |---|---|
 | `AppSpacing` | scale `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32; roles `screenEdge` 20, `stackGap` 16 (= `md`), `screenTop` 100 |
-| `AppRadius` | `card` 20 |
+| `AppRadius` | `card` 12, `button` 12 |
 | `AppSizes` | `statusIcon` 48, `timerPanelMaxWidth` 300 (the timer panel narrows below it when the screen is narrower, and the countdown shrinks to fit) |
-| `AppShadows` | `timerPanel`: one shadow, `AppColors.timerShadow`, spread 2, blur 8, offset (-3, 3) |
-| `AppColors` | `seed` `Colors.greenAccent` (seeds the `ColorScheme`), `playToggle` `Colors.yellow`, `timerShadow` `Colors.grey` at alpha 0.8 |
-| `AppTypography` | `countdownFontFamily` `E1234`; `timer` = `displaySmall` in `E1234` on `onPrimary` |
+| `AppColors` | the palette in the table below. Only `AppColorScheme` reads it |
+| `AppColorScheme` | `dark`, built role by role from `AppColors` and never seeded: `primary`/`onPrimary` = `signal`/`onSignal`; `secondary`/`onSecondary` = `surfaceHigh`/`textPrimary`; `error`/`onError` = `error`/`background`; `surface` and `surfaceContainerLowest` = `background`; `surfaceContainerLow`, `surfaceContainer` and `surfaceContainerHigh` = `surface`; `surfaceContainerHighest` = `surfaceHigh`; `onSurface`/`onSurfaceVariant` = `textPrimary`/`textMuted`; `outline` and `outlineVariant` = `outline`; `surfaceTint` and `shadow` transparent |
+| `AppTypography` | `textTheme`: `displaySmall` 28/w700 spacing 1.5, `headlineSmall` 24/w700, `titleLarge` 18/w600, `bodyLarge` 16/w400, `labelLarge` 13/w500 spacing 1.2 (sizes and weights only); `countdown` 96 in `E1234`; `countdownFontFamily` `E1234`; `timer` = `displaySmall` in `E1234` on `onPrimary` |
+
+`signal` is never a text color on `background` (2.96:1, just under 3:1). Text pairs reach 4.5:1, checked by `test/ui/theme/theme_contrast_test.dart`.
 
 | Token | Value | Use |
 |---|---|---|

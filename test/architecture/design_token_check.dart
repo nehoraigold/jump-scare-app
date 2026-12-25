@@ -21,6 +21,7 @@ final class DesignTokenCheck {
 
   static final _forbidden = [
     RegExp(r'\bColors\.'),
+    RegExp(r'\bAppColors\.'),
     RegExp(r'''fontFamily\s*:\s*['"]'''),
     RegExp('\\b($_sizeArguments)\\s*:\\s*-?\\d'),
     RegExp(r'EdgeInsets\.\w+\(\s*-?\d'),

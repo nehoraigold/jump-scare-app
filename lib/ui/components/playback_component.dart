@@ -1,8 +1,6 @@
 import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/ui/formatting/format_duration.dart';
-import 'package:jump_scare_app/ui/theme/app_colors.dart';
 import 'package:jump_scare_app/ui/theme/app_radius.dart';
-import 'package:jump_scare_app/ui/theme/app_shadows.dart';
 import 'package:jump_scare_app/ui/theme/app_sizes.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
@@ -33,7 +31,6 @@ class PlaybackComponent extends StatelessWidget {
           decoration: BoxDecoration(
             color: theme.colorScheme.primary,
             borderRadius: BorderRadius.circular(AppRadius.card),
-            boxShadow: AppShadows.timerPanel,
           ),
           child: Row(
             children: [
@@ -72,18 +69,21 @@ class _PlayToggle extends StatelessWidget {
   final PlaybackController playback;
 
   @override
-  Widget build(BuildContext context) => Ink(
-    decoration: const ShapeDecoration(
-      color: AppColors.playToggle,
-      shape: CircleBorder(),
-    ),
-    child: IconButton(
-      onPressed: playback.toggle,
-      tooltip: playback.isPlaying
-          ? PlaybackComponent.pauseLabel
-          : PlaybackComponent.playLabel,
-      color: Theme.of(context).colorScheme.onPrimary,
-      icon: Icon(playback.isPlaying ? Icons.pause : Icons.play_arrow),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Ink(
+      decoration: ShapeDecoration(
+        color: scheme.onPrimary,
+        shape: const CircleBorder(),
+      ),
+      child: IconButton(
+        onPressed: playback.toggle,
+        tooltip: playback.isPlaying
+            ? PlaybackComponent.pauseLabel
+            : PlaybackComponent.playLabel,
+        color: scheme.primary,
+        icon: Icon(playback.isPlaying ? Icons.pause : Icons.play_arrow),
+      ),
+    );
+  }
 }

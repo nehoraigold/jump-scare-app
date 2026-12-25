@@ -86,6 +86,8 @@ void main() {
 
     final tile = find.text('0:42:00 (major)');
     await tester.scrollUntilVisible(tile, 100);
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
     await tester.tap(tile);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text(_longDescription), 100);

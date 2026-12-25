@@ -31,7 +31,8 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **Small files:** 150 lines or fewer (checked by test), **one public type per file**, with the file named after the type (`playback_clock.dart` → `PlaybackClock`).
 - **Minimal comments.** Code explains *what*; a comment may explain *why* when the reason isn't obvious. No commented-out code, no `TODO`s without an issue number, no doc comments that restate the name.
 - **No magic values.** Durations, sizes, colors and strings go in named constants or the theme.
-  - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppShadows, AppColors, AppTypography) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
+  - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppTypography) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
+  - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded, and widgets read colors only through it; test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50).
 - **Immutability by default:** `final` fields, `const` constructors, models that never change after creation.
 - **Explicit errors.** No silent `catch`, no `print`. Failures are modeled (sealed result types or typed exceptions) and shown to the user.
   - A port reports failures as one `sealed` exception base that its implementations translate every expected error into. The subtypes share the base's file, the only exception to one public type per file (why: #4).

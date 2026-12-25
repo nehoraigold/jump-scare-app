@@ -1,6 +1,6 @@
 /// Spacing tokens: the scale from `docs/DESIGN.md`, plus the semantic roles
-/// widgets use. The roles keep today's values until #50 points them at the
-/// scale.
+/// widgets use. The roles keep today's values until the screen redesigns
+/// (#51 to #55) move each screen onto the scale.
 abstract final class AppSpacing {
   static const double xs = 4;
   static const double sm = 8;

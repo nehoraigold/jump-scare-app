@@ -2,7 +2,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/ui/components/playback_component.dart';
-import 'package:jump_scare_app/ui/theme/app_shadows.dart';
+import 'package:jump_scare_app/ui/theme/app_radius.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -42,15 +42,15 @@ class PlaybackPanelHarness {
     );
   }
 
-  /// The decorated timer panel, found by its shadow.
+  /// The decorated timer panel, found by its rounded corners.
   static final Finder panel = find.descendant(
     of: find.byType(PlaybackComponent),
     matching: find.byWidgetPredicate(
       (widget) =>
           widget is DecoratedBox &&
           widget.decoration is BoxDecoration &&
-          (widget.decoration as BoxDecoration).boxShadow ==
-              AppShadows.timerPanel,
+          (widget.decoration as BoxDecoration).borderRadius ==
+              BorderRadius.circular(AppRadius.card),
     ),
   );
 
