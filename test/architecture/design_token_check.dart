@@ -13,12 +13,13 @@ final class DesignTokenCheck {
 
   static const checkedFolder = 'ui/';
   static const tokenFolder = 'ui/theme/';
+  static const widgetLibrary = 'package:material_ui/';
 
   static const _sizeArguments =
       'width|height|size|widthFactor|heightFactor|radius|blurRadius|'
       'spreadRadius|elevation|vertical|horizontal|top|bottom|left|right';
 
-  static final forbidden = [
+  static final _forbidden = [
     RegExp(r'\bColors\.'),
     RegExp(r'''fontFamily\s*:\s*['"]'''),
     RegExp('\\b($_sizeArguments)\\s*:\\s*-?\\d'),
@@ -29,23 +30,21 @@ final class DesignTokenCheck {
   ];
 
   List<String> problemsIn(Iterable<SourceFile> files) => [
-    for (final file in files.where(isChecked)) ...problemsInFile(file),
+    for (final file in files.where(_isChecked)) ..._problemsInFile(file),
   ];
-
-  static const widgetLibrary = 'package:material_ui/';
 
   /// Only widget files: a pure Dart helper such as a duration formatter has
   /// numeric constants that aren't design values.
-  static bool isChecked(SourceFile file) =>
+  static bool _isChecked(SourceFile file) =>
       file.libPath.startsWith(checkedFolder) &&
       !file.libPath.startsWith(tokenFolder) &&
       file.importedPackages.any((uri) => uri.startsWith(widgetLibrary));
 
-  Iterable<String> problemsInFile(SourceFile file) {
+  Iterable<String> _problemsInFile(SourceFile file) {
     final lines = const LineSplitter().convert(file.source);
     return [
       for (var index = 0; index < lines.length; index++)
-        if (forbidden.any((pattern) => pattern.hasMatch(lines[index])))
+        if (_forbidden.any((pattern) => pattern.hasMatch(lines[index])))
           'lib/${file.libPath}:${index + 1}: ${lines[index].trim()}',
     ];
   }
