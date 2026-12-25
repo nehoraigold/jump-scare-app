@@ -116,6 +116,20 @@ void main() {
       expect(dartTopLevelDirectories(root), isEmpty);
     });
 
+    test('EC-4: ignores hidden directories below the top level', () {
+      _writeFile(root, 'ios/.symlinks/plugins/p/lib/p.dart');
+
+      expect(dartTopLevelDirectories(root), isEmpty);
+    });
+
+    test('EC-4: does not follow symlinks', () {
+      _writeFile(root, '.cache/p/lib/p.dart');
+      Link('${root.path}/ios/plugin')
+          .createSync('${root.path}/.cache/p', recursive: true);
+
+      expect(dartTopLevelDirectories(root), isEmpty);
+    }, skip: Platform.isWindows ? 'Creating links needs extra rights' : false);
+
     test('EC-5: counts nested Dart files toward their top-level directory', () {
       _writeFile(root, 'tool/coverage/coverage_gate.dart');
 

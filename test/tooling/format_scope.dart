@@ -4,10 +4,8 @@ final _formatCommand = RegExp(r'dart format\s+([^`#\n]*)');
 
 /// The directories named by the first `dart format` command in [text].
 ///
-/// Flags are skipped wherever they appear, and a trailing `# comment` or a
-/// closing backtick ends the command. Throws a [StateError] naming [source]
-/// when there is no command or it names no directory, so a renamed step can't
-/// make a drift check pass on an empty list.
+/// Throws a [StateError] naming [source] rather than returning an empty set, so
+/// a renamed step can't make a drift check pass on an empty list.
 Set<String> formatDirectories(String text, {required String source}) {
   final match = _formatCommand.firstMatch(text);
   if (match == null) {
@@ -26,14 +24,15 @@ Set<String> formatDirectories(String text, {required String source}) {
 
 /// Top-level directories under [root] that hold at least one `.dart` file.
 ///
-/// Hidden directories and `build/` hold tool or build output, not committed
-/// source, so they are skipped.
+/// Hidden directories, symlinks and `build/` hold tool or build output, not
+/// committed source, so they are skipped. Flutter links native plugins' Dart
+/// packages inside the platform folders, for example in `ios/.symlinks/`.
 Set<String> dartTopLevelDirectories(Directory root) => root
-    .listSync()
+    .listSync(followLinks: false)
     .whereType<Directory>()
+    .where((directory) => !_isHidden(directory) && _name(directory) != 'build')
+    .where(_holdsDart)
     .map(_name)
-    .where((name) => !name.startsWith('.') && name != 'build')
-    .where((name) => _holdsDart(Directory('${root.path}/$name')))
     .toSet();
 
 /// Names of `.dart` files directly in [root], which no directory list covers.
@@ -47,7 +46,14 @@ Set<String> dartFilesAtRoot(Directory root) => root
 String _name(FileSystemEntity entity) =>
     entity.uri.pathSegments.lastWhere((segment) => segment.isNotEmpty);
 
+bool _isHidden(Directory directory) => _name(directory).startsWith('.');
+
 bool _holdsDart(Directory directory) => directory
-    .listSync(recursive: true)
-    .whereType<File>()
-    .any((file) => file.path.endsWith('.dart'));
+    .listSync(followLinks: false)
+    .any(
+      (entity) => switch (entity) {
+        File() => entity.path.endsWith('.dart'),
+        Directory() => !_isHidden(entity) && _holdsDart(entity),
+        _ => false,
+      },
+    );
