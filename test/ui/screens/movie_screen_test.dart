@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
+import 'package:jump_scare_app/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 
 const _watchMovie = 'Watch Movie';
 const _at5s = '0:00:05';
@@ -75,8 +77,7 @@ void main() {
   ) async {
     await _open(tester, _outOfOrder);
 
-    await tester.tap(find.text(_watchMovie));
-    await tester.pump();
+    await watchMovie(tester);
 
     expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(find.text(_watchMovie), findsNothing);
@@ -97,25 +98,29 @@ void main() {
     await _open(tester, quiet);
     expect(find.text(quiet.title), findsOneWidget);
 
-    await tester.tap(find.text(_watchMovie));
-    await tester.pump();
+    await watchMovie(tester);
 
     expect(tester.takeException(), isNull);
     expect(find.byType(ScareCountdownHero), findsOneWidget);
   });
 
-  testWidgets('E-4: double-tapping Watch Movie starts one playback', (
-    tester,
-  ) async {
-    final app = await _open(tester, _outOfOrder);
+  testWidgets(
+    'E-4 and #110 E-6: double-tapping Watch Movie opens one Ready screen',
+    (tester) async {
+      final app = await _open(tester, _outOfOrder);
 
-    await tester.tap(find.text(_watchMovie));
-    await tester.tap(find.text(_watchMovie));
-    await tester.pump();
+      await tester.tap(find.text(_watchMovie));
+      await tester.tap(find.text(_watchMovie));
+      await tester.pumpAndSettle();
+      expect(find.byType(ReadyScreen), findsOneWidget);
+      await tester.tap(find.text(ReadyScreen.startLabel));
+      await tester.pumpAndSettle();
 
-    expect(tester.takeException(), isNull);
-    expect(find.byType(ScareCountdownHero), findsOneWidget);
-    expect(app.createdClocks, hasLength(1));
-    expect(app.clock.isRunning, isTrue);
-  });
+      expect(tester.takeException(), isNull);
+      expect(find.byType(ReadyScreen), findsNothing);
+      expect(find.byType(ScareCountdownHero), findsOneWidget);
+      expect(app.createdClocks, hasLength(1));
+      expect(app.clock.isRunning, isTrue);
+    },
+  );
 }

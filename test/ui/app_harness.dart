@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
 /// [JumpScareApp] built over fakes, so tests control time and observe alerts.
@@ -13,6 +14,7 @@ class AppHarness {
 
   final FakeMovieReader reader;
   final alert = RecordingJumpScareAlert();
+  final hapticDevice = RecordingHapticDevice();
 
   /// Every clock the app has asked for, oldest first.
   final createdClocks = <FakePlaybackClock>[];
@@ -30,6 +32,7 @@ class AppHarness {
     movieReader: reader,
     createPlaybackClock: createClock,
     jumpScareAlert: alert,
+    hapticDevice: hapticDevice,
   );
 
   Future<void> pump(WidgetTester tester) async {

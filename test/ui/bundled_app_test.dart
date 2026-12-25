@@ -11,12 +11,14 @@ import '../fakes/fake_asset_bundle.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/mock_backend.dart';
 import '../fakes/movie_payloads.dart';
+import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
 JumpScareApp _app(MovieReader movieReader) => JumpScareApp(
   movieReader: movieReader,
   createPlaybackClock: FakePlaybackClock.new,
   jumpScareAlert: RecordingJumpScareAlert(),
+  hapticDevice: RecordingHapticDevice(),
 );
 
 void main() {

@@ -2,11 +2,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 
 /// The movie "ends" at its last scare, 2:00.
 final _movie = movieWithScaresAt('Two Scares', [seconds(60), seconds(120)]);
@@ -15,8 +15,7 @@ Future<AppHarness> _watch(WidgetTester tester) async {
   final app = AppHarness([_movie]);
   await app.pump(tester);
   await app.openMovie(tester, _movie.title);
-  await tester.tap(find.text(MovieScreen.watchLabel));
-  await tester.pump();
+  await watchMovie(tester);
   return app;
 }
 
