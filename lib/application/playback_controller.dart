@@ -9,14 +9,13 @@ import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movie_end.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
+import 'package:jump_scare_app/domain/playback_range.dart';
 import 'package:jump_scare_app/domain/scare_countdown.dart';
 
 /// Lets a jump scare at 0:00:00 fire on the very first tick.
 const _beforeStart = Duration(microseconds: -1);
 
-/// Runs playback of the selected movie and alerts at each jump scare.
-///
-/// Owns the [PlaybackClock] it receives and disposes it.
+/// Plays the selected movie, alerts at each scare, and owns its clock.
 class PlaybackController extends ChangeNotifier {
   PlaybackController({
     required this._selection,
@@ -79,11 +78,31 @@ class PlaybackController extends ChangeNotifier {
 
   void toggle() => isPlaying ? pause() : start();
 
-  /// If the movie is over, goes back to [PlaybackStatus.notStarted] so it can
-  /// be watched again. Otherwise does nothing.
+  /// Starts a finished movie over, back to [PlaybackStatus.notStarted].
   void dismissFinished() {
     if (!_isFinished) return;
     _resetSession();
+    notifyListeners();
+  }
+
+  // Whole seconds, so a button's state matches the time on screen.
+  bool get canMoveBack => _canAdjust && _range.canMoveBack(elapsed);
+
+  bool get canMoveForward => _canAdjust && _range.canMoveForward(elapsed);
+
+  bool get _canAdjust => _hasStarted && !_isFinished;
+
+  PlaybackRange get _range => PlaybackRange(end: _schedule.end);
+
+  /// Moves playback by [offset], clamped to the movie, keeping [isPlaying].
+  /// Scares at or before the new position never alert; scares after it alert
+  /// once when reached. Does nothing if that direction isn't allowed.
+  void adjustBy(Duration offset) {
+    final isAllowed = offset.isNegative ? canMoveBack : canMoveForward;
+    if (!isAllowed) return;
+    final target = _range.shift(_clock.elapsed, offset);
+    _clock.seekTo(target);
+    _checkedUntil = target;
     notifyListeners();
   }
 
@@ -114,14 +133,11 @@ class PlaybackController extends ChangeNotifier {
     final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
     _checkedUntil = now;
     if (due.isNotEmpty) _alert.warn(due.last);
-    if (_end.hasPassed(now)) return _finish();
-    if (due.isNotEmpty || secondChanged) notifyListeners();
-  }
-
-  void _finish() {
-    _clock.pause();
-    _isFinished = true;
-    notifyListeners();
+    if (_end.hasPassed(now)) {
+      _clock.pause();
+      _isFinished = true;
+    }
+    if (due.isNotEmpty || secondChanged || _isFinished) notifyListeners();
   }
 
   @override

@@ -61,4 +61,18 @@ void main() {
 
     expect(rig.notifications, notifications + 1);
   });
+
+  test('a finished movie cannot be moved back', () {
+    final rig = PlaybackRig(
+      movieWithScaresAt('A', [seconds(30)], runtime: seconds(60)),
+    )..playThrough([seconds(60)]);
+    expect(rig.controller.status, PlaybackStatus.finished);
+
+    rig.controller.adjustBy(-seconds(30));
+
+    expect(rig.controller.canMoveBack, isFalse);
+    expect(rig.controller.canMoveForward, isFalse);
+    expect(rig.controller.status, PlaybackStatus.finished);
+    expect(rig.controller.elapsed, seconds(60));
+  });
 }

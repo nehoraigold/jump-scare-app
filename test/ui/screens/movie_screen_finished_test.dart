@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/app_shell.dart';
+import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,7 +21,7 @@ const _over = 'THE MOVIE IS OVER';
 const _noMore = 'NO MORE WARNINGS';
 final _backToMovies = find.widgetWithText(
   PrimaryActionButton,
-  MovieScreen.backToMoviesLabel,
+  MovieTimerLayout.backToMoviesLabel,
 );
 
 void main() {
@@ -32,6 +34,7 @@ void main() {
     expect(find.byIcon(Icons.check_circle_outline_rounded), findsOneWidget);
     expect(find.textContaining(RegExp(r'^\d\d:\d\d$')), findsNothing);
     expect(find.byType(PlaybackControl), findsNothing);
+    expect(find.byType(AdjustTimeRow), findsNothing);
     expect(_backToMovies, findsOneWidget);
   });
 

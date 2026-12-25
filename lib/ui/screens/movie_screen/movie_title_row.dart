@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The Movie screen's back button and title, in every layout.
+/// The back button and the movie's title, at the top of `MovieScreen`.
 class MovieTitleRow extends StatelessWidget {
   const MovieTitleRow(this.title, {super.key});
 

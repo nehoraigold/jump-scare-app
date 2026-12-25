@@ -22,8 +22,7 @@ final class MovieEnd {
   static Duration? _endOf(Movie movie) {
     final runtime = movie.runtime;
     if (runtime == null) return null;
-    final scares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
-    final lastScare = scares.lastOrNull?.time ?? Duration.zero;
+    final lastScare = JumpScareSchedule(movie.jumpScares).end;
     return runtime < lastScare ? lastScare : runtime;
   }
 }

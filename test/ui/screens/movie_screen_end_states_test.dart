@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/data/movie_payload_decoder.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../../fakes/movie_payloads.dart';
 import '../../fakes/scare_at.dart';
@@ -38,7 +38,9 @@ void main() {
       isSemantics(isLiveRegion: true),
     );
     expect(
-      tester.getSemantics(find.bySemanticsLabel(MovieScreen.backToMoviesLabel)),
+      tester.getSemantics(
+        find.bySemanticsLabel(MovieTimerLayout.backToMoviesLabel),
+      ),
       isSemantics(isButton: true, hasTapAction: true),
     );
     semantics.dispose();
@@ -59,7 +61,7 @@ void main() {
     tester.widget<PlaybackControl>(find.byType(PlaybackControl)).onPressed!();
     await tickTo(tester, app, _runtime);
     expect(tester.takeException(), isNull);
-    expect(find.text(MovieScreen.backToMoviesLabel), findsOneWidget);
+    expect(find.text(MovieTimerLayout.backToMoviesLabel), findsOneWidget);
   });
 
   testWidgets('AC-26: a payload with no runtime plays and never finishes', (
@@ -81,6 +83,6 @@ void main() {
 
     expect(app.alert.warned, hasLength(1));
     expect(find.byType(PlaybackControl), findsOneWidget);
-    expect(find.text(MovieScreen.backToMoviesLabel), findsNothing);
+    expect(find.text(MovieTimerLayout.backToMoviesLabel), findsNothing);
   });
 }

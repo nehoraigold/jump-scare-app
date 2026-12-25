@@ -9,7 +9,8 @@ import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The timer's main visual: a label and the big time to the next jump scare.
+/// The timer's main visual: a label, and the time to the next jump scare or
+/// the finished check.
 class ScareCountdownHero extends StatelessWidget {
   const ScareCountdownHero({
     required this.status,
