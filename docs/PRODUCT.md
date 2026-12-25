@@ -36,5 +36,5 @@ People who are scared of horror movies can still watch them with friends, becaus
 
 Maintained by the PM. The order reflects priority.
 
-1. **Foundation:** a working build, CI, tests, and a clean architecture (see the known violations in `ARCHITECTURE.md`).
+1. **Foundation:** a working build, CI, tests, and a clean architecture (see the open [tech-debt](https://github.com/nehoraigold/jump-scare-app/issues?q=is%3Aissue+is%3Aopen+label%3Atech-debt) issues).
 2. *(the PM fills in the rest)*
