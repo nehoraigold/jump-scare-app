@@ -1,4 +1,5 @@
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:jump_scare_app/ui/theme/app_sizes.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,7 +10,6 @@ class MovieLoadErrorView extends StatelessWidget {
   final VoidCallback onRetry;
 
   static const retryLabel = 'Retry';
-  static const _iconSize = 48.0;
   static const _networkMessage =
       "Can't reach the movie server. Check your connection and try again.";
   static const _dataMessage =
@@ -34,7 +34,7 @@ class MovieLoadErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: _iconSize),
+            const Icon(Icons.cloud_off_rounded, size: AppSizes.statusIcon),
             const SizedBox(height: AppSpacing.stackGap),
             Semantics(
               liveRegion: true,

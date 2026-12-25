@@ -2,6 +2,7 @@ import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -34,7 +35,7 @@ class MovieScreen extends StatelessWidget {
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.all(AppSpacing.screenEdge),
         child: ListView(
           children: [
             Row(

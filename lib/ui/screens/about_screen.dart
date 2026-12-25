@@ -1,3 +1,4 @@
+import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -8,7 +9,10 @@ class AboutScreen extends StatelessWidget {
     final headlineStyle = Theme.of(context).textTheme.headlineLarge;
     final textColor = Theme.of(context).colorScheme.primary;
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 100, horizontal: 20),
+      padding: const EdgeInsets.symmetric(
+        vertical: AppSpacing.screenTop,
+        horizontal: AppSpacing.screenEdge,
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
