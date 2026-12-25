@@ -26,7 +26,7 @@ Flutter tests draw text with a placeholder font that renders every glyph as a so
 - `SdkRobotoFontSource` reads `Roboto-*.ttf` from `$FLUTTER_ROOT/bin/cache/artifacts/material_fonts/`. Roboto is the theme's default text font on Android, and using the SDK's copy ties its version to the pinned toolchain, so no font files are committed.
 - `loadFonts` registers each family with `FontLoader`.
 
-If a font is missing, the config fails loudly instead of falling back to the placeholder font. Tests outside `test/ui/golden/` never run this config, so they keep the placeholder font (several, like `test/ui/small_test_text.dart`, rely on its width). `test/architecture/golden_location_test.dart` fails if `matchesGoldenFile` appears in any test outside that folder.
+If a font is missing, the config fails loudly instead of falling back to the placeholder font. Tests outside `test/ui/golden/` never run this config, so they keep the placeholder font. `test/architecture/golden_location_test.dart` fails if `matchesGoldenFile` appears in any test outside that folder.
 
 Real-font anti-aliasing differs between operating systems, so regenerate goldens (`flutter test --update-goldens test/ui/golden`) only on Linux with the pinned Flutter, like CI.
 

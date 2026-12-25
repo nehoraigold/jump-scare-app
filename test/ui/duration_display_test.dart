@@ -23,9 +23,6 @@ void main() {
   testWidgets('AC-6: the playback timer shows the current time as h:mm:ss', (
     tester,
   ) async {
-    // The test font is wider than E1234 and the timer card is a fixed 300px.
-    tester.platformDispatcher.textScaleFactorTestValue = 0.5;
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final rig = PlaybackRig(SampleMovies.haunting)
       ..playThrough([const Duration(hours: 1, minutes: 2, seconds: 3)]);
 

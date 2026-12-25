@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
-import '../small_test_text.dart';
 
 final _movie = movieWithScaresAt('The Haunting', [seconds(5)]);
 
@@ -26,8 +25,6 @@ Future<void> _openMovie(WidgetTester tester) async {
 }
 
 void main() {
-  useSmallTestText();
-
   testWidgets('AC-24: every icon button on the idle movie screen is labeled', (
     tester,
   ) async {

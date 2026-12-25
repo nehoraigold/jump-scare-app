@@ -24,19 +24,6 @@ Future<void> _watch(WidgetTester tester) async {
 }
 
 void main() {
-  setUp(() {
-    // The test font is wider than E1234 and the timer card is a fixed 300px.
-    TestWidgetsFlutterBinding
-            .instance
-            .platformDispatcher
-            .textScaleFactorTestValue =
-        0.5;
-  });
-  tearDown(
-    () => TestWidgetsFlutterBinding.instance.platformDispatcher
-        .clearTextScaleFactorTestValue(),
-  );
-
   testWidgets('AC-34: tapping a movie opens it ready to watch', (tester) async {
     await _openMovie(tester, _movieA.title);
 

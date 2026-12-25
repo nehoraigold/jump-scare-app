@@ -28,17 +28,11 @@ const testMovie = Movie(
 /// The providers get these objects through `.value` so they never dispose
 /// what they didn't create. The harness disposes what it builds after the
 /// test, and a caller that passes [selection] keeps ownership of it.
-///
-/// The test font is wider than the bundled E1234 font and the playback card
-/// is a fixed 300px wide, so the text is scaled down to keep it from
-/// overflowing.
 Future<PlaybackController> pumpInMaterialApp(
   WidgetTester tester,
   Widget child, {
   MovieSelection? selection,
 }) async {
-  tester.platformDispatcher.textScaleFactorTestValue = 0.5;
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   final movieSelection = selection ?? _ownedSelection();
   final playback = PlaybackController(
     selection: movieSelection,
