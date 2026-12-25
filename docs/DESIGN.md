@@ -23,7 +23,7 @@ The token classes hold the target below. The screens move onto it in #51 to #55,
 |---|---|
 | `AppSpacing` | scale `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32; roles `screenEdge` 20, `stackGap` 16 (= `md`), `screenTop` 100 |
 | `AppRadius` | `card` 12, `button` 12 |
-| `AppSizes` | `statusIcon` 48, `timerPanelMaxWidth` 300 (the timer panel narrows below it when the screen is narrower, and the countdown shrinks to fit) |
+| `AppSizes` | `statusIcon` 48, `timerPanelMaxWidth` 300 (the timer panel narrows below it when the screen is narrower, and the countdown shrinks to fit), `primaryActionHeight` 56 (the minimum height of `PrimaryActionButton`, which grows with large text), `playbackControl` 72 and `playbackControlIcon` 40 (the round `PlaybackControl` and its icon) |
 | `AppColors` | the palette in the table below. Only `AppColorScheme` reads it |
 | `AppColorScheme` | `dark`, built role by role from `AppColors` and never seeded: `primary`/`onPrimary` = `signal`/`onSignal`; `secondary`/`onSecondary` = `surfaceHigh`/`textPrimary`; `error`/`onError` = `error`/`background`; `surface` and `surfaceContainerLowest` = `background`; `surfaceContainerLow`, `surfaceContainer` and `surfaceContainerHigh` = `surface`; `surfaceContainerHighest` = `surfaceHigh`; `onSurface`/`onSurfaceVariant` = `textPrimary`/`textMuted`; `outline` and `outlineVariant` = `outline`; `surfaceTint` and `shadow` transparent |
 | `AppTypography` | `textTheme`: `displaySmall` 28/w700 spacing 1.5, `headlineSmall` 24/w700, `titleLarge` 18/w600, `bodyLarge` 16/w400, `labelLarge` 13/w500 spacing 1.2 (sizes and weights only); `countdown` 96 in `E1234`; `countdownFontFamily` `E1234`; `timer` = `displaySmall` in `E1234` on `onPrimary` |
