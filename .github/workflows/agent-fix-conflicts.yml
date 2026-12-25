@@ -2,7 +2,7 @@ name: Agent fix conflicts
 # The sweep's retry-failed-runs job (agent-pipeline.yml) reads the PR number from this name.
 run-name: "Agent fix conflicts: PR #${{ inputs.pr }}"
 
-# The developer merges main into a conflicting agent PR. Dispatched by agent-on-merge.yml,
+# The developer merges main into a conflicting agent PR. Dispatched by agent-find-conflicts.yml,
 # or run manually by the owner with a PR number.
 
 on:
@@ -32,3 +32,13 @@ jobs:
       task: >-
         PR #${{ inputs.pr }} conflicts with main. Resolve it as described under "Merge conflicts" in your
         role file, then address any open review feedback on the PR.
+
+  # main can move while the fix runs, and checks skip a PR whose fix is still running.
+  find-conflicts:
+    needs: fix
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/agent-find-conflicts.yml
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
