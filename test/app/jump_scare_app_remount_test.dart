@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/my_app.dart';
+import 'package:jump_scare_app/app/jump_scare_app.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
 import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
@@ -17,13 +17,13 @@ final _movie = movieWithScaresAt('Movie A', [seconds(5)]);
 
 Future<void> _watch(WidgetTester tester) async {
   await tester.tap(find.text(_movie.title));
-  await tester.pump();
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Watch Movie'));
   await tester.pump();
 }
 
 Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
-  MyApp app() => MyApp(
+  JumpScareApp app() => JumpScareApp(
     movieReader: reader,
     createPlaybackClock: FakePlaybackClock.new,
     jumpScareAlert: RecordingJumpScareAlert(),

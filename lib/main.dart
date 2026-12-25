@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import 'app/movie_reader_factory.dart';
-import 'app/my_app.dart';
+import 'app/jump_scare_app.dart';
 import 'data/backend_uri.dart';
 import 'data/haptic_jump_scare_alert.dart';
 import 'data/timer_playback_clock.dart';
@@ -16,7 +16,7 @@ void main() {
     createHttpClient: http.Client.new,
   );
   runApp(
-    MyApp(
+    JumpScareApp(
       movieReader: movieReader,
       createPlaybackClock: TimerPlaybackClock.new,
       jumpScareAlert: const HapticJumpScareAlert(),

@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
 import 'package:jump_scare_app/data/bundled_movie_reader.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
-import 'package:jump_scare_app/app/my_app.dart';
+import 'package:jump_scare_app/app/jump_scare_app.dart';
 
 import '../fakes/fake_asset_bundle.dart';
 import '../fakes/fake_playback_clock.dart';
@@ -10,7 +10,7 @@ import '../fakes/mock_backend.dart';
 import '../fakes/movie_payloads.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
-MyApp _app(MovieReader movieReader) => MyApp(
+JumpScareApp _app(MovieReader movieReader) => JumpScareApp(
   movieReader: movieReader,
   createPlaybackClock: FakePlaybackClock.new,
   jumpScareAlert: RecordingJumpScareAlert(),

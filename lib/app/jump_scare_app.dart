@@ -7,11 +7,12 @@ import '../application/playback_controller.dart';
 import '../domain/jump_scare_alert.dart';
 import '../domain/movie_reader.dart';
 import '../domain/playback_clock.dart';
-import '../ui/home_page.dart';
+import '../ui/app_shell.dart';
+import '../ui/navigation/app_destinations.dart';
 import '../ui/theme/app_theme.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({
+class JumpScareApp extends StatelessWidget {
+  const JumpScareApp({
     required this.movieReader,
     required this.createPlaybackClock,
     required this.jumpScareAlert,
@@ -44,7 +45,7 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'Jump Scare Alert',
         theme: AppTheme.build(),
-        home: const MyHomePage(),
+        home: AppShell(destinations: appDestinations),
       ),
     );
   }
