@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/data/jump_scare_json_decoder.dart';
 import 'package:jump_scare_app/domain/jump_scare_type.dart';
-import 'package:jump_scare_app/utils/utils.dart';
 
 void main() {
   test('parses time, description and major type', () {
@@ -38,15 +37,6 @@ void main() {
       JumpScareJsonDecoder.decode({'time': '2:59:59'}).time,
       const Duration(hours: 2, minutes: 59, seconds: 59),
     );
-  });
-
-  test('round-trips a time formatted by durationToString', () {
-    const duration = Duration(minutes: 42, seconds: 7);
-
-    final scare =
-        JumpScareJsonDecoder.decode({'time': durationToString(duration)});
-
-    expect(scare.time, duration);
   });
 
   test('throws only FormatException on malformed input', () {

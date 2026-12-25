@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/utils/utils.dart';
+import 'package:jump_scare_app/ui/formatting/format_duration.dart';
 
 class PlaybackComponent extends StatelessWidget {
   const PlaybackComponent({super.key});
@@ -36,7 +36,7 @@ class PlaybackComponent extends StatelessWidget {
               Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: Text(
-                    durationToString(playback.elapsed),
+                    formatDuration(playback.elapsed),
                     style: textStyle,
                   )),
               Ink(
