@@ -13,7 +13,7 @@ const _componentFiles = {
   'ui/components/movie_card.dart',
   'ui/components/movie_search_field.dart',
   'ui/components/section_heading.dart',
-  'ui/components/centered_message.dart',
+  'ui/components/status_view.dart',
 };
 
 final _sources = SourceFile.allUnder('lib');

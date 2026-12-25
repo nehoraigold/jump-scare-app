@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/centered_message.dart';
 import 'package:jump_scare_app/ui/components/movie_card.dart';
 import 'package:jump_scare_app/ui/components/section_heading.dart';
+import 'package:jump_scare_app/ui/components/status_view.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,7 +38,7 @@ void main() {
     await searchMovies(tester, 'quiet');
 
     expect(shownTitles(tester), [SampleMovies.quietFilm.title]);
-    expect(find.byType(CenteredMessage), findsNothing);
+    expect(find.byType(StatusView), findsNothing);
   });
 
   testWidgets('AC-18: an empty movie list shows the empty state', (

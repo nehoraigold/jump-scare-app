@@ -33,7 +33,6 @@ import 'package:jump_scare_app/main.dart';
 import 'package:jump_scare_app/ui/app_name.dart';
 import 'package:jump_scare_app/ui/app_shell.dart';
 import 'package:jump_scare_app/ui/components/app_header.dart';
-import 'package:jump_scare_app/ui/components/centered_message.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/ui/components/movie_card.dart';
 import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';

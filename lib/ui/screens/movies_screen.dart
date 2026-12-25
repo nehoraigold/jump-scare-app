@@ -1,10 +1,10 @@
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movies_matching_title.dart';
 import 'package:jump_scare_app/ui/components/app_header.dart';
-import 'package:jump_scare_app/ui/components/centered_message.dart';
 import 'package:jump_scare_app/ui/components/movie_card.dart';
 import 'package:jump_scare_app/ui/components/movie_search_field.dart';
 import 'package:jump_scare_app/ui/components/section_heading.dart';
+import 'package:jump_scare_app/ui/components/status_view.dart';
 import 'package:jump_scare_app/ui/navigation/movie_route.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,10 +32,13 @@ class _MoviesScreenState extends State<MoviesScreen> {
       child: CustomScrollView(
         slivers: [
           SliverPadding(padding: _headerPadding, sliver: _header()),
-          SliverPadding(
-            padding: const EdgeInsets.all(AppSpacing.screenEdge),
-            sliver: movies.isEmpty ? _empty() : _results(movies),
-          ),
+          if (movies.isEmpty)
+            _empty()
+          else
+            SliverPadding(
+              padding: const EdgeInsets.all(AppSpacing.screenEdge),
+              sliver: _results(movies),
+            ),
         ],
       ),
     );
@@ -69,7 +72,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
 
   Widget _empty() => const SliverFillRemaining(
     hasScrollBody: false,
-    child: CenteredMessage(
+    child: StatusView(
       title: MoviesScreen.emptyTitle,
       detail: MoviesScreen.emptyDetail,
     ),
