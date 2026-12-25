@@ -8,7 +8,7 @@ Owner: **qa-engineer**.
 |---|---|---|---|
 | Unit | Domain rules, parsing, state holders (with fake clock and haptics) | `test/domain`, `test/data`, `test/application`, `test/app` | `flutter_test` |
 | Widget | A screen or component reacting to state and user input | `test/ui` | `flutter_test` |
-| Golden | The visual appearance of every screen and component state | `test/ui/**/goldens` | `matchesGoldenFile` |
+| Golden | The visual appearance of every screen and component state | `test/ui/golden/**` | `matchesGoldenFile` |
 | Integration | Critical end-to-end flows (pick a movie → watch → haptic fires) | `integration_test/` | `integration_test` (later) |
 
 Rules:
@@ -17,6 +17,18 @@ Rules:
 - **No real time, network or platform calls in tests.** Inject a fake clock, a fake movie source and fake haptics.
 - Test names state the behavior: `'vibrates when playback reaches a jump scare'`.
 - Every bug fix comes with a test that fails without the fix.
+- Golden tests live in test/ui/golden/, whose flutter_test_config.dart loads the real fonts (E1234 and Material icons from the asset manifest, Roboto from the pinned SDK); all other tests keep the test font. Regenerate goldens only on Linux with the pinned Flutter (why: #81).
+
+### Golden fonts
+
+Flutter tests draw text with a placeholder font that renders every glyph as a solid block. `test/ui/golden/flutter_test_config.dart` runs before each test file in that folder and loads the real fonts through the helpers in `test/golden_fonts/`:
+- `ManifestFontSource` reads every family in the test asset bundle's `FontManifest.json`: the bundled `E1234` font and `MaterialIcons` (from `uses-material-design`).
+- `SdkRobotoFontSource` reads `Roboto-*.ttf` from `$FLUTTER_ROOT/bin/cache/artifacts/material_fonts/`. Roboto is the theme's default text font on Android, and using the SDK's copy ties its version to the pinned toolchain, so no font files are committed.
+- `loadFonts` registers each family with `FontLoader`.
+
+If a font is missing, the config fails loudly instead of falling back to the placeholder font. Tests outside `test/ui/golden/` never run this config, so they keep the placeholder font (several, like `test/ui/small_test_text.dart`, rely on its width). `test/architecture/golden_location_test.dart` fails if `matchesGoldenFile` appears in any test outside that folder.
+
+Real-font anti-aliasing differs between operating systems, so regenerate goldens (`flutter test --update-goldens test/ui/golden`) only on Linux with the pinned Flutter, like CI.
 
 ## Acceptance test cases
 
