@@ -10,6 +10,10 @@ const _componentFiles = {
   'ui/components/primary_action_button.dart',
   'ui/components/playback_control.dart',
   'ui/components/app_header.dart',
+  'ui/components/movie_card.dart',
+  'ui/components/movie_search_field.dart',
+  'ui/components/section_heading.dart',
+  'ui/components/status_view.dart',
 };
 
 final _sources = SourceFile.allUnder('lib');
@@ -43,10 +47,13 @@ void main() {
     }
   });
 
-  // Each screen redesign (#104 for MovieScreen) adopts these on purpose, and
-  // the rest wait for theirs.
+  // Each screen redesign (#103 for MoviesScreen, #104 for MovieScreen) adopts
+  // these on purpose, and the rest wait for theirs.
   test('AC-22: no screen uses the new components before its redesign', () {
-    const redesigned = {'ui/screens/movie_screen.dart'};
+    const redesigned = {
+      'ui/screens/movie_screen.dart',
+      'ui/screens/movies_screen.dart',
+    };
     final importers = _sources
         .where((file) => file.libPath.startsWith('ui/screens/'))
         .where((file) => !redesigned.contains(file.libPath))

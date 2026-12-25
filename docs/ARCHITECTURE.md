@@ -249,7 +249,9 @@ classDiagram
         class MovieListLoadingView
         class StatusView
         class MovieLoadFailureMessage
-        class MovieTile
+        class MovieCard
+        class MovieSearchField
+        class SectionHeading
         class JumpScareTile
         class JumpScareTypeStyle
         class ScareSummary
@@ -286,8 +288,12 @@ classDiagram
     MovieLoadErrorView --> StatusView
     MovieLoadErrorView --> MovieLoadFailureMessage
     MovieListLoadingView --> StatusView
-    MoviesScreen --> MovieTile
-    MovieTile --> MovieRoute : opens
+    MoviesScreen --> AppHeader
+    MoviesScreen --> MovieSearchField
+    MoviesScreen --> SectionHeading
+    MoviesScreen --> MovieCard
+    MoviesScreen --> StatusView
+    MoviesScreen --> MovieRoute : opens
     MovieRoute --> MovieSelection : select
     MovieRoute --> MovieScreen
     MovieScreen --> PlaybackController : watches

@@ -1,0 +1,83 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/ui/app_name.dart';
+import 'package:jump_scare_app/ui/components/movie_search_field.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:jump_scare_app/ui/screens/movies_screen.dart';
+
+import '../../fakes/sample_movies.dart';
+import '../large_text_phone.dart';
+import 'movies_screen_harness.dart';
+
+final _longTitle = Movie(
+  title: List.filled(10, 'Haunting').join(' '),
+  year: '2001',
+  jumpScares: SampleMovies.haunting.jumpScares,
+);
+final _movies = [
+  ...SampleMovies.two,
+  _longTitle,
+  for (var i = 1; i <= 4; i++) Movie(title: 'Movie $i', jumpScares: const []),
+];
+
+void main() {
+  testWidgets('AC-20: at 2x text the list scrolls and the last card opens', (
+    tester,
+  ) async {
+    useLargeTextOnPhone(tester);
+    final selection = await pumpMoviesScreen(tester, _movies);
+    final lastCard = movieCardFor(_movies.last.title);
+
+    await tester.scrollUntilVisible(
+      lastCard,
+      100,
+      scrollable: moviesScrollable,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(lastCard);
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(selection.value, _movies.last);
+    expect(find.byType(MovieScreen), findsOneWidget);
+  });
+
+  testWidgets('AC-20: at 2x text the empty state is whole and reachable', (
+    tester,
+  ) async {
+    useLargeTextOnPhone(tester);
+    await pumpMoviesScreen(tester, _movies);
+
+    await searchMovies(tester, 'zzz');
+    await tester.ensureVisible(find.text(MoviesScreen.emptyDetail));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    final detail = tester.getRect(find.text(MoviesScreen.emptyDetail));
+    expect(detail.bottom, lessThanOrEqualTo(640));
+    expect(detail.left, greaterThanOrEqualTo(0));
+    expect(detail.right, lessThanOrEqualTo(360));
+  });
+
+  testWidgets('AC-22: header, search, heading, then cards in order', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pumpMoviesScreen(tester, SampleMovies.two);
+
+    final spoken = [
+      for (final node in tester.semantics.simulatedAccessibilityTraversal())
+        if (node.label.isNotEmpty || node.hint.isNotEmpty)
+          node.label.isEmpty ? node.hint : node.label,
+    ];
+
+    expect(spoken, [
+      appName,
+      MovieSearchField.hint,
+      MoviesScreen.listHeading,
+      'The Haunting, 1999, 1 jump scare',
+      'Quiet Film, 0 jump scares',
+    ]);
+    handle.dispose();
+  });
+}

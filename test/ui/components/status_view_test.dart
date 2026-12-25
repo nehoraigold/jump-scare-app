@@ -27,6 +27,27 @@ void main() {
     expect(find.byKey(_actionKey), findsNothing);
   });
 
+  testWidgets('with no leading, the title sits at the top of the message', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      const StatusView(title: 'Title', detail: 'Detail'),
+    );
+
+    expect(
+      find.descendant(
+        of: find.byType(StatusView),
+        matching: find.byType(ExcludeSemantics),
+      ),
+      findsNothing,
+    );
+    expect(
+      tester.getTopLeft(find.text('Title')).dy,
+      lessThan(tester.getTopLeft(find.text('Detail')).dy),
+    );
+  });
+
   testWidgets('AC-27: all four render as leading, title, detail, action', (
     tester,
   ) async {

@@ -5,6 +5,7 @@ import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
 import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
 import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
+import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 
 import '../fakes/fake_asset_bundle.dart';
 import '../fakes/fake_playback_clock.dart';
@@ -91,7 +92,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('No movies.'), findsOneWidget);
+    expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
     expect(find.text(dataFailureMessage), findsNothing);
   });
 }

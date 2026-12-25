@@ -8,20 +8,21 @@ import 'package:material_ui/material_ui.dart';
 /// region.
 class StatusView extends StatelessWidget {
   const StatusView({
-    required this.leading,
     required this.detail,
+    this.leading,
     this.title,
     this.action,
     super.key,
   });
 
-  final Widget leading;
+  final Widget? leading;
   final String detail;
   final String? title;
   final Widget? action;
 
   @override
   Widget build(BuildContext context) {
+    final leading = this.leading;
     final action = this.action;
     // Scrolls so long copy never clips at large text scales.
     return Center(
@@ -31,8 +32,10 @@ class StatusView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ExcludeSemantics(child: Center(child: leading)),
-            const SizedBox(height: AppSpacing.stackGap),
+            if (leading != null) ...[
+              ExcludeSemantics(child: Center(child: leading)),
+              const SizedBox(height: AppSpacing.stackGap),
+            ],
             _message(Theme.of(context)),
             if (action != null) ...[
               const SizedBox(height: AppSpacing.lg),
