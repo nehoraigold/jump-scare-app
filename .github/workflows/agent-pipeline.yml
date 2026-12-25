@@ -143,6 +143,7 @@ jobs:
             --json number,headRefName,headRefOid,isCrossRepository,labels,mergeable)
 
           # Prints "<run id> <PR number or -> <retry, or the reason to skip>" for each failed run.
+          # Run ids only grow, so the highest id is the newest run.
           # Skipped runs don't replace a failed one: every label added to a PR creates one.
           judge_failed_runs() {
             local workflow=$1 event=$2 kind=$3
@@ -157,6 +158,7 @@ jobs:
                 def verdict($pr; $newest):
                   ($pr.labels // [] | map(.name)) as $labels
                   | if $pr == null then "no open PR found for it"
+                    elif $pr.isCrossRepository then "the PR comes from a fork"
                     elif .id != $newest then "a newer run replaced it"
                     elif .run_attempt > $max then "it reached the cap of \($max) retries"
                     elif $kind == "review" and .head_sha != $pr.headRefOid then "the PR has newer commits"
@@ -185,7 +187,7 @@ jobs:
             done
           }
 
-          retry_failed_runs agent-review.yml pull_request review
-          retry_failed_runs claude-code-review.yml pull_request review
-          retry_failed_runs agent-pipeline.yml pull_request feedback
-          retry_failed_runs agent-fix-conflicts.yml workflow_dispatch conflict
+          retry_failed_runs agent-review.yml pull_request review || echo "::warning::Could not check agent-review.yml."
+          retry_failed_runs claude-code-review.yml pull_request review || echo "::warning::Could not check claude-code-review.yml."
+          retry_failed_runs agent-pipeline.yml pull_request feedback || echo "::warning::Could not check agent-pipeline.yml."
+          retry_failed_runs agent-fix-conflicts.yml workflow_dispatch conflict || echo "::warning::Could not check agent-fix-conflicts.yml."
