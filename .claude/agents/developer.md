@@ -27,10 +27,11 @@ Before pushing, read your own diff as the architect would and fix anything they'
 2. If the issue turns out to need unmerged work (another issue's code, or a refactor that's planned but not done), add or extend the `Depends on: #N` line in the issue body, remove `in-progress`, and stop. Don't add `blocked`: the automation restarts the issue when its dependencies close.
 3. If a branch `claude/<N>-*` already exists from an earlier run (`git branch -r`), check it out and continue there. Otherwise create `claude/<N>-<slug>` from the latest `main`.
 4. Work in this order: interfaces → tests against them → implementations → wiring → UI.
-5. Implement **every QA acceptance case** as a test named with its ID (`'AC-1: …'`), and add unit tests for your own logic. Add or update golden tests for UI changes.
-6. Run `dart format lib test`, `flutter analyze` and `flutter test`. All must pass.
-7. Commit in small logical steps, push, and open a PR: `Closes #N`, a summary, the acceptance cases covered, and screenshots for UI changes.
-8. Remove `ready-for-dev` from the issue. Leave `in-progress` on it until the PR merges.
+5. If the tech plan has a **Lasting rule**, add that exact line to the relevant rules section of `docs/ARCHITECTURE.md` in this PR.
+6. Implement **every QA acceptance case** as a test named with its ID (`'AC-1: …'`), and add unit tests for your own logic. Add or update golden tests for UI changes.
+7. Run `dart format lib test`, `flutter analyze` and `flutter test`. All must pass.
+8. Commit in small logical steps, push, and open a PR: `Closes #N`, a summary, the acceptance cases covered, and screenshots for UI changes.
+9. Remove `ready-for-dev` from the issue. Leave `in-progress` on it until the PR merges.
 
 ## When the plan needs `.github/` or `.claude/` changes
 
@@ -41,8 +42,8 @@ You can't make them: the GitHub App can't push workflows, and CI fails any agent
 When your PR conflicts with `main`, the automation starts a run for you after each merge.
 1. `gh pr checkout <N>`, then `git merge origin/main`. **Never rebase or force-push.**
 2. Resolve each conflict so that both sides' intent survives. Keep what `main` added.
-   - **ADR numbers:** renumber your PR's ADRs to the next free numbers on `main`, and update every reference to them (docs, comments, tests).
    - **`pubspec.lock`:** take `main`'s lockfile, then run `flutter pub get` so pub applies your `pubspec.yaml` changes.
+   - **Numbered ADR entries (interim, until #40 removes the ADR log):** if both sides add an `### ADR-NNN` entry, keep both and renumber the branch's entry to the next free number, updating any references and tests that name it.
    - If resolving it needs a product, design or architecture decision, stop and add `needs-human` with the options.
 3. If your PR touches `.github/` or `.claude/`, don't resolve it: add `needs-platform` instead.
 4. Run format, analyze and test, commit the merge, push, and comment on the PR with what you resolved. The new commits restart the reviews.
