@@ -50,4 +50,14 @@ void main() {
 
     expect(ratio, greaterThanOrEqualTo(_textMinimum));
   });
+
+  test('AC-3b: white text on the accent fails 4.5:1, so onAccent is dark', () {
+    const white = Color(0xFFFFFFFF);
+
+    expect(contrastRatio(white, _scheme.primary), lessThan(_textMinimum));
+    expect(
+      contrastRatio(_scheme.onPrimary, _scheme.primary),
+      greaterThanOrEqualTo(_textMinimum),
+    );
+  });
 }
