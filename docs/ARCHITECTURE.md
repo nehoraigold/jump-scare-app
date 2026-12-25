@@ -93,6 +93,8 @@ State holders in `application/` are `ChangeNotifier`s exposed with `provider`, a
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens watch state holders (why: #51).
 
+Headings shown in upper case use CapsHeading, and other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115).
+
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
 
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
@@ -158,7 +160,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105 and #107.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #107 and #115.
 
 ```mermaid
 classDiagram
@@ -252,6 +254,8 @@ classDiagram
         class MovieCard
         class MovieSearchField
         class SectionHeading
+        class CapsHeading
+        class CapsText
         class JumpScareTile
         class JumpScareTypeStyle
         class ScareSummary
@@ -299,6 +303,11 @@ classDiagram
     MovieScreen --> PlaybackController : watches
     MovieScreen --> JumpScareTile
     MovieScreen --> ScareSummary
+    MovieScreen --> SectionHeading
+    AppHeader --> CapsHeading
+    SectionHeading --> CapsHeading
+    CapsHeading --> CapsText
+    ScareCountdownHero --> CapsText
     ScareSummary --> JumpScareTally
     ScareSummary --> JumpScareTypeStyle
     JumpScareTile --> JumpScareTypeStyle
