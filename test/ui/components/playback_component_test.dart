@@ -14,10 +14,6 @@ const _timerFontFamily = 'E1234';
 const _timerFontAssets = ['fonts/E1234.ttf', 'fonts/E1234-Italic.ttf'];
 
 Future<void> _pumpPlayback(WidgetTester tester) {
-  // The test font is wider than E1234 and the timer card is a fixed 300px,
-  // so at full scale the row overflows. This test only checks the font family.
-  tester.platformDispatcher.textScaleFactorTestValue = 0.5;
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   return tester.pumpWidget(
     ChangeNotifierProvider(
       create: (_) => PlaybackController(

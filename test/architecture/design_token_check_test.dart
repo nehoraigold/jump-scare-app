@@ -39,7 +39,7 @@ const _forbiddenLines = [
 
 const _allowedLines = [
   'padding: const EdgeInsets.all(AppSpacing.md),',
-  'width: AppSizes.timerPanelWidth,',
+  'maxWidth: AppSizes.timerPanelMaxWidth,',
   'width: double.infinity,',
   'color: Theme.of(context).colorScheme.primary,',
   'color: AppColors.playToggle,',
