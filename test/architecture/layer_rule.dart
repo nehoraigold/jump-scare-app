@@ -29,7 +29,12 @@ const layerRules = [
       Layer.ui,
       Layer.compositionRoot,
     },
-    forbiddenPackages: ['package:flutter/', 'package:http/'],
+    // material_ui re-exports Flutter, so importing it imports Flutter.
+    forbiddenPackages: [
+      'package:flutter/',
+      'package:material_ui/',
+      'package:http/',
+    ],
   ),
   LayerRule(
     layer: Layer.application,

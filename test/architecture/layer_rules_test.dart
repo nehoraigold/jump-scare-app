@@ -30,6 +30,7 @@ void main() {
 
   test('AC-5: a domain file may not import Flutter or http', () {
     expectFails('domain/a.dart', 'package:flutter/foundation.dart');
+    expectFails('domain/a.dart', 'package:material_ui/material_ui.dart');
     expectFails('domain/a.dart', 'package:http/http.dart');
     expectPasses('domain/a.dart', 'dart:async');
   });
