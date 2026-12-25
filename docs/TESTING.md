@@ -39,7 +39,7 @@ Every PR and every push to `main` runs:
 3. `flutter test --coverage`
 4. Committed files are unchanged (`git status --porcelain` is empty). This fails if an earlier step rewrote or created a file, such as the lockfile's `sdks:` block or a Flutter migration of `analysis_options.yaml`.
 
-**Toolchain:** every workflow installs Flutter **3.50.4**, pinned in `.github/actions/setup-flutter/action.yml` (ADR-002). To bump it, open one dedicated PR that changes the version in that action, runs `flutter pub get`, `flutter analyze` and `flutter test` locally on the new version (for example with `fvm spawn <version>`), commits every file the tools rewrite (`pubspec.lock`, and any migration such as `analysis_options.yaml`), and updates the version named here and in `CLAUDE.md`. `test/tooling/toolchain_pin_test.dart` fails if the docs and the action disagree.
+**Toolchain:** every workflow installs Flutter **3.50.4**, pinned in `.github/actions/setup-flutter/action.yml` (why: #13). To bump it, open one dedicated PR that changes the version in that action, runs `flutter pub get`, `flutter analyze` and `flutter test` locally on the new version (for example with `fvm spawn <version>`), commits every file the tools rewrite (`pubspec.lock`, and any migration such as `analysis_options.yaml`), and updates the version named here and in `CLAUDE.md`. `test/tooling/toolchain_pin_test.dart` fails if the docs and the action disagree.
 
 **Coverage:** no gate yet. Once the build is green, QA adds a gate set at the current coverage and raises it as coverage improves. It never goes down.
 

@@ -86,19 +86,12 @@ void main() {
     expect(claude, contains(_actionPath));
   });
 
-  test('AC-10: the toolchain ADR exists and ADR numbers are unique', () {
+  test('AC-10: the architecture doc states the toolchain pin rule', () {
     final architecture = _read('docs/ARCHITECTURE.md');
-    final pinAdr = RegExp(
-      r'^### ADR-\d{3}: Pin the Flutter toolchain in one composite action$',
-      multiLine: true,
-    );
-    final numbers = RegExp(r'^### ADR-(\d{3}):', multiLine: true)
-        .allMatches(architecture)
-        .map((match) => match.group(1))
-        .toList();
 
-    expect(pinAdr.allMatches(architecture), hasLength(1));
-    expect(numbers.toSet(), hasLength(numbers.length));
+    expect(architecture, contains(_actionPath));
+    expect(architecture, contains('--enforce-lockfile'));
+    expect(architecture, isNot(contains('### ADR-')));
   });
 
   test('EC-3: no workflow installs Flutter on its own', () {
