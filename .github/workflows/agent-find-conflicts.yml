@@ -1,0 +1,67 @@
+name: Agent find conflicts
+
+# Reusable: starts agent-fix-conflicts.yml for each agent PR that conflicts with main.
+# GitHub doesn't run pull_request workflows on a conflicting PR, so a PR can't report its own conflict.
+# Callers run this whenever a conflict can appear: main moved, or an agent pushed a branch.
+
+on:
+  workflow_call:
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+
+jobs:
+  dispatch-fixes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # One check at a time, so two checks can't both start a fix for the same PR.
+    concurrency:
+      group: agent-find-conflicts
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Inline on purpose: agents can't change this file, so they can't lift the limit of one fix per version of main.
+      - name: Dispatch a conflict fix for each conflicting agent PR
+        run: |
+          mergeable_state() {
+            local attempt state
+            for attempt in 1 2 3 4 5 6; do
+              state=$(gh pr view "$1" --json mergeable --jq .mergeable)
+              [[ "$state" != "UNKNOWN" ]] && { echo "$state"; return; }
+              sleep 10
+            done
+            echo UNKNOWN
+          }
+
+          # Prints why PR $1 needs no new fix, or nothing if it does.
+          # A fix that started after main last changed has already seen this conflict: starting another would loop.
+          # If that fix failed, retry-failed-runs in agent-pipeline.yml re-runs it, up to its own cap.
+          reason_to_skip() {
+            jq -r --arg title "Agent fix conflicts: PR #$1" --arg main "$main_changed_at" --arg self "$GITHUB_RUN_ID" '
+              map(select(.displayTitle == $title))
+              | if any(.[]; .status != "completed" and (.databaseId | tostring) != $self) then "a fix is already running"
+                elif any(.[]; .createdAt > $main) then "a fix already ran against this version of main"
+                else empty end' <<< "$fix_runs"
+          }
+
+          main_changed_at=$(gh api "repos/$GH_REPO/commits/main" --jq .commit.committer.date)
+          fix_runs=$(gh run list --workflow agent-fix-conflicts.yml --limit 100 --json databaseId,displayTitle,status,createdAt)
+
+          for pr in $(gh pr list --state open --author "app/claude" --json number --jq '.[].number'); do
+            state=$(mergeable_state "$pr")
+            if [[ "$state" != "CONFLICTING" ]]; then
+              echo "PR #$pr: $state."
+              continue
+            fi
+            reason=$(reason_to_skip "$pr")
+            if [[ -n "$reason" ]]; then
+              echo "PR #$pr conflicts with main, but $reason."
+              continue
+            fi
+            echo "PR #$pr conflicts with main; dispatching a fix."
+            gh workflow run agent-fix-conflicts.yml -f pr="$pr"
+          done

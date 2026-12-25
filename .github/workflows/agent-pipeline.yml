@@ -121,6 +121,16 @@ jobs:
       timeout_minutes: 45
       task: Address the review feedback on PR #${{ github.event.pull_request.number }}, which is labeled changes-requested.
 
+  # main can move while the developer works, so its PR can conflict from the start, when no merge follows to catch it.
+  find-conflicts:
+    needs: [develop, address-review]
+    if: ${{ !cancelled() && (needs.develop.result != 'skipped' || needs.address-review.result != 'skipped') }}
+    uses: ./.github/workflows/agent-find-conflicts.yml
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+
   # Nothing else retries PR work, so a failure (usually the subscription's usage limit) would leave a PR stuck.
   # Issue stages are left out: they release their claim on failure, and the next sweep picks them up again.
   # Inline on purpose: agents can't change this file, so they can't lift the retry cap.
