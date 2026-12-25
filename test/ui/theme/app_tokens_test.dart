@@ -31,8 +31,7 @@ void main() {
   test('AC-2: radius, sizes and colors keep today\'s values', () {
     expect(AppRadius.card, 20);
     expect(AppSizes.statusIcon, 48);
-    expect(AppSizes.timerPanelWidth, 300);
-    expect(AppSizes.timerPanelWidthFactor, 0.9);
+    expect(AppSizes.timerPanelMaxWidth, 300);
     expect(AppColors.playToggle, Colors.yellow);
   });
 
