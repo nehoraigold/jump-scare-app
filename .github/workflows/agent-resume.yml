@@ -1,7 +1,8 @@
 name: Agent resume
 
-# When the owner, or the owner's delegate account (see "Trust boundary" in CLAUDE.md), replies to an issue
-# labeled needs-human, clears the escalation and runs the pipeline, so the reply alone resumes the work.
+# When the owner replies to an issue labeled needs-human, clears the escalation and runs the pipeline,
+# so the reply alone resumes the work. The owner's delegate account (see "Trust boundary" in CLAUDE.md)
+# can do the same on issues, but not on PRs: clearing needs-human there resets the review-round cap.
 
 on:
   issue_comment:
@@ -14,9 +15,11 @@ permissions:
 
 jobs:
   resume:
+    # 373415601 is nehoraigold-agent. Matched by id because a login can be renamed and claimed by someone else.
     if: >-
-      (github.actor == github.repository_owner || github.actor == 'nehoraigold-agent') &&
-      contains(github.event.issue.labels.*.name, 'needs-human')
+      contains(github.event.issue.labels.*.name, 'needs-human') &&
+      (github.actor == github.repository_owner ||
+      (github.event.comment.user.id == 373415601 && !github.event.issue.pull_request))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
