@@ -295,18 +295,17 @@ The code predates these rules. Every item has a `tech-debt` issue. Whoever fixes
 
 1. **Unpinned toolchain.** CI installs the latest `stable` Flutter, and the committed `pubspec.lock` doesn't match it, so a `pub get` on CI rewrites about 20 entries. → #13
 2. **`AppState`** mixes movie selection, the playback clock and haptics (breaks SRP). It builds the concrete `Metronome` and calls `HapticFeedback` directly (breaks DIP), so it can't be tested. Playback isn't reset when the movie changes. A jump scare only fires when a tick lands on exactly its second, so a late tick skips it. → #5
-3. **DRY and dead code.** Duration formatting is duplicated in `jump_scare_tile.dart` and `utils.dart`. `watch_movie_screen.dart` is entirely commented out. `english_words` is unused. `MoviesScreen` copies the movie list into its state (the copy goes stale) and filters inside the widget. → #6
-4. **Unused `google_fonts`** pulls in `path_provider` and its native plugins, and is 3 major versions behind. → #14
-5. **Outdated packages:** `flutter_lints` 5 → 6 (major) → #16. The minor and patch updates are done (#15).
-6. **Ten `// ignore: deprecated_member_use` lines** on `package:flutter/material.dart` imports hide every deprecation on those lines. → #9
-7. **`environment.sdk: ^3.1.1`** is lower than the dependency graph needs, and it pins language version 3.1. → #11
-8. **Folder layout** doesn't match the layers, and only review enforces the dependency rule and the file-size limit. → #18
-9. **Navigation.** `MainScreen` swaps `MovieScreen` in place, so the system Back gesture leaves the app. The tab `switch` throws `UnimplementedError` (breaks open/closed). The root widgets keep the template names `MyApp` and `MyHomePage`. → #20
-10. **Magic values.** Colors, sizes, radii, shadows, padding and the `'E1234'` font family string are hard-coded in widgets. `ThemeData` lives in `lib/ui/theme/app_theme.dart` but still has no dark variant. → #21
-11. **Lint rules** are the unmodified Flutter template. Strict casts, unhandled futures and immutability aren't checked. → #22
-12. **Test coverage is about 10%** (see the baseline below). There is no coverage gate, there are no widget tests for most UI, and there are no golden tests. → #17, #23, #24
+3. **Unused `google_fonts`** pulls in `path_provider` and its native plugins, and is 3 major versions behind. → #14
+4. **Outdated packages:** `flutter_lints` 5 → 6 (major) → #16. The minor and patch updates are done (#15).
+5. **Ten `// ignore: deprecated_member_use` lines** on `package:flutter/material.dart` imports hide every deprecation on those lines. → #9
+6. **`environment.sdk: ^3.1.1`** is lower than the dependency graph needs, and it pins language version 3.1. → #11
+7. **Folder layout** doesn't match the layers, and only review enforces the dependency rule and the file-size limit. → #18
+8. **Navigation.** `MainScreen` swaps `MovieScreen` in place, so the system Back gesture leaves the app. The tab `switch` throws `UnimplementedError` (breaks open/closed). The root widgets keep the template names `MyApp` and `MyHomePage`. → #20
+9. **Magic values.** Colors, sizes, radii, shadows, padding and the `'E1234'` font family string are hard-coded in widgets. `ThemeData` lives in `lib/ui/theme/app_theme.dart` but still has no dark variant. → #21
+10. **Lint rules** are the unmodified Flutter template. Strict casts, unhandled futures and immutability aren't checked. → #22
+11. **Test coverage is about 10%** (see the baseline below). There is no coverage gate, there are no widget tests for most UI, and there are no golden tests. → #17, #23, #24
 
-Fixed since the list was written: the broken build and the template widget test (#3, PR #8), `_MoviesScreenState` taking data through its constructor (#3), and movie loading through a hard-coded global HTTP client (#4, PR #19).
+Fixed since the list was written: the broken build and the template widget test (#3, PR #8), `_MoviesScreenState` taking data through its constructor (#3), movie loading through a hard-coded global HTTP client (#4, PR #19), and the duplicated duration formatting, dead code, unused `english_words` and stale `MoviesScreen` list copy (#6).
 
 ## Tech-debt roadmap
 
