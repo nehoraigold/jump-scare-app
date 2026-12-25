@@ -68,7 +68,9 @@ void main() {
     expect(find.byTooltip(PlaybackComponent.pauseLabel), findsOneWidget);
   });
 
-  testWidgets('AC-23: the About tab fits at text scale 2.0', (tester) async {
+  testWidgets('AC-23 and #52 AC-10: the About tab fits at text scale 2.0', (
+    tester,
+  ) async {
     await _pumpApp(tester, [_movie]);
 
     await tester.tap(find.text('About'));
