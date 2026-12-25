@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:jump_scare_app/main.dart';
 
+import '../fakes/pending_movie_reader.dart';
+
 void main() {
   testWidgets('AC-7: the app root builds and shows the home screen', (
     tester,
   ) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(MyApp(movieReader: PendingMovieReader()));
 
     expect(tester.takeException(), isNull);
     expect(find.byType(NavigationBar), findsOneWidget);
@@ -18,7 +20,7 @@ void main() {
   testWidgets('AC-8: the theme below MaterialApp is the one set in main.dart', (
     tester,
   ) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(MyApp(movieReader: PendingMovieReader()));
 
     final context = tester.element(find.byType(NavigationBar));
     final theme = Theme.of(context);

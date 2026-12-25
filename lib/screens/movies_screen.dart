@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import "package:jump_scare_app/components/movie_tile.dart";
-import "package:jump_scare_app/model/movie.dart";
+import "package:jump_scare_app/domain/movie.dart";
+import "package:jump_scare_app/ui/theme/app_spacing.dart";
 
 class MoviesScreen extends StatefulWidget {
   final List<Movie> allMovies;
@@ -38,7 +39,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
     return SafeArea(
       child: ListView(children: [
         Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: const EdgeInsets.all(AppSpacing.screenEdge),
           child: SearchBar(
             leading: const Icon(Icons.search_rounded),
             onChanged: (value) {

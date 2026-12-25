@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:jump_scare_app/app_state.dart';
-import 'package:jump_scare_app/model/movie.dart';
+import 'package:jump_scare_app/domain/jump_scare.dart';
+import 'package:jump_scare_app/domain/jump_scare_type.dart';
+import 'package:jump_scare_app/domain/movie.dart';
 
 final testMovie = Movie(
   title: 'The Haunting',

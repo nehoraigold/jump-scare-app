@@ -5,7 +5,8 @@ import 'package:flutter/services.dart';
 
 import 'package:quiver/async.dart';
 
-import "./model/movie.dart";
+import "domain/jump_scare.dart";
+import "domain/movie.dart";
 
 class AppState extends ChangeNotifier {
   Movie? selectedMovie;

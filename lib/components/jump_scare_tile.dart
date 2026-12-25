@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jump_scare_app/model/movie.dart';
+import 'package:jump_scare_app/domain/jump_scare.dart';
 
 class JumpScareTile extends StatefulWidget {
   final JumpScare jumpScare;

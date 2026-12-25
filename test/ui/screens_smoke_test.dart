@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:jump_scare_app/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/components/movie_list_loading_view.dart';
 import 'package:jump_scare_app/components/movie_tile.dart';
 import 'package:jump_scare_app/components/playback_component.dart';
 import 'package:jump_scare_app/screens/about_screen.dart';
@@ -9,6 +10,8 @@ import 'package:jump_scare_app/screens/main_screen.dart';
 import 'package:jump_scare_app/screens/movie_screen.dart';
 import 'package:jump_scare_app/screens/movies_screen.dart';
 
+import '../fakes/pending_movie_reader.dart';
+import 'main_screen_harness.dart';
 import 'material_app_harness.dart';
 
 Future<void> _expectRendersCleanly(
@@ -25,11 +28,11 @@ Future<void> _expectRendersCleanly(
 void main() {
   group('AC-9: every screen and component renders inside material_ui', () {
     testWidgets('AC-9: MainScreen', (tester) async {
-      await _expectRendersCleanly(
-        tester,
-        const MainScreen(),
-        find.text('Loading movies...'),
-      );
+      await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(MainScreen), findsOneWidget);
+      expect(find.text(MovieListLoadingView.message), findsOneWidget);
     });
 
     testWidgets('AC-9: MoviesScreen', (tester) async {
