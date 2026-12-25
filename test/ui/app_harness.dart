@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/my_app.dart';
+import 'package:jump_scare_app/app/jump_scare_app.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,7 +7,7 @@ import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
-/// [MyApp] built over fakes, so tests control time and observe alerts.
+/// [JumpScareApp] built over fakes, so tests control time and observe alerts.
 class AppHarness {
   AppHarness(List<Movie> movies) : reader = FakeMovieReader.returning(movies);
 
@@ -26,7 +26,7 @@ class AppHarness {
     return clock;
   }
 
-  MyApp build() => MyApp(
+  JumpScareApp build() => JumpScareApp(
     movieReader: reader,
     createPlaybackClock: createClock,
     jumpScareAlert: alert,
@@ -38,10 +38,18 @@ class AppHarness {
   }
 
   /// Taps [title] in the list, which builds the playback controller and so
-  /// asks for its clock (providers are lazy).
+  /// asks for its clock (providers are lazy), and waits for the movie route's
+  /// transition to finish.
   Future<void> openMovie(WidgetTester tester, String title) async {
     await tester.tap(find.text(title));
-    await tester.pump();
+    await tester.pumpAndSettle();
+  }
+
+  /// Goes Back through the system back path (Android back, browser Back) and
+  /// waits for the pop transition to finish.
+  Future<void> systemBack(WidgetTester tester) async {
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
   }
 
   /// Replaces the app with an empty tree, so its providers dispose.

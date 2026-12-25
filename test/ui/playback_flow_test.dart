@@ -14,8 +14,7 @@ final _movieB = movieWithScaresAt('Movie B', [seconds(8)]);
 Future<AppHarness> _openMovie(WidgetTester tester, String title) async {
   final app = AppHarness([_movieA, _movieB]);
   await app.pump(tester);
-  await tester.tap(find.text(title));
-  await tester.pump();
+  await app.openMovie(tester, title);
   return app;
 }
 
@@ -84,9 +83,8 @@ void main() {
     await tester.pump();
 
     await tester.tap(find.byType(BackButton));
-    await tester.pump();
-    await tester.tap(find.text(_movieB.title));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    await app.openMovie(tester, _movieB.title);
 
     expect(find.text(_watchMovie), findsOneWidget);
     expect(find.text('0:00:07'), findsNothing);

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-import 'package:jump_scare_app/application/movie_selection.dart';
 import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/ui/navigation/movie_route.dart';
 
 class MovieTile extends StatelessWidget {
   final Movie movie;
@@ -16,7 +15,7 @@ class MovieTile extends StatelessWidget {
           backgroundColor: Theme.of(context).colorScheme.primary,
           foregroundColor: Theme.of(context).colorScheme.onPrimary,
         ),
-        onPressed: () => context.read<MovieSelection>().select(movie),
+        onPressed: () => MovieRoute.open(context, movie),
         child: Text(movie.title),
       ),
     );
