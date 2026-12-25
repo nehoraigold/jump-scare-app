@@ -1,16 +1,44 @@
-# jump_scare_app
+# Jump Scare Alert
 
-A new Flutter project.
+A Flutter app that warns people about jump scares in horror movies, so they can enjoy the film without being caught off guard.
 
-## Getting Started
+## How it works
 
-This project is a starting point for a Flutter application.
+1. Pick a movie from the list.
+2. Start the timer when the movie starts.
+3. The phone vibrates at each known jump scare.
 
-A few resources to get you started if this is your first Flutter project:
+The movie list ships with the app. A build can instead load it from a separate backend over HTTPS.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Getting started
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Use the Flutter version that CI uses. It is pinned in `.github/actions/setup-flutter/action.yml`, and the bump procedure is under "Toolchain" in [docs/TESTING.md](docs/TESTING.md#ci-gates-githubworkflowsciyml).
+
+```bash
+flutter pub get
+flutter run -d chrome                # run the web build locally with the bundled movie data (no backend)
+flutter run -d chrome --dart-define=BACKEND_URL=https://<host>/   # run the web build against a backend (HTTPS required)
+```
+
+`BACKEND_URL` is optional. When it's not set, the app reads the bundled `assets/movies.json`. When it is set, it must be an absolute `https` URL with a host and no query or fragment, and the app fails at startup if it's invalid. The same flags work on other devices (`flutter run -d <device>`).
+
+## Development
+
+```bash
+dart format lib test                 # CI fails on unformatted code
+flutter analyze                      # CI fails on any warning
+flutter test                         # all tests
+flutter test --coverage              # writes coverage/lcov.info
+```
+
+## Documentation
+
+| Doc | Contents |
+|---|---|
+| [docs/PRODUCT.md](docs/PRODUCT.md) | Vision, users, principles, roadmap |
+| [docs/DESIGN.md](docs/DESIGN.md) | Design system and UX patterns |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code standards, layers, target design |
+| [docs/TESTING.md](docs/TESTING.md) | Test strategy, coverage, CI/CD |
+| [docs/WORKFLOW.md](docs/WORKFLOW.md) | Labels, handoffs, escalation, WIP limits |
+
+This repo is built by a team of AI agents, and the human owner merges every PR. See [docs/WORKFLOW.md](docs/WORKFLOW.md) for how they work together.
