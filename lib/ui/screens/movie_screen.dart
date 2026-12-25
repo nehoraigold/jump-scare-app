@@ -1,8 +1,10 @@
 import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/application/playback_status.dart';
 import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/jump_scare_tally.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/ui/components/movie_title_row.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:jump_scare_app/ui/components/playback_progress.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
@@ -24,6 +26,7 @@ class MovieScreen extends StatelessWidget {
   static const watchHint =
       'Tap when the movie itself begins, after trailers and ads.';
   static const jumpScaresHeading = 'Jump scares';
+  static const backToMoviesLabel = 'Back to movies';
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +43,7 @@ class MovieScreen extends StatelessWidget {
   Widget _idleLayout(BuildContext context) {
     final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
     final blocks = <Widget>[
-      _TitleRow(movie.title),
+      MovieTitleRow(movie.title),
       ..._idleBlocks(context),
       if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
@@ -90,21 +93,19 @@ class _TimerLayout extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _TitleRow(title),
+              MovieTitleRow(title),
               const Spacer(),
-              ScareCountdownHero(countdown: playback.countdown),
+              ScareCountdownHero(
+                status: playback.status,
+                countdown: playback.countdown,
+              ),
               const SizedBox(height: AppSpacing.xl),
               PlaybackProgress(
                 progress: playback.progress,
                 elapsed: playback.elapsed,
               ),
               const Spacer(),
-              Center(
-                child: PlaybackControl(
-                  isPlaying: playback.isPlaying,
-                  onPressed: playback.toggle,
-                ),
-              ),
+              _TimerAction(playback),
             ],
           ),
         ),
@@ -113,22 +114,31 @@ class _TimerLayout extends StatelessWidget {
   );
 }
 
-class _TitleRow extends StatelessWidget {
-  const _TitleRow(this.title);
+/// The play/pause control, or "Back to movies" once the movie is over.
+class _TimerAction extends StatelessWidget {
+  const _TimerAction(this.playback);
 
-  final String title;
+  final PlaybackController playback;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      const BackButton(),
-      Flexible(
-        child: Text(
-          title,
-          style: Theme.of(context).textTheme.headlineLarge,
-          textAlign: TextAlign.center,
-        ),
+  Widget build(BuildContext context) {
+    if (playback.status == PlaybackStatus.finished) {
+      return PrimaryActionButton(
+        label: MovieScreen.backToMoviesLabel,
+        onPressed: () => _backToMovies(context),
+      );
+    }
+    return Center(
+      child: PlaybackControl(
+        isPlaying: playback.isPlaying,
+        onPressed: playback.toggle,
       ),
-    ],
-  );
+    );
+  }
+
+  // Once this route has popped, a second tap in the same frame would
+  // otherwise pop the app shell too.
+  static void _backToMovies(BuildContext context) {
+    if (ModalRoute.isCurrentOf(context) ?? false) Navigator.of(context).pop();
+  }
 }

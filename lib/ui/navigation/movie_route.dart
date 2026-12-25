@@ -1,4 +1,5 @@
 import 'package:jump_scare_app/application/movie_selection.dart';
+import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +15,9 @@ class MovieRoute extends MaterialPageRoute<void> {
     // A second tap in the same frame would otherwise push a second route.
     if (ModalRoute.isCurrentOf(context) != true) return;
     context.read<MovieSelection>().select(movie);
+    // Selecting the same movie again doesn't notify, so a finished session
+    // has to be cleared here or the movie couldn't be watched again.
+    context.read<PlaybackController>().dismissFinished();
     Navigator.of(context).push(MovieRoute._(movie));
   }
 }

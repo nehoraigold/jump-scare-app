@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/application/playback_status.dart';
 import 'package:jump_scare_app/ui/components/caps_text.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,7 +40,10 @@ void main() {
   });
 
   testWidgets('the countdown hero label uses CapsText', (tester) async {
-    await pumpComponent(tester, const ScareCountdownHero(countdown: null));
+    await pumpComponent(
+      tester,
+      const ScareCountdownHero(status: PlaybackStatus.playing, countdown: null),
+    );
 
     expect(
       find.descendant(
