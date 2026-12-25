@@ -1,12 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
-import '../app_harness.dart';
 import '../large_text_phone.dart';
-import '../watch_movie.dart';
+import 'movie_timer_harness.dart';
 
 final _movie = movieWithScaresAt('The Haunting of Hill House', [
   const Duration(hours: 1, minutes: 30),
@@ -14,22 +13,16 @@ final _movie = movieWithScaresAt('The Haunting of Hill House', [
 
 const _countdown = '1:29:18';
 
-Future<void> _playAt42Seconds(WidgetTester tester) async {
-  final app = AppHarness([_movie]);
-  await app.pump(tester);
-  await app.openMovie(tester, _movie.title);
-  await tester.scrollUntilVisible(find.text(MovieScreen.watchLabel), 100);
-  await watchMovie(tester);
-  app.clock.tickAt(seconds(42));
-  await tester.pumpAndSettle();
-}
+final _pause = find.byTooltip(PlaybackControl.pauseLabel);
+
+Future<void> _playAt42Seconds(WidgetTester tester) =>
+    startTimer(tester, _movie, elapsed: seconds(42));
 
 /// The control can be reached: scrolled into view and hit-testable.
 Future<void> _expectControlReachable(WidgetTester tester) async {
-  final control = find.byTooltip(PlaybackControl.pauseLabel);
-  await tester.ensureVisible(control);
+  await tester.ensureVisible(_pause);
   await tester.pumpAndSettle();
-  await tester.tap(control);
+  await tester.tap(_pause);
   await tester.pump();
   expect(find.byTooltip(PlaybackControl.playLabel), findsOneWidget);
 }
@@ -42,8 +35,17 @@ void _expectCountdownScaledDown(WidgetTester tester) {
   expect(drawn, lessThan(natural));
 }
 
+void _expectUnscrolledWithControlOnScreen(WidgetTester tester) {
+  expect(tester.takeException(), isNull);
+  expect(topBlockPosition(tester).pixels, 0);
+  expect(find.byType(PlaybackControl), findsOneWidget);
+  expectFullyOnScreen(tester, find.byType(PlaybackControl));
+}
+
 void main() {
-  testWidgets('AC-5: at 200% text the timer fits and scrolls', (tester) async {
+  testWidgets('#105 AC-5: at 200% text the countdown scales down', (
+    tester,
+  ) async {
     useLargeTextOnPhone(tester);
 
     await _playAt42Seconds(tester);
@@ -54,10 +56,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('AC-5: at 200 px wide the timer fits', (tester) async {
-    tester.view.physicalSize = const Size(200, 640);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
+  testWidgets('#105 AC-5: at 200 px wide the timer fits', (tester) async {
+    useSurface(tester, const Size(200, 640), textScale: 1);
 
     await _playAt42Seconds(tester);
 
@@ -65,4 +65,60 @@ void main() {
     _expectCountdownScaledDown(tester);
     await _expectControlReachable(tester);
   });
+
+  testWidgets(
+    'AC-1: at 2x text, playing, the control is on screen unscrolled',
+    (tester) async {
+      useSurface(tester, phone);
+
+      await _playAt42Seconds(tester);
+
+      _expectUnscrolledWithControlOnScreen(tester);
+      expect(_pause, findsOneWidget);
+    },
+  );
+
+  testWidgets('AC-2: at 2x text, paused, the control is on screen', (
+    tester,
+  ) async {
+    useSurface(tester, phone);
+    await _playAt42Seconds(tester);
+
+    await tester.tap(_pause);
+    await tester.pumpAndSettle();
+
+    _expectUnscrolledWithControlOnScreen(tester);
+    expect(find.byTooltip(PlaybackControl.playLabel), findsOneWidget);
+  });
+
+  testWidgets('AC-5: at 2x text the whole top block fits unscrolled', (
+    tester,
+  ) async {
+    useSurface(tester, phone);
+
+    await _playAt42Seconds(tester);
+
+    expect(topBlockPosition(tester).pixels, 0);
+    expect(topBlockPosition(tester).maxScrollExtent, 0);
+    expectFullyOnScreen(tester, find.text(_movie.title));
+    expectFullyOnScreen(
+      tester,
+      find.text(ScareCountdownHero.nextLabel.toUpperCase()),
+    );
+    expectFullyOnScreen(tester, find.text(_countdown));
+    expectFullyOnScreen(tester, find.byType(LinearProgressIndicator));
+    expectFullyOnScreen(tester, find.text('0:00:42'));
+  });
+
+  for (final scale in [1.0, 1.5, 2.0]) {
+    testWidgets('AC-8: at ${scale}x text the control is on screen', (
+      tester,
+    ) async {
+      useSurface(tester, phone, textScale: scale);
+
+      await _playAt42Seconds(tester);
+
+      _expectUnscrolledWithControlOnScreen(tester);
+    });
+  }
 }

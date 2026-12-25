@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
@@ -6,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../record_platform_messages.dart';
 import '../watch_movie.dart';
 
 /// The movie "ends" at its last scare, 2:00.
@@ -34,30 +34,6 @@ List<bool> _states(WidgetTester tester) => [
   for (final label in ['-30 s', '-15 s', '+15 s', '+30 s'])
     _isEnabled(tester, label),
 ];
-
-/// Records what the app asks screen readers to announce.
-List<String> _recordAnnouncements(WidgetTester tester) {
-  final announced = <String>[];
-  final messenger = tester.binding.defaultBinaryMessenger;
-  messenger.setMockDecodedMessageHandler<Object?>(
-    SystemChannels.accessibility,
-    (message) async {
-      final event = message! as Map<Object?, Object?>;
-      final data = event['data']! as Map<Object?, Object?>;
-      if (event['type'] == 'announce') {
-        announced.add(data['message']! as String);
-      }
-      return null;
-    },
-  );
-  addTearDown(
-    () => messenger.setMockDecodedMessageHandler<Object?>(
-      SystemChannels.accessibility,
-      null,
-    ),
-  );
-  return announced;
-}
 
 void main() {
   testWidgets('AC-3: a tap updates the time and countdown on the next frame', (
@@ -91,7 +67,7 @@ void main() {
   });
 
   testWidgets('AC-9: a tap announces only the new time', (tester) async {
-    final announced = _recordAnnouncements(tester);
+    final announced = recordAnnouncements(tester);
     final app = await _watch(tester);
     await _tickAt(tester, app, 18);
 
