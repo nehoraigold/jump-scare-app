@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/pending_movie_reader.dart';

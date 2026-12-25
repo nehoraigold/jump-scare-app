@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MovieLoadErrorView extends StatelessWidget {
   const MovieLoadErrorView(this.failure, {required this.onRetry, super.key});

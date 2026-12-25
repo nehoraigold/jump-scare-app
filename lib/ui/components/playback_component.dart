@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/ui/formatting/format_duration.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class PlaybackComponent extends StatelessWidget {
   const PlaybackComponent({super.key});
@@ -32,7 +31,7 @@ class PlaybackComponent extends StatelessWidget {
                     color: Colors.grey.withValues(alpha: 0.8),
                     spreadRadius: 2,
                     blurRadius: 8,
-                    offset: Offset(-3, 3), // changes position of shadow
+                    offset: const Offset(-3, 3), // changes position of shadow
                   ),
                 ],
               ),

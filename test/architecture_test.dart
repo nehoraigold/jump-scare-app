@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'architecture/architecture_check.dart';
 import 'architecture/layer.dart';
 import 'architecture/source_file.dart';
+import 'architecture/todo_format.dart';
 
 Iterable<File> _dartFilesUnder(String directory) =>
     Directory(directory)
@@ -133,6 +134,16 @@ void main() {
     final problems = const ArchitectureCheck().problemsIn(
       SourceFile.allUnder('lib'),
     );
+
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test('AC-14 and AC-16 (#22): every to-do marker names an issue', () {
+    final problems = [
+      for (final directory in ['lib', 'test', 'tool'])
+        for (final file in _dartFilesUnder(directory))
+          ...const TodoFormat().problemsIn(file.path, file.readAsStringSync()),
+    ];
 
     expect(problems, isEmpty, reason: problems.join('\n'));
   });

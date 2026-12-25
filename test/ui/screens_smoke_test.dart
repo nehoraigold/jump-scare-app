@@ -1,6 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
 import 'package:jump_scare_app/ui/components/movie_tile.dart';
@@ -9,6 +7,7 @@ import 'package:jump_scare_app/ui/screens/about_screen.dart';
 import 'package:jump_scare_app/ui/screens/main_screen.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../fakes/pending_movie_reader.dart';
 import 'main_screen_harness.dart';
@@ -38,7 +37,7 @@ void main() {
     testWidgets('AC-9: MoviesScreen', (tester) async {
       await _expectRendersCleanly(
         tester,
-        MoviesScreen([testMovie]),
+        const MoviesScreen([testMovie]),
         find.text(testMovie.title),
       );
     });
@@ -70,7 +69,7 @@ void main() {
     testWidgets('AC-9: MovieTile', (tester) async {
       await _expectRendersCleanly(
         tester,
-        MovieTile(testMovie),
+        const MovieTile(testMovie),
         find.text(testMovie.title),
       );
     });

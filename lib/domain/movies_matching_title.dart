@@ -1,4 +1,4 @@
-import 'movie.dart';
+import 'package:jump_scare_app/domain/movie.dart';
 
 /// Returns the [movies] whose title contains [query], ignoring case.
 ///

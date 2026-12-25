@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/application/movie_list_controller.dart';
 import 'package:jump_scare_app/application/movie_list_state.dart';
@@ -65,7 +67,7 @@ void main() {
 
     final firstLoad = controller.load();
     for (var call = 0; call < 3; call++) {
-      controller.load();
+      unawaited(controller.load());
     }
     reader.complete(SampleMovies.two);
     await firstLoad;

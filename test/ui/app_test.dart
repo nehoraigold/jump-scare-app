@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:jump_scare_app/app/my_app.dart';
 import 'package:jump_scare_app/ui/screens/about_screen.dart';
 import 'package:jump_scare_app/ui/screens/main_screen.dart';
 import 'package:jump_scare_app/ui/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/pending_movie_reader.dart';

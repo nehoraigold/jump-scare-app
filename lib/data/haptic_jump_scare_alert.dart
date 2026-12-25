@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import '../domain/jump_scare.dart';
-import '../domain/jump_scare_alert.dart';
+import 'package:jump_scare_app/domain/jump_scare.dart';
+import 'package:jump_scare_app/domain/jump_scare_alert.dart';
 
 /// Vibrates the device at each jump scare.
 class HapticJumpScareAlert implements JumpScareAlert {
