@@ -47,7 +47,8 @@ permissions:
 jobs:
   run:
     # Spends the owner's Claude subscription, so only the owner or the agents' own bot may trigger it.
-    # github-actions[bot] covers pipeline runs dispatched by agent-resume.yml, which itself only runs for the owner.
+    # github-actions[bot] covers pipeline runs dispatched by agent-resume.yml, which itself only runs for the owner
+    # or, on issues, the owner's delegate account.
     if: >-
       github.actor == github.repository_owner || github.actor == 'claude[bot]' ||
       (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch')
