@@ -47,6 +47,21 @@ void main() {
     }
   });
 
+  // Each screen redesign (#103 for MoviesScreen, #104 for MovieScreen) adopts
+  // these on purpose, and the rest wait for theirs.
+  test('AC-22: no screen uses the new components before its redesign', () {
+    const redesigned = {
+      'ui/screens/movie_screen.dart',
+      'ui/screens/movies_screen.dart',
+    };
+    final importers = _sources
+        .where((file) => file.libPath.startsWith('ui/screens/'))
+        .where((file) => !redesigned.contains(file.libPath))
+        .where((file) => _componentFiles.any(file.source.contains));
+
+    expect(importers.map((file) => file.libPath), isEmpty);
+  });
+
   test('AC-18: the app title has no literal of its own', () {
     final app = _sources.singleWhere(
       (file) => file.libPath == 'app/jump_scare_app.dart',

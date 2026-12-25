@@ -33,6 +33,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 - **No magic values.** Durations, sizes, colors and strings go in named constants or the theme.
   - Design values live only in lib/ui/theme/ as token classes (AppSpacing, AppRadius, AppSizes, AppColors, AppTypography) or ThemeData; test/design_token_rules_test.dart rejects Colors.*, font family strings and numeric spacing, size or radius literals elsewhere in lib/ui/ (why: #21).
   - The ColorScheme is AppColorScheme.dark, built explicitly from AppColors and never seeded, and widgets read colors only through it; test/design_token_rules_test.dart rejects AppColors outside lib/ui/theme/ (why: #50).
+  - A jump scare type's label, icon and color come only from JumpScareTypeStyle, and the type is always shown as text or icon as well as color (why: #104).
 - **Immutability by default:** `final` fields, `const` constructors, models that never change after creation.
 - **Explicit errors.** No silent `catch`, no `print`. Failures are modeled (sealed result types or typed exceptions) and shown to the user.
   - A port reports failures as one `sealed` exception base that its implementations translate every expected error into. The subtypes share the base's file, the only exception to one public type per file (why: #4).
@@ -155,7 +156,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51 and #107.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104 and #107.
 
 ```mermaid
 classDiagram
@@ -187,6 +188,12 @@ classDiagram
         class JumpScareSchedule {
             +dueBetween(Duration after, Duration upTo) List
             +nextAfter(Duration elapsed) JumpScare
+        }
+        class JumpScareTally {
+            +int total
+            +int major
+            +int minor
+            +bool isEmpty
         }
     }
     namespace data {
@@ -237,6 +244,8 @@ classDiagram
         class MovieSearchField
         class SectionHeading
         class JumpScareTile
+        class JumpScareTypeStyle
+        class ScareSummary
         class PlaybackComponent
         class PrimaryActionButton
         class PlaybackControl
@@ -279,6 +288,10 @@ classDiagram
     MovieRoute --> MovieScreen
     MovieScreen --> PlaybackController : watches
     MovieScreen --> JumpScareTile
+    MovieScreen --> ScareSummary
+    ScareSummary --> JumpScareTally
+    ScareSummary --> JumpScareTypeStyle
+    JumpScareTile --> JumpScareTypeStyle
     MovieScreen --> PlaybackComponent
     PlaybackComponent --> PlaybackController : watches
     AppShell --> AppTheme

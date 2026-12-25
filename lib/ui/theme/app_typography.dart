@@ -34,4 +34,8 @@ abstract final class AppTypography {
         fontFamily: countdownFontFamily,
         color: theme.colorScheme.onPrimary,
       );
+
+  /// Secondary body text: hints, labels and descriptions.
+  static TextStyle muted(ThemeData theme) => theme.textTheme.bodyLarge!
+      .copyWith(color: theme.colorScheme.onSurfaceVariant);
 }

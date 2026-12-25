@@ -78,7 +78,7 @@ void main() {
       await _expectRendersCleanly(
         tester,
         JumpScareTile(testMovie.jumpScares.first),
-        find.text('0:00:05 (major)'),
+        find.text('0:00:05'),
       );
     });
 

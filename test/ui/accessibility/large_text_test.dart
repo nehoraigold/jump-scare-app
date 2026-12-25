@@ -4,6 +4,7 @@ import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/scare_summary.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 
 import '../../fakes/fake_movie_reader.dart';
@@ -43,16 +44,18 @@ void main() {
     expect(find.text(_movie.title), findsOneWidget);
   });
 
-  testWidgets('AC-22: the idle movie screen fits at text scale 2.0', (
-    tester,
-  ) async {
-    final app = await _pumpApp(tester, [_movie]);
+  testWidgets(
+    'AC-22 and #104 AC-22: the idle movie screen fits at text scale 2.0',
+    (tester) async {
+      final app = await _pumpApp(tester, [_movie]);
 
-    await app.openMovie(tester, _movie.title);
+      await app.openMovie(tester, _movie.title);
 
-    expect(tester.takeException(), isNull);
-    expect(find.text('Watch Movie'), findsOneWidget);
-  });
+      expect(tester.takeException(), isNull);
+      expect(find.byType(ScareSummary), findsOneWidget);
+      expect(find.text('Watch Movie'), findsOneWidget);
+    },
+  );
 
   testWidgets('#78 E-7: the playing movie screen fits at text scale 2.0', (
     tester,
@@ -90,7 +93,7 @@ void main() {
     await tester.pumpAndSettle();
     await app.openMovie(tester, _longMovie.title);
 
-    final tile = find.text('0:42:00 (major)');
+    final tile = find.text('0:42:00');
     await tester.scrollUntilVisible(tile, 100);
     await tester.ensureVisible(tile);
     await tester.pumpAndSettle();
