@@ -29,6 +29,10 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
+  /// From this text scale the timer's top block is too tall for a 360×640
+  /// phone, so its title keeps one line and the hero drops its top gap.
+  static const double largeTextScale = 1.5;
+
   /// Secondary body text: hints, labels and descriptions.
   static TextStyle muted(ThemeData theme) => theme.textTheme.bodyLarge!
       .copyWith(color: theme.colorScheme.onSurfaceVariant);
