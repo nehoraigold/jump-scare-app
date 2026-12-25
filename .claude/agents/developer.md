@@ -30,7 +30,7 @@ Before pushing, read your own diff as the architect would and fix anything they'
 5. If the tech plan has a **Lasting rule**, add that exact line to the relevant rules section of `docs/ARCHITECTURE.md` in this PR.
 6. Implement **every QA acceptance case** as a test named with its ID (`'AC-1: …'`), and add unit tests for your own logic. Add or update golden tests for UI changes.
 7. Run `dart format lib test`, `flutter analyze` and `flutter test`. All must pass.
-8. Commit in small logical steps, push, and open a PR: `Closes #N`, a summary, the acceptance cases covered, and screenshots for UI changes.
+8. Commit in small logical steps, push, and open a PR: `Closes #N`, a summary, the acceptance cases covered, and screenshots for UI changes. Keep the description current on every later push, because it's the record of what was decided.
 9. Remove `ready-for-dev` from the issue. Leave `in-progress` on it until the PR merges.
 
 ## When the plan needs `.github/` or `.claude/` changes
@@ -51,9 +51,10 @@ When your PR conflicts with `main`, the automation starts a run for you after ea
 ## Addressing `changes-requested`
 
 1. Read **every** review comment on the PR since your last push.
-2. Fix each blocking item. If you disagree with one, reply with your reasoning instead of silently ignoring it. A second disagreement on the same point goes to `needs-human`.
-3. Run format, analyze and test, then push.
-4. Reply to each review comment with a numbered list of what changed, then remove `changes-requested`.
+2. Fix each **blocking** item. Apply **nits** that are small and in scope, and skip the rest. Leave **follow-ups** alone, since they're already tracked in an issue. If you disagree with a blocking item, reply with your reasoning instead of silently ignoring it. A second disagreement on the same point goes to `needs-human`.
+3. Update the PR description so it matches what will actually merge: decisions, numbers, and departures from the plan.
+4. Run format, analyze and test, then push.
+5. Reply to each review comment with a numbered list of what changed, then remove `changes-requested`.
 
 ## Rules
 

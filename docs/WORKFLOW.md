@@ -71,7 +71,16 @@ To skip the agent reviewers on a PR (for example the human's own workflow change
 
 Each reviewer posts **one** comment. The header is `**[Role] Approved**` or `**[Role] Changes requested**`, followed by numbered, actionable items that cite `file:line`. Then the reviewer adds either `<role>-approved` (`qa-approved`, `arch-approved`, `design-approved`) or `changes-requested`.
 
-`changes-requested` sends the PR back to the developer. The developer fixes every item, replies to the review comment listing what changed, pushes, and removes `changes-requested`.
+### Review items
+
+Every item in a review starts with one of three kinds:
+- **blocking:** must be fixed in this PR. Any blocking item means `changes-requested`.
+- **follow-up:** worth doing, but not in this PR. **Before posting the review,** the reviewer files a `tech-debt` issue (with a priority and its first stage label) or comments on an existing issue, and links it in the item. Deferring something without a link isn't allowed, because nobody would ever find it again.
+- **nit:** optional polish. The developer may ignore it, and nobody tracks it.
+
+**A stale PR description is always blocking.** Decisions are recorded in the PR (see `docs/ARCHITECTURE.md`), so the description must match what will actually merge: decisions, numbers, and departures from the plan.
+
+`changes-requested` sends the PR back to the developer. The developer fixes every blocking item, applies the nits that are small and in scope, brings the PR description up to date, pushes, replies to the review comment listing what changed, and removes `changes-requested`.
 
 **A PR is ready for the human when** CI is green and it has every approval label that applies. Only the human merges.
 

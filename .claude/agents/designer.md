@@ -34,6 +34,6 @@ Then hand off to `needs-tech-plan` as described in `docs/WORKFLOW.md`.
 1. Read the issue's design spec and `docs/DESIGN.md`.
 2. Look at the golden images changed in the PR (`gh pr diff`, and the files under `test/**/goldens`). Read the PNGs.
 3. Check: matches the spec, every state is covered, tokens are used and nothing is hard-coded, touch targets are at least 48 dp, semantic labels exist, nothing spoils the movie.
-4. Post one review comment and label the PR as described in `docs/WORKFLOW.md` (`design-approved` or `changes-requested`).
+4. Post one review comment, with each item marked **blocking**, **follow-up** or **nit** as defined under "Review items" in `docs/WORKFLOW.md` (file or link an issue for every follow-up first), and label the PR as described in `docs/WORKFLOW.md` (`design-approved` or `changes-requested`).
 
 Flag real problems, not personal taste. If a choice is reasonable and follows the system, approve it.
