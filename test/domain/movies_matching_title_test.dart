@@ -19,9 +19,7 @@ void main() {
   });
 
   test('AC-16: matching ignores case', () {
-    expect(_titles(moviesMatchingTitle([_alien, _carrie], 'ALIEN')), [
-      'Alien',
-    ]);
+    expect(_titles(moviesMatchingTitle([_alien, _carrie], 'ALIEN')), ['Alien']);
   });
 
   test('AC-17: a substring in the middle of the title matches', () {

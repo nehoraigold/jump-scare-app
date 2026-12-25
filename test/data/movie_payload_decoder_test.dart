@@ -10,33 +10,41 @@ void main() {
     final movies = MoviePayloadDecoder.decode(MoviePayloads.twoMovies);
 
     expect(movies.map((movie) => movie.title), ['The Haunting', 'Quiet Film']);
-    expect(movies.first.jumpScares.map((scare) => scare.type),
-        [JumpScareType.minor, JumpScareType.major]);
+    expect(movies.first.jumpScares.map((scare) => scare.type), [
+      JumpScareType.minor,
+      JumpScareType.major,
+    ]);
   });
 
-  group('AC-10: malformed bytes are a data failure, never a FormatException',
-      () {
-    MoviePayloads.malformed.forEach((name, bytes) {
-      test(name, () {
-        expect(
-          () => MoviePayloadDecoder.decode(bytes),
-          throwsA(isA<MovieDataFailure>()),
-        );
+  group(
+    'AC-10: malformed bytes are a data failure, never a FormatException',
+    () {
+      MoviePayloads.malformed.forEach((name, bytes) {
+        test(name, () {
+          expect(
+            () => MoviePayloadDecoder.decode(bytes),
+            throwsA(isA<MovieDataFailure>()),
+          );
+        });
       });
-    });
-  });
+    },
+  );
 
-  test('an unknown scare type decodes as unknown, as the backend path does',
-      () {
-    final movies = MoviePayloadDecoder.decode(MoviePayloads.encode([
-      {
-        'title': 'Odd',
-        'jumpScares': [
-          {'time': '0:00:01', 'type': 'huge'},
-        ],
-      },
-    ]));
+  test(
+    'an unknown scare type decodes as unknown, as the backend path does',
+    () {
+      final movies = MoviePayloadDecoder.decode(
+        MoviePayloads.encode([
+          {
+            'title': 'Odd',
+            'jumpScares': [
+              {'time': '0:00:01', 'type': 'huge'},
+            ],
+          },
+        ]),
+      );
 
-    expect(movies.single.jumpScares.single.type, JumpScareType.unknown);
-  });
+      expect(movies.single.jumpScares.single.type, JumpScareType.unknown);
+    },
+  );
 }

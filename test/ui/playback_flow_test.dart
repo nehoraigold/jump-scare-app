@@ -28,10 +28,15 @@ void main() {
   setUp(() {
     // The test font is wider than E1234 and the timer card is a fixed 300px.
     TestWidgetsFlutterBinding
-        .instance.platformDispatcher.textScaleFactorTestValue = 0.5;
+            .instance
+            .platformDispatcher
+            .textScaleFactorTestValue =
+        0.5;
   });
-  tearDown(() => TestWidgetsFlutterBinding.instance.platformDispatcher
-      .clearTextScaleFactorTestValue());
+  tearDown(
+    () => TestWidgetsFlutterBinding.instance.platformDispatcher
+        .clearTextScaleFactorTestValue(),
+  );
 
   testWidgets('AC-34: tapping a movie opens it ready to watch', (tester) async {
     await _openMovie(tester, _movieA.title);
@@ -40,8 +45,9 @@ void main() {
     expect(find.byType(PlaybackComponent), findsNothing);
   });
 
-  testWidgets('AC-35: watching shows playback, and its toggle pauses/resumes',
-      (tester) async {
+  testWidgets('AC-35: watching shows playback, and its toggle pauses/resumes', (
+    tester,
+  ) async {
     final app = await _openMovie(tester, _movieA.title);
     await _watch(tester);
 

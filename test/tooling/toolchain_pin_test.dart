@@ -11,16 +11,16 @@ const _flutterWorkflows = [
 
 String _read(String path) => File(path).readAsStringSync();
 
-List<File> _yamlFilesUnder(String directory) => Directory(directory)
-    .listSync(recursive: true)
-    .whereType<File>()
-    .where((file) => file.path.endsWith('.yml'))
-    .toList();
+List<File> _yamlFilesUnder(String directory) =>
+    Directory(directory)
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.yml'))
+        .toList();
 
 String _pinnedVersion() {
-  final match = RegExp(
-    r'flutter-version:\s*(\S+)',
-  ).firstMatch(_read(_actionPath));
+  final match = RegExp(r'flutter-version:\s*(\S+)')
+      .firstMatch(_read(_actionPath));
   return match!.group(1)!;
 }
 
@@ -39,8 +39,11 @@ void main() {
     for (final path in _flutterWorkflows) {
       final workflow = _read(path);
       expect(workflow, contains(_sharedSetup), reason: path);
-      expect(workflow, isNot(contains('subosito/flutter-action')),
-          reason: path);
+      expect(
+        workflow,
+        isNot(contains('subosito/flutter-action')),
+        reason: path,
+      );
     }
   });
 

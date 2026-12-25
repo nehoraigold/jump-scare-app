@@ -12,9 +12,9 @@ const _alien = Movie(title: 'Alien', jumpScares: []);
 const _hauntingAgain = Movie(title: 'Haunted Hill', jumpScares: []);
 
 Widget _host(List<Movie> movies) => ChangeNotifierProvider(
-      create: (_) => MovieSelection(),
-      child: MaterialApp(home: Scaffold(body: MoviesScreen(movies))),
-    );
+  create: (_) => MovieSelection(),
+  child: MaterialApp(home: Scaffold(body: MoviesScreen(movies))),
+);
 
 Future<void> _search(WidgetTester tester, String query) async {
   await tester.enterText(find.byType(SearchBar), query);

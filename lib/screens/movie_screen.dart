@@ -20,10 +20,13 @@ class MovieScreen extends StatelessWidget {
     if (playback.hasStarted) {
       widgets.add(PlaybackComponent());
     } else {
-      widgets.add(ElevatedButton.icon(
+      widgets.add(
+        ElevatedButton.icon(
           icon: Icon(Icons.movie),
           label: Text("Watch Movie"),
-          onPressed: playback.start));
+          onPressed: playback.start,
+        ),
+      );
     }
 
     for (var js in movie.jumpScares) {
@@ -33,20 +36,23 @@ class MovieScreen extends StatelessWidget {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(20.0),
-        child: ListView(children: [
-          Row(children: [
-            BackButton(
-              onPressed: onBackButton,
+        child: ListView(
+          children: [
+            Row(
+              children: [
+                BackButton(onPressed: onBackButton),
+                Center(
+                  child: Text(
+                    movie.title,
+                    style: Theme.of(context).textTheme.headlineLarge,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
             ),
-            Center(
-                child: Text(
-              movie.title,
-              style: Theme.of(context).textTheme.headlineLarge,
-              textAlign: TextAlign.center,
-            )),
-          ]),
-          ...widgets,
-        ]),
+            ...widgets,
+          ],
+        ),
       ),
     );
   }

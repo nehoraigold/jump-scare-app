@@ -9,8 +9,11 @@ List<Duration> _times(List<JumpScare> scares) =>
 
 void main() {
   test('AC-4: sorts jump scares supplied out of order', () {
-    final schedule = JumpScareSchedule(
-        [scareAt(seconds(30)), scareAt(seconds(5)), scareAt(seconds(10))]);
+    final schedule = JumpScareSchedule([
+      scareAt(seconds(30)),
+      scareAt(seconds(5)),
+      scareAt(seconds(10)),
+    ]);
 
     final due = schedule.dueBetween(after: Duration.zero, upTo: seconds(60));
 
@@ -22,22 +25,27 @@ void main() {
     final schedule = JumpScareSchedule([scareAt(seconds(5))]);
 
     expect(schedule.dueBetween(after: seconds(5), upTo: seconds(10)), isEmpty);
-    expect(_times(schedule.dueBetween(after: seconds(4), upTo: seconds(5))),
-        [seconds(5)]);
+    expect(_times(schedule.dueBetween(after: seconds(4), upTo: seconds(5))), [
+      seconds(5),
+    ]);
   });
 
   test('AC-6: a jump scare at 0:00:00 is due just before the start', () {
     final schedule = JumpScareSchedule([scareAt(Duration.zero)]);
 
     final due = schedule.dueBetween(
-        after: const Duration(microseconds: -1), upTo: Duration.zero);
+      after: const Duration(microseconds: -1),
+      upTo: Duration.zero,
+    );
 
     expect(_times(due), [Duration.zero]);
   });
 
   test('AC-7: nextAfter finds the first later scare or null', () {
-    final schedule =
-        JumpScareSchedule([scareAt(seconds(5)), scareAt(seconds(10))]);
+    final schedule = JumpScareSchedule([
+      scareAt(seconds(5)),
+      scareAt(seconds(10)),
+    ]);
 
     expect(schedule.nextAfter(seconds(5))?.time, seconds(10));
     expect(schedule.nextAfter(seconds(10)), isNull);
@@ -47,10 +55,12 @@ void main() {
   test('AC-8: an empty schedule has nothing due and nothing next', () {
     for (final schedule in [
       JumpScareSchedule.empty,
-      JumpScareSchedule(const [])
+      JumpScareSchedule(const []),
     ]) {
-      expect(schedule.dueBetween(after: Duration.zero, upTo: seconds(99)),
-          isEmpty);
+      expect(
+        schedule.dueBetween(after: Duration.zero, upTo: seconds(99)),
+        isEmpty,
+      );
       expect(schedule.nextAfter(Duration.zero), isNull);
     }
   });

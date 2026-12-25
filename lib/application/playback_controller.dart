@@ -16,12 +16,10 @@ const _beforeStart = Duration(microseconds: -1);
 /// Owns the [PlaybackClock] it receives and disposes it.
 class PlaybackController extends ChangeNotifier {
   PlaybackController({
-    required ValueListenable<Movie?> selection,
-    required PlaybackClock clock,
-    required JumpScareAlert alert,
-  })  : _selection = selection,
-        _clock = clock,
-        _alert = alert {
+    required this._selection,
+    required this._clock,
+    required this._alert,
+  }) {
     _selection.addListener(_onSelectionChanged);
     _ticks = _clock.ticks.listen(_onTick);
     _onSelectionChanged();

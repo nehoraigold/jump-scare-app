@@ -233,4 +233,6 @@ classDiagram
 
 Flutter is pinned to one exact version in `.github/actions/setup-flutter/action.yml`, which every workflow uses. CI runs `flutter pub get --enforce-lockfile`, and bumps follow "Toolchain" in `docs/TESTING.md` (why: #13).
 
+The `pubspec.yaml` SDK lower bounds (Dart `^3.13.0`, Flutter `>=3.47.0`) match the oldest SDK the dependency graph needs, and they rise only in a dedicated PR because the language version drives formatting and lints (why: #11).
+
 UI code and widget tests import `package:material_ui/material_ui.dart`, never `package:flutter/material.dart`. Non-UI layers import at most `package:flutter/foundation.dart` (why: #9).

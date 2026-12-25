@@ -13,7 +13,7 @@ void main() {
   test('AC-5: resolves movies under a base path with or without a slash', () {
     for (final raw in [
       'https://api.example.com/v1',
-      'https://api.example.com/v1/'
+      'https://api.example.com/v1/',
     ]) {
       expect(
         BackendUri.parse(raw).resolve('movies').toString(),

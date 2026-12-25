@@ -26,10 +26,10 @@ void main() {
   }
 
   MovieReader create(String backendUrl) => MovieReaderFactory.create(
-        backendUrl: backendUrl,
-        bundle: FakeAssetBundle(),
-        createHttpClient: createClient,
-      );
+    backendUrl: backendUrl,
+    bundle: FakeAssetBundle(),
+    createHttpClient: createClient,
+  );
 
   test('AC-15: a blank URL selects the bundled data and builds no client', () {
     expect(create(''), isA<BundledMovieReader>());
@@ -41,14 +41,16 @@ void main() {
     expect(clientsCreated, 0);
   });
 
-  test('AC-17: a set URL selects the backend through the injected client',
-      () async {
-    final reader = create('https://example.com/');
+  test(
+    'AC-17: a set URL selects the backend through the injected client',
+    () async {
+      final reader = create('https://example.com/');
 
-    expect(reader, isA<HttpMovieReader>());
-    await reader.readAll();
-    expect(requested, [Uri.parse('https://example.com/movies')]);
-  });
+      expect(reader, isA<HttpMovieReader>());
+      await reader.readAll();
+      expect(requested, [Uri.parse('https://example.com/movies')]);
+    },
+  );
 
   test('AC-18: an invalid URL fails fast instead of using bundled data', () {
     for (final invalid in ['http://example.com', 'not a url']) {

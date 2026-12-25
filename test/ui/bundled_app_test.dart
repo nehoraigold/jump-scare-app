@@ -11,10 +11,10 @@ import '../fakes/movie_payloads.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
 MyApp _app(MovieReader movieReader) => MyApp(
-      movieReader: movieReader,
-      playbackClock: FakePlaybackClock(),
-      jumpScareAlert: RecordingJumpScareAlert(),
-    );
+  movieReader: movieReader,
+  playbackClock: FakePlaybackClock(),
+  jumpScareAlert: RecordingJumpScareAlert(),
+);
 
 void main() {
   const key = BundledMovieReader.defaultAssetKey;
@@ -25,10 +25,13 @@ void main() {
   Future<void> pumpBundledApp(WidgetTester tester, FakeAssetBundle bundle) =>
       tester.pumpWidget(_app(BundledMovieReader(bundle: bundle)));
 
-  testWidgets('AC-20: the bundled app shows the bundled movies',
-      (tester) async {
+  testWidgets('AC-20: the bundled app shows the bundled movies', (
+    tester,
+  ) async {
     await pumpBundledApp(
-        tester, FakeAssetBundle({key: MoviePayloads.twoMovies}));
+      tester,
+      FakeAssetBundle({key: MoviePayloads.twoMovies}),
+    );
     await tester.pumpAndSettle();
 
     for (final title in titles) {
@@ -36,8 +39,9 @@ void main() {
     }
   });
 
-  testWidgets('AC-21: the backend app still shows the backend movies',
-      (tester) async {
+  testWidgets('AC-21: the backend app still shows the backend movies', (
+    tester,
+  ) async {
     final reader = MockBackend.respondingBytes(MoviePayloads.twoMovies);
 
     await tester.pumpWidget(_app(reader));
@@ -48,8 +52,9 @@ void main() {
     }
   });
 
-  testWidgets('AC-22: a missing file shows the data error and Retry',
-      (tester) async {
+  testWidgets('AC-22: a missing file shows the data error and Retry', (
+    tester,
+  ) async {
     await pumpBundledApp(tester, FakeAssetBundle());
     await tester.pumpAndSettle();
 
@@ -58,8 +63,9 @@ void main() {
     expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
   });
 
-  testWidgets('AC-23: Retry shows the movies once the file is there',
-      (tester) async {
+  testWidgets('AC-23: Retry shows the movies once the file is there', (
+    tester,
+  ) async {
     final bundle = FakeAssetBundle();
     await pumpBundledApp(tester, bundle);
     await tester.pumpAndSettle();
@@ -73,10 +79,13 @@ void main() {
     }
   });
 
-  testWidgets('AC-24: an empty file shows the empty state, not an error',
-      (tester) async {
+  testWidgets('AC-24: an empty file shows the empty state, not an error', (
+    tester,
+  ) async {
     await pumpBundledApp(
-        tester, FakeAssetBundle({key: MoviePayloads.emptyList}));
+      tester,
+      FakeAssetBundle({key: MoviePayloads.emptyList}),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('No movies.'), findsOneWidget);
