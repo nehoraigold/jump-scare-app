@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:jump_scare_app/main.dart';
+import 'package:jump_scare_app/ui/theme/app_theme.dart';
 
 import '../fakes/pending_movie_reader.dart';
 
@@ -17,14 +18,12 @@ void main() {
     expect(find.text('About'), findsOneWidget);
   });
 
-  testWidgets('AC-8: the theme below MaterialApp is the one set in main.dart', (
-    tester,
-  ) async {
+  testWidgets('AC-8: the theme below MaterialApp is AppTheme', (tester) async {
     await tester.pumpWidget(MyApp(movieReader: PendingMovieReader()));
 
     final context = tester.element(find.byType(NavigationBar));
     final theme = Theme.of(context);
-    final expected = ColorScheme.fromSeed(seedColor: Colors.greenAccent);
+    final expected = AppTheme.build().colorScheme;
 
     expect(theme, isA<ThemeData>());
     expect(theme.useMaterial3, isTrue);
