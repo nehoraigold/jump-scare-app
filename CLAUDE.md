@@ -8,7 +8,7 @@ This repo is built by a team of AI agents (see `.claude/agents/`) with a human o
 
 ```bash
 flutter pub get
-dart format lib test                 # CI fails on unformatted code
+dart format lib test tool            # CI fails on unformatted code
 flutter analyze                      # CI fails on any warning
 flutter test                         # all tests
 flutter test --coverage              # writes coverage/lcov.info

@@ -64,7 +64,7 @@ void main() {
     final readme = _readme();
 
     for (final command in [
-      'dart format lib test',
+      'dart format lib test tool',
       'flutter analyze',
       'flutter test ',
       'flutter test --coverage',
