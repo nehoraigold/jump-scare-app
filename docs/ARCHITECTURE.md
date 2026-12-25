@@ -103,7 +103,7 @@ Platform side effects (time, haptics, network, storage) always sit behind a doma
 
 Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause and adjust-time confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111).
 
-Every vibration goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
+Every jump scare vibration (the alert and the haptic test) goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
 
 Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
 
