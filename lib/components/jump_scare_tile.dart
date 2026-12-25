@@ -19,17 +19,14 @@ class _JumpScareTileState extends State<JumpScareTile> {
     String type = widget.jumpScare.type.name;
     String timestamp = formatDuration(widget.jumpScare.time);
     return ExpansionTile(
-        title: Text("$timestamp ($type)"),
-        onExpansionChanged: (value) => setState(() {
-              _isExpanded = value;
-            }),
-        trailing: Icon(
-          _isExpanded ? Icons.arrow_drop_up_sharp : Icons.arrow_drop_down_sharp,
-        ),
-        children: <Widget>[
-          ListTile(
-            title: Text(widget.jumpScare.description),
-          )
-        ]);
+      title: Text("$timestamp ($type)"),
+      onExpansionChanged: (value) => setState(() {
+        _isExpanded = value;
+      }),
+      trailing: Icon(
+        _isExpanded ? Icons.arrow_drop_up_sharp : Icons.arrow_drop_down_sharp,
+      ),
+      children: <Widget>[ListTile(title: Text(widget.jumpScare.description))],
+    );
   }
 }

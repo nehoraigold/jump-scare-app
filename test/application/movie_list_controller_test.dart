@@ -17,38 +17,47 @@ void main() {
     expect(reader.callCount, 0);
   });
 
-  test('AC-21: a successful load exposes an unmodifiable list and notifies',
-      () async {
-    final controller =
-        MovieListController(FakeMovieReader.returning(SampleMovies.two));
-    var notifications = 0;
-    controller.addListener(() => notifications++);
-
-    await controller.load();
-
-    final state = controller.state as MovieListLoaded;
-    expect(state.movies, SampleMovies.two);
-    expect(
-        () => state.movies.add(SampleMovies.haunting), throwsUnsupportedError);
-    expect(notifications, greaterThan(0));
-  });
-
-  test('AC-22: a failed load carries the same failure and does not throw',
-      () async {
-    const failures = <MovieLoadFailure>[
-      MovieNetworkFailure(),
-      MovieServerFailure(500),
-      MovieDataFailure(),
-    ];
-    for (final failure in failures) {
-      final controller = MovieListController(FakeMovieReader.failing(failure));
+  test(
+    'AC-21: a successful load exposes an unmodifiable list and notifies',
+    () async {
+      final controller = MovieListController(
+        FakeMovieReader.returning(SampleMovies.two),
+      );
+      var notifications = 0;
+      controller.addListener(() => notifications++);
 
       await controller.load();
 
-      final state = controller.state as MovieListFailed;
-      expect(state.failure, same(failure));
-    }
-  });
+      final state = controller.state as MovieListLoaded;
+      expect(state.movies, SampleMovies.two);
+      expect(
+        () => state.movies.add(SampleMovies.haunting),
+        throwsUnsupportedError,
+      );
+      expect(notifications, greaterThan(0));
+    },
+  );
+
+  test(
+    'AC-22: a failed load carries the same failure and does not throw',
+    () async {
+      const failures = <MovieLoadFailure>[
+        MovieNetworkFailure(),
+        MovieServerFailure(500),
+        MovieDataFailure(),
+      ];
+      for (final failure in failures) {
+        final controller = MovieListController(
+          FakeMovieReader.failing(failure),
+        );
+
+        await controller.load();
+
+        final state = controller.state as MovieListFailed;
+        expect(state.failure, same(failure));
+      }
+    },
+  );
 
   test('AC-23: calls during an in-flight load do not read again', () async {
     final reader = PendingMovieReader();

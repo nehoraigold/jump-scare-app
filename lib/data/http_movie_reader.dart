@@ -10,9 +10,9 @@ class HttpMovieReader implements MovieReader {
     required http.Client client,
     required Uri baseUri,
     Duration timeout = _defaultTimeout,
-  })  : _client = client,
-        _moviesUri = baseUri.resolve(_moviesPath),
-        _timeout = timeout;
+  }) : _client = client,
+       _moviesUri = baseUri.resolve(_moviesPath),
+       _timeout = timeout;
 
   static const _defaultTimeout = Duration(seconds: 10);
   static const _moviesPath = 'movies';

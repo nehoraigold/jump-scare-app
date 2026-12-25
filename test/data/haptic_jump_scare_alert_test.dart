@@ -12,7 +12,8 @@ void _handlePlatformCalls(Future<Object?>? Function(MethodCall) handler) {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(SystemChannels.platform, handler);
   addTearDown(
-      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+  );
 }
 
 void main() {
@@ -37,10 +38,13 @@ void main() {
     FlutterError.onError = reported.add;
     addTearDown(() => FlutterError.onError = originalOnError);
     _handlePlatformCalls(
-        (call) async => throw PlatformException(code: 'unsupported'));
+      (call) async => throw PlatformException(code: 'unsupported'),
+    );
 
-    expect(() => const HapticJumpScareAlert().warn(scareAt(seconds(5))),
-        returnsNormally);
+    expect(
+      () => const HapticJumpScareAlert().warn(scareAt(seconds(5))),
+      returnsNormally,
+    );
     await pumpEventQueue();
 
     expect(reported.single.exception, isA<PlatformException>());

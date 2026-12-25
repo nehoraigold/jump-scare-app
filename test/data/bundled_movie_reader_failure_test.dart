@@ -18,15 +18,18 @@ void main() {
     final bundle = FakeAssetBundle({key: MoviePayloads.twoMovies})
       ..failWith(Exception('disk error'));
 
-    await expectLater(BundledMovieReader(bundle: bundle).readAll(),
-        throwsA(isA<MovieDataFailure>()));
+    await expectLater(
+      BundledMovieReader(bundle: bundle).readAll(),
+      throwsA(isA<MovieDataFailure>()),
+    );
   });
 
   group('AC-6: malformed content is a data failure', () {
     MoviePayloads.malformed.forEach((name, bytes) {
       test(name, () async {
-        final reader =
-            BundledMovieReader(bundle: FakeAssetBundle({key: bytes}));
+        final reader = BundledMovieReader(
+          bundle: FakeAssetBundle({key: bytes}),
+        );
 
         await expectLater(reader.readAll(), throwsA(isA<MovieDataFailure>()));
       });

@@ -11,22 +11,28 @@ const _spinnerSettle = Duration(milliseconds: 500);
 
 final _states = <String, Widget>{
   'loading': const MovieListLoadingView(),
-  'error_network':
-      MovieLoadErrorView(const MovieNetworkFailure(), onRetry: () {}),
-  'error_server':
-      MovieLoadErrorView(const MovieServerFailure(503), onRetry: () {}),
+  'error_network': MovieLoadErrorView(
+    const MovieNetworkFailure(),
+    onRetry: () {},
+  ),
+  'error_server': MovieLoadErrorView(
+    const MovieServerFailure(503),
+    onRetry: () {},
+  ),
   'error_data': MovieLoadErrorView(const MovieDataFailure(), onRetry: () {}),
 };
 
 Widget _framed(Widget state, double textScale) => MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(),
-      home: MediaQuery(
-        data: MediaQueryData(
-            size: _surfaceSize, textScaler: TextScaler.linear(textScale)),
-        child: Scaffold(body: state),
-      ),
-    );
+  debugShowCheckedModeBanner: false,
+  theme: AppTheme.build(),
+  home: MediaQuery(
+    data: MediaQueryData(
+      size: _surfaceSize,
+      textScaler: TextScaler.linear(textScale),
+    ),
+    child: Scaffold(body: state),
+  ),
+);
 
 void main() {
   for (final MapEntry(key: name, value: state) in _states.entries) {
@@ -40,8 +46,10 @@ void main() {
         // Lets the indeterminate spinner draw a visible arc.
         await tester.pump(_spinnerSettle);
 
-        await expectLater(find.byType(MaterialApp),
-            matchesGoldenFile('goldens/${name}_$scaleName.png'));
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/${name}_$scaleName.png'),
+        );
       });
     }
   }

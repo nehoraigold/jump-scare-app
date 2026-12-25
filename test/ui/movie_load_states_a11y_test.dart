@@ -35,7 +35,9 @@ void main() {
 
   testWidgets('the Retry button is at least 48 by 48 dp', (tester) async {
     await _pumpFailed(
-        tester, FakeMovieReader.failing(const MovieNetworkFailure()));
+      tester,
+      FakeMovieReader.failing(const MovieNetworkFailure()),
+    );
 
     final size = tester.getSize(find.byType(FilledButton));
 
@@ -46,15 +48,20 @@ void main() {
   testWidgets('screen readers announce the failure message', (tester) async {
     final semantics = tester.ensureSemantics();
     await _pumpFailed(
-        tester, FakeMovieReader.failing(const MovieNetworkFailure()));
+      tester,
+      FakeMovieReader.failing(const MovieNetworkFailure()),
+    );
 
-    expect(tester.getSemantics(find.text(_networkMessage)),
-        isSemantics(label: _networkMessage, isLiveRegion: true));
+    expect(
+      tester.getSemantics(find.text(_networkMessage)),
+      isSemantics(label: _networkMessage, isLiveRegion: true),
+    );
     semantics.dispose();
   });
 
-  testWidgets('loading shows a progress indicator with a spoken label',
-      (tester) async {
+  testWidgets('loading shows a progress indicator with a spoken label', (
+    tester,
+  ) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
 

@@ -18,11 +18,13 @@ class HapticJumpScareAlert implements JumpScareAlert {
   }
 
   static void _report(Object error, StackTrace stack) {
-    FlutterError.reportError(FlutterErrorDetails(
-      exception: error,
-      stack: stack,
-      library: 'jump scare alert',
-      context: ErrorDescription('while vibrating for a jump scare'),
-    ));
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: error,
+        stack: stack,
+        library: 'jump scare alert',
+        context: ErrorDescription('while vibrating for a jump scare'),
+      ),
+    );
   }
 }

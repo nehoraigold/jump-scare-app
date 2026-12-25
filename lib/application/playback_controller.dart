@@ -19,9 +19,9 @@ class PlaybackController extends ChangeNotifier {
     required ValueListenable<Movie?> selection,
     required PlaybackClock clock,
     required JumpScareAlert alert,
-  })  : _selection = selection,
-        _clock = clock,
-        _alert = alert {
+  }) : _selection = selection,
+       _clock = clock,
+       _alert = alert {
     _selection.addListener(_onSelectionChanged);
     _ticks = _clock.ticks.listen(_onTick);
     _onSelectionChanged();

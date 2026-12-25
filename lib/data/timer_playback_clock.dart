@@ -10,8 +10,8 @@ class TimerPlaybackClock implements PlaybackClock {
   TimerPlaybackClock({
     Stopwatch? stopwatch,
     Duration tickInterval = _defaultTickInterval,
-  })  : _stopwatch = stopwatch ?? Stopwatch(),
-        _tickInterval = tickInterval;
+  }) : _stopwatch = stopwatch ?? Stopwatch(),
+       _tickInterval = tickInterval;
 
   final Stopwatch _stopwatch;
   final Duration _tickInterval;

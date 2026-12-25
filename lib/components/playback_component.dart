@@ -11,16 +11,20 @@ class PlaybackComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     final playback = context.watch<PlaybackController>();
     final theme = Theme.of(context);
-    final textStyle = theme.textTheme.displaySmall!
-        .copyWith(fontFamily: 'E1234', color: theme.colorScheme.onPrimary);
+    final textStyle = theme.textTheme.displaySmall!.copyWith(
+      fontFamily: 'E1234',
+      color: theme.colorScheme.onPrimary,
+    );
 
     return FractionallySizedBox(
-        widthFactor: 0.9,
-        child: IntrinsicWidth(
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Container(
-            width: 300,
-            decoration: BoxDecoration(
+      widthFactor: 0.9,
+      child: IntrinsicWidth(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 300,
+              decoration: BoxDecoration(
                 color: theme.colorScheme.primary,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
@@ -30,27 +34,36 @@ class PlaybackComponent extends StatelessWidget {
                     blurRadius: 8,
                     offset: Offset(-3, 3), // changes position of shadow
                   ),
-                ]),
-            child: Row(children: [
-              Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: Text(
-                    formatDuration(playback.elapsed),
-                    style: textStyle,
-                  )),
-              Ink(
-                  decoration: const ShapeDecoration(
-                    color: Colors.yellow,
-                    shape: CircleBorder(),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Text(
+                      formatDuration(playback.elapsed),
+                      style: textStyle,
+                    ),
                   ),
-                  child: IconButton(
-                    onPressed: playback.toggle,
-                    color: theme.colorScheme.onPrimary,
-                    icon: Icon(
-                        playback.isPlaying ? Icons.pause : Icons.play_arrow),
-                  ))
-            ]),
-          ),
-        ])));
+                  Ink(
+                    decoration: const ShapeDecoration(
+                      color: Colors.yellow,
+                      shape: CircleBorder(),
+                    ),
+                    child: IconButton(
+                      onPressed: playback.toggle,
+                      color: theme.colorScheme.onPrimary,
+                      icon: Icon(
+                        playback.isPlaying ? Icons.pause : Icons.play_arrow,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

@@ -10,8 +10,8 @@ class BundledMovieReader implements MovieReader {
   BundledMovieReader({
     required AssetBundle bundle,
     String assetKey = defaultAssetKey,
-  })  : _bundle = bundle,
-        _assetKey = assetKey;
+  }) : _bundle = bundle,
+       _assetKey = assetKey;
 
   static const defaultAssetKey = 'assets/movies.json';
 

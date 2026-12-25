@@ -15,11 +15,9 @@ class AppHarness {
   final alert = RecordingJumpScareAlert();
 
   Future<void> pump(WidgetTester tester) async {
-    await tester.pumpWidget(MyApp(
-      movieReader: reader,
-      playbackClock: clock,
-      jumpScareAlert: alert,
-    ));
+    await tester.pumpWidget(
+      MyApp(movieReader: reader, playbackClock: clock, jumpScareAlert: alert),
+    );
     await tester.pump();
   }
 }

@@ -11,8 +11,9 @@ import 'main_screen_harness.dart';
 const _loadingText = 'Loading movies...';
 
 void main() {
-  testWidgets('AC-26: shows only the loading text while pending',
-      (tester) async {
+  testWidgets('AC-26: shows only the loading text while pending', (
+    tester,
+  ) async {
     await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
 
     expect(find.text(_loadingText), findsOneWidget);
@@ -22,7 +23,8 @@ void main() {
 
   testWidgets('AC-27: shows every loaded title', (tester) async {
     await tester.pumpWidget(
-        MainScreenHarness(FakeMovieReader.returning(SampleMovies.two)));
+      MainScreenHarness(FakeMovieReader.returning(SampleMovies.two)),
+    );
     await tester.pump();
 
     for (final movie in SampleMovies.two) {
@@ -30,8 +32,9 @@ void main() {
     }
   });
 
-  testWidgets('AC-28: an empty list renders without the error view',
-      (tester) async {
+  testWidgets('AC-28: an empty list renders without the error view', (
+    tester,
+  ) async {
     await tester.pumpWidget(MainScreenHarness(FakeMovieReader.returning([])));
     await tester.pump();
 
@@ -53,18 +56,21 @@ void main() {
     expect(find.text(_loadingText), findsNothing);
   });
 
-  testWidgets('E-1: a movie without year or director still renders',
-      (tester) async {
+  testWidgets('E-1: a movie without year or director still renders', (
+    tester,
+  ) async {
     const bare = Movie(title: 'Bare', jumpScares: []);
-    await tester
-        .pumpWidget(MainScreenHarness(FakeMovieReader.returning([bare])));
+    await tester.pumpWidget(
+      MainScreenHarness(FakeMovieReader.returning([bare])),
+    );
     await tester.pump();
 
     expect(find.text('Bare'), findsOneWidget);
   });
 
-  testWidgets('E-5: extra frames while loading start no extra reads',
-      (tester) async {
+  testWidgets('E-5: extra frames while loading start no extra reads', (
+    tester,
+  ) async {
     final reader = PendingMovieReader();
     await tester.pumpWidget(MainScreenHarness(reader));
 

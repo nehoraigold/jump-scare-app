@@ -7,10 +7,13 @@ const _interval = Duration(milliseconds: 250);
 
 /// Runs [body] in fake time with a clock whose stopwatch fake time controls.
 void _inFakeTime(
-    void Function(FakeAsync async, TimerPlaybackClock playbackClock) body) {
+  void Function(FakeAsync async, TimerPlaybackClock playbackClock) body,
+) {
   fakeAsync((async) {
     final playbackClock = TimerPlaybackClock(
-        stopwatch: clock.stopwatch(), tickInterval: _interval);
+      stopwatch: clock.stopwatch(),
+      tickInterval: _interval,
+    );
     body(async, playbackClock);
     playbackClock.dispose();
     async.flushMicrotasks();

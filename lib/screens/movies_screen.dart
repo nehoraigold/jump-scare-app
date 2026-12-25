@@ -28,16 +28,18 @@ class _MoviesScreenState extends State<MoviesScreen> {
   Widget build(BuildContext context) {
     final movies = moviesMatchingTitle(widget.allMovies, _query);
     return SafeArea(
-      child: ListView(children: [
-        Padding(
-          padding: const EdgeInsets.all(AppSpacing.screenEdge),
-          child: SearchBar(
-            leading: const Icon(Icons.search_rounded),
-            onChanged: (value) => setState(() => _query = value),
+      child: ListView(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.screenEdge),
+            child: SearchBar(
+              leading: const Icon(Icons.search_rounded),
+              onChanged: (value) => setState(() => _query = value),
+            ),
           ),
-        ),
-        _movieTitles(movies),
-      ]),
+          _movieTitles(movies),
+        ],
+      ),
     );
   }
 }

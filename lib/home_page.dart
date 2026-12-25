@@ -27,29 +27,25 @@ class _MyHomePageState extends State<MyHomePage> {
         throw UnimplementedError('no widget for $selectedIndex');
     }
 
-    return LayoutBuilder(builder: (context, constraints) {
-      return Scaffold(
-        body: screen,
-        backgroundColor: Theme.of(context).colorScheme.onPrimary,
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: selectedIndex,
-          onDestinationSelected: (value) => {
-            setState(() {
-              selectedIndex = value;
-            })
-          },
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.movie),
-              label: 'Movies',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.info),
-              label: 'About',
-            )
-          ],
-        ),
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Scaffold(
+          body: screen,
+          backgroundColor: Theme.of(context).colorScheme.onPrimary,
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: selectedIndex,
+            onDestinationSelected: (value) => {
+              setState(() {
+                selectedIndex = value;
+              }),
+            },
+            destinations: const [
+              NavigationDestination(icon: Icon(Icons.movie), label: 'Movies'),
+              NavigationDestination(icon: Icon(Icons.info), label: 'About'),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

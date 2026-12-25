@@ -26,8 +26,10 @@ void main() {
     expect(movies.first.year, '1999');
     final scares = movies.first.jumpScares;
     expect(scares.map((scare) => scare.description), ['First', 'Second']);
-    expect(scares.map((scare) => scare.type),
-        [JumpScareType.minor, JumpScareType.major]);
+    expect(scares.map((scare) => scare.type), [
+      JumpScareType.minor,
+      JumpScareType.major,
+    ]);
     expect(scares.last.time, const Duration(hours: 1, minutes: 5, seconds: 30));
     expect(movies.last.jumpScares, isEmpty);
   });
@@ -38,14 +40,16 @@ void main() {
 
   test('AC-3: non-ASCII text comes back unchanged', () async {
     const description = 'Café — 👻 千と千尋';
-    final movies = await readerOver(MoviePayloads.encode([
-      {
-        'title': 'Amélie',
-        'jumpScares': [
-          {'time': '0:00:01', 'description': description},
-        ],
-      },
-    ])).readAll();
+    final movies = await readerOver(
+      MoviePayloads.encode([
+        {
+          'title': 'Amélie',
+          'jumpScares': [
+            {'time': '0:00:01', 'description': description},
+          ],
+        },
+      ]),
+    ).readAll();
 
     expect(movies.single.title, 'Amélie');
     expect(movies.single.jumpScares.single.description, description);
@@ -59,9 +63,10 @@ void main() {
       key: MoviePayloads.twoMovies,
     });
 
-    final movies =
-        await BundledMovieReader(bundle: bundle, assetKey: 'other.json')
-            .readAll();
+    final movies = await BundledMovieReader(
+      bundle: bundle,
+      assetKey: 'other.json',
+    ).readAll();
 
     expect(movies.single.title, 'Other');
     expect(bundle.loadedKeys, ['other.json']);
@@ -82,7 +87,9 @@ void main() {
   test('E-1: decodes 1000 movies', () async {
     final many = List.generate(1000, (index) => {'title': 'Movie $index'});
 
-    expect(await readerOver(MoviePayloads.encode(many)).readAll(),
-        hasLength(1000));
+    expect(
+      await readerOver(MoviePayloads.encode(many)).readAll(),
+      hasLength(1000),
+    );
   });
 }

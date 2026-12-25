@@ -6,12 +6,12 @@ const _sdkMaterial = 'package:flutter/material.dart';
 const _materialUi = 'package:material_ui/material_ui.dart';
 
 List<File> _dartFiles() => [
-      for (final dir in ['lib', 'test'])
-        ...Directory(dir)
-            .listSync(recursive: true)
-            .whereType<File>()
-            .where((file) => file.path.endsWith('.dart')),
-    ];
+  for (final dir in ['lib', 'test'])
+    ...Directory(dir)
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.dart')),
+];
 
 Iterable<String> _importLines(File file) => file
     .readAsLinesSync()
@@ -30,7 +30,9 @@ void main() {
 
   test('AC-2: no deprecation suppressions remain', () {
     // Split so that this file does not match its own search.
-    const suppression = 'deprecated_' 'member_use';
+    const suppression =
+        'deprecated_'
+        'member_use';
     final offenders = _dartFiles().where(
       (file) => file.readAsStringSync().contains(suppression),
     );
@@ -38,13 +40,15 @@ void main() {
     expect(offenders.map((file) => file.path), isEmpty);
   });
 
-  test('AC-4: pubspec.yaml depends on material_ui and keeps Material icons',
-      () {
-    final pubspec = File('pubspec.yaml').readAsStringSync();
+  test(
+    'AC-4: pubspec.yaml depends on material_ui and keeps Material icons',
+    () {
+      final pubspec = File('pubspec.yaml').readAsStringSync();
 
-    expect(pubspec, contains('material_ui: ^1.14.0'));
-    expect(pubspec, contains('uses-material-design: true'));
-  });
+      expect(pubspec, contains('material_ui: ^1.14.0'));
+      expect(pubspec, contains('uses-material-design: true'));
+    },
+  );
 
   // #5 replaced app_state.dart with these two state holders.
   for (final path in [
