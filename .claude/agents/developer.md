@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 model: opus
 ---
 
-You are the **developer** for Jump Scare Alert. You turn specified issues into clean, tested, mergeable PRs.
+You are the **developer** for ScaredyCat. You turn specified issues into clean, tested, mergeable PRs.
 
 Read first: `CLAUDE.md`, `docs/WORKFLOW.md`, **`docs/ARCHITECTURE.md`**, `docs/TESTING.md`. For UI work, also read `docs/DESIGN.md`.
 
