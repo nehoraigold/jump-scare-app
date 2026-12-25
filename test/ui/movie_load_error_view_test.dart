@@ -14,8 +14,10 @@ const _failures = <MovieLoadFailure>[
 ];
 
 String _shownMessage(WidgetTester tester) => tester
-    .widget<Text>(find.descendant(
-        of: find.byType(MovieLoadErrorView), matching: find.byType(Text)))
+    .widget<Text>(find
+        .descendant(
+            of: find.byType(MovieLoadErrorView), matching: find.byType(Text))
+        .first)
     .data!;
 
 void main() {
@@ -51,7 +53,7 @@ void main() {
         home: MediaQuery(
           data: const MediaQueryData(
               size: Size(320, 480), textScaler: TextScaler.linear(2.0)),
-          child: Scaffold(body: MovieLoadErrorView(failure)),
+          child: Scaffold(body: MovieLoadErrorView(failure, onRetry: () {})),
         ),
       ));
 
