@@ -58,8 +58,8 @@ class PlaybackController extends ChangeNotifier {
 
   void toggle() => isPlaying ? pause() : start();
 
-  // Going Back (null) keeps playback running, so a viewer browsing the list
-  // mid-movie still gets warned.
+  // Null means no movie has been opened yet. Going Back leaves the selection
+  // as it was, so a viewer browsing the list mid-movie still gets warned.
   void _onSelectionChanged() {
     final movie = _selection.value;
     if (movie == null || identical(movie, _movie)) return;

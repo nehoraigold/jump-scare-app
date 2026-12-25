@@ -78,11 +78,14 @@ lib/
     theme/               # design tokens and ThemeData. Owned by the designer.
     screens/             # one file per screen; a folder only when it has private widgets
     components/          # reusable widgets
+    navigation/          # tabs (AppDestination) and pushed routes (MovieRoute)
 ```
 
 **Dependency rule:** `ui → application → domain ← data`. Nothing imports from `ui`. `domain` imports nothing from the other layers. A violation is a blocking review comment.
 
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
+
+Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
@@ -145,7 +148,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20 and #21. Names in the issues the architect hasn't planned yet (#20 shell) are placeholders.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20 and #21.
 
 ```mermaid
 classDiagram
@@ -200,7 +203,6 @@ classDiagram
         class MovieSelection {
             +Movie value
             +select(Movie movie)
-            +clear()
         }
         class PlaybackController {
             +Duration elapsed
@@ -212,9 +214,9 @@ classDiagram
         }
     }
     namespace ui {
-        class AppShell {
-            <<placeholder>>
-        }
+        class AppShell
+        class AppDestination
+        class MovieRoute
         class AppTheme
         class MainScreen
         class MoviesScreen
@@ -242,14 +244,16 @@ classDiagram
     PlaybackController --> JumpScareSchedule
     Movie *-- JumpScare
     JumpScare --> JumpScareType
+    AppShell --> AppDestination
     AppShell --> MainScreen
     AppShell --> AboutScreen
     MainScreen --> MovieListController : watches
     MainScreen --> MoviesScreen
     MainScreen --> MovieLoadErrorView
     MoviesScreen --> MovieTile
-    MovieTile --> MovieSelection : select
-    AppShell --> MovieScreen : pushes route
+    MovieTile --> MovieRoute : opens
+    MovieRoute --> MovieSelection : select
+    MovieRoute --> MovieScreen
     MovieScreen --> PlaybackController : watches
     MovieScreen --> JumpScareTile
     MovieScreen --> PlaybackComponent

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/my_app.dart';
+import 'package:jump_scare_app/app/jump_scare_app.dart';
 import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,18 +22,19 @@ Future<void> _mountAndOpen(WidgetTester tester, AppHarness app) async {
 }
 
 void main() {
-  testWidgets('AC-2: MyApp renders the movie list from the injected reader', (
-    tester,
-  ) async {
-    final app = AppHarness(SampleMovies.two);
+  testWidgets(
+    'AC-2: JumpScareApp renders the movie list from the injected reader',
+    (tester) async {
+      final app = AppHarness(SampleMovies.two);
 
-    await app.pump(tester);
+      await app.pump(tester);
 
-    expect(app.reader.callCount, 1);
-    for (final movie in SampleMovies.two) {
-      expect(find.text(movie.title), findsOneWidget);
-    }
-  });
+      expect(app.reader.callCount, 1);
+      for (final movie in SampleMovies.two) {
+        expect(find.text(movie.title), findsOneWidget);
+      }
+    },
+  );
 
   testWidgets('AC-21: a mount calls the clock factory once', (tester) async {
     final app = AppHarness(SampleMovies.two);
@@ -41,7 +42,7 @@ void main() {
 
     await app.openMovie(tester, _quiet);
     await tester.tap(find.byType(BackButton));
-    await tester.pump();
+    await tester.pumpAndSettle();
     await app.openMovie(tester, _haunting);
 
     expect(app.createdClocks, hasLength(1));
@@ -78,10 +79,10 @@ void main() {
   ) async {
     final app = AppHarness(SampleMovies.two);
     await app.pump(tester);
-    final firstMount = tester.widget<MyApp>(find.byType(MyApp));
+    final firstMount = tester.widget<JumpScareApp>(find.byType(JumpScareApp));
 
     await app.remount(tester);
-    final secondMount = tester.widget<MyApp>(find.byType(MyApp));
+    final secondMount = tester.widget<JumpScareApp>(find.byType(JumpScareApp));
 
     expect(app.reader.callCount, 2);
     expect(secondMount.movieReader, same(firstMount.movieReader));
@@ -89,13 +90,13 @@ void main() {
     expect(find.text(SampleMovies.haunting.title), findsOneWidget);
   });
 
-  test('AC-26: main() hands MyApp the real clock as a factory', () {
+  test('AC-26: main() hands JumpScareApp the real clock as a factory', () {
     final source = File('lib/main.dart').readAsStringSync();
 
     expect(source, contains('createPlaybackClock: TimerPlaybackClock.new'));
   });
 
-  testWidgets('AC-1b: MyApp passes AppTheme.build() to MaterialApp', (
+  testWidgets('AC-1b: JumpScareApp passes AppTheme.build() to MaterialApp', (
     tester,
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);

@@ -8,9 +8,8 @@ import 'package:provider/provider.dart';
 
 class MovieScreen extends StatelessWidget {
   final Movie movie;
-  final VoidCallback onBackButton;
 
-  const MovieScreen(this.movie, this.onBackButton, {super.key});
+  const MovieScreen(this.movie, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -33,25 +32,27 @@ class MovieScreen extends StatelessWidget {
       widgets.add(JumpScareTile(js));
     }
 
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.screenEdge),
-        child: ListView(
-          children: [
-            Row(
-              children: [
-                BackButton(onPressed: onBackButton),
-                Center(
-                  child: Text(
-                    movie.title,
-                    style: Theme.of(context).textTheme.headlineLarge,
-                    textAlign: TextAlign.center,
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.screenEdge),
+          child: ListView(
+            children: [
+              Row(
+                children: [
+                  const BackButton(),
+                  Center(
+                    child: Text(
+                      movie.title,
+                      style: Theme.of(context).textTheme.headlineLarge,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
-                ),
-              ],
-            ),
-            ...widgets,
-          ],
+                ],
+              ),
+              ...widgets,
+            ],
+          ),
         ),
       ),
     );

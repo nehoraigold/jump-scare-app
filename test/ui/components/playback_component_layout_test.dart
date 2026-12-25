@@ -17,8 +17,7 @@ Future<AppHarness> _watch(WidgetTester tester) async {
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   final app = AppHarness([_movie]);
   await app.pump(tester);
-  await tester.tap(find.text(_movie.title));
-  await tester.pump();
+  await app.openMovie(tester, _movie.title);
   await tester.tap(find.text('Watch Movie'));
   await tester.pump();
   return app;

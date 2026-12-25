@@ -28,7 +28,7 @@ void main() {
   });
 
   testWidgets('AC-5b: MovieScreen keeps its 20 padding', (tester) async {
-    await pumpInMaterialApp(tester, MovieScreen(testMovie, () {}));
+    await pumpInMaterialApp(tester, const MovieScreen(testMovie));
 
     final padding = tester.widget<Padding>(
       find
