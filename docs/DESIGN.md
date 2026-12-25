@@ -19,7 +19,7 @@ All design values live in code under `lib/ui/theme/`. Widgets must read them fro
 |---|---|---|
 | Color seed | `Colors.greenAccent` | Material 3 `ColorScheme.fromSeed` |
 | Timer font | `E1234` (`fonts/`) | Digital-clock look for the playback timer |
-| Spacing | *undefined* | Hard-coded 20 px padding today. Define a scale. |
+| Spacing | `AppSpacing.screenEdge` 20, `AppSpacing.stackGap` 16 | Interim constants in `lib/ui/theme/app_spacing.dart`. Still needs a full scale. |
 
 ## Screens
 

@@ -302,7 +302,7 @@ The code predates these rules. Every item has a `tech-debt` issue. Whoever fixes
 7. **`environment.sdk: ^3.1.1`** is lower than the dependency graph needs, and it pins language version 3.1. → #11
 8. **Folder layout** doesn't match the layers, and only review enforces the dependency rule and the file-size limit. → #18
 9. **Navigation.** `MainScreen` swaps `MovieScreen` in place, so the system Back gesture leaves the app. The tab `switch` throws `UnimplementedError` (breaks open/closed). The root widgets keep the template names `MyApp` and `MyHomePage`. → #20
-10. **Magic values.** Colors, sizes, radii, shadows, padding and the `'E1234'` font family string are hard-coded in widgets, and `ThemeData` is built inline in `main.dart`. → #21
+10. **Magic values.** Colors, sizes, radii, shadows, padding and the `'E1234'` font family string are hard-coded in widgets. `ThemeData` lives in `lib/ui/theme/app_theme.dart` but still has no dark variant. → #21
 11. **Lint rules** are the unmodified Flutter template. Strict casts, unhandled futures and immutability aren't checked. → #22
 12. **Test coverage is about 10%** (see the baseline below). There is no coverage gate, there are no widget tests for most UI, and there are no golden tests. → #17, #23, #24
 

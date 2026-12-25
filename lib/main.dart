@@ -9,6 +9,7 @@ import 'data/backend_uri.dart';
 import 'data/http_movie_reader.dart';
 import 'domain/movie_reader.dart';
 import 'home_page.dart';
+import 'ui/theme/app_theme.dart';
 
 void main() {
   final movieReader = HttpMovieReader(
@@ -36,10 +37,7 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Jump Scare Alert',
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.greenAccent),
-        ),
+        theme: AppTheme.build(),
         home: const MyHomePage(),
       ),
     );
