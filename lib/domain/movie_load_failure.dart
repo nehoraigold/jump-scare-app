@@ -14,8 +14,8 @@ final class MovieServerFailure extends MovieLoadFailure {
   final int statusCode;
 }
 
-/// Backend answered 200, but the body isn't valid UTF-8 JSON in the expected
-/// shape.
+/// The movie data (from the backend or the bundled file) is missing or isn't
+/// valid UTF-8 JSON in the expected shape.
 final class MovieDataFailure extends MovieLoadFailure {
   const MovieDataFailure();
 }
