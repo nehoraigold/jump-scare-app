@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/navigation/movie_route.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MovieTile extends StatelessWidget {
   final Movie movie;

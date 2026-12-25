@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
-import 'package:provider/provider.dart';
-
 import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class MovieScreen extends StatelessWidget {
   final Movie movie;
@@ -17,18 +16,18 @@ class MovieScreen extends StatelessWidget {
 
     final widgets = <Widget>[];
     if (playback.hasStarted) {
-      widgets.add(PlaybackComponent());
+      widgets.add(const PlaybackComponent());
     } else {
       widgets.add(
         ElevatedButton.icon(
-          icon: Icon(Icons.movie),
-          label: Text("Watch Movie"),
+          icon: const Icon(Icons.movie),
+          label: const Text('Watch Movie'),
           onPressed: playback.start,
         ),
       );
     }
 
-    for (var js in movie.jumpScares) {
+    for (final js in movie.jumpScares) {
       widgets.add(JumpScareTile(js));
     }
 

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../domain/movie.dart';
+import 'package:jump_scare_app/domain/movie.dart';
 
 /// The movie the viewer last opened; playback follows it.
 class MovieSelection extends ChangeNotifier implements ValueListenable<Movie?> {

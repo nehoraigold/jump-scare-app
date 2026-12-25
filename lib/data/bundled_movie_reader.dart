@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-
-import '../domain/movie.dart';
-import '../domain/movie_load_failure.dart';
-import '../domain/movie_reader.dart';
-import 'movie_payload_decoder.dart';
+import 'package:jump_scare_app/data/movie_payload_decoder.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:jump_scare_app/domain/movie_reader.dart';
 
 class BundledMovieReader implements MovieReader {
   BundledMovieReader({required this._bundle, this._assetKey = defaultAssetKey});

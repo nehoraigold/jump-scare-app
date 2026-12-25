@@ -1,9 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:jump_scare_app/application/movie_selection.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'material_app_harness.dart';
 
@@ -18,7 +17,7 @@ void main() {
       final selection = MovieSelection();
       await pumpInMaterialApp(
         tester,
-        MoviesScreen([testMovie]),
+        const MoviesScreen([testMovie]),
         selection: selection,
       );
 
@@ -35,7 +34,7 @@ void main() {
       final selection = MovieSelection();
       final playback = await pumpInMaterialApp(
         tester,
-        MoviesScreen([testMovie]),
+        const MoviesScreen([testMovie]),
         selection: selection,
       );
       await tester.tap(find.text(testMovie.title));
@@ -60,7 +59,7 @@ void main() {
     final selection = MovieSelection();
     await pumpInMaterialApp(
       tester,
-      MoviesScreen([testMovie]),
+      const MoviesScreen([testMovie]),
       selection: selection,
     );
 

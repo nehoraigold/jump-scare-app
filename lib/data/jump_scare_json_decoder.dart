@@ -1,6 +1,6 @@
-import '../domain/jump_scare.dart';
-import '../domain/jump_scare_type.dart';
-import 'json_field.dart';
+import 'package:jump_scare_app/data/json_field.dart';
+import 'package:jump_scare_app/domain/jump_scare.dart';
+import 'package:jump_scare_app/domain/jump_scare_type.dart';
 
 abstract final class JumpScareJsonDecoder {
   static final _timePattern = RegExp(r'^(\d+):(\d+):(\d+)$');

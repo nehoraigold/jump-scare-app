@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MovieListLoadingView extends StatelessWidget {
   const MovieListLoadingView({super.key});

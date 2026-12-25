@@ -16,7 +16,7 @@ AppDestination _tabWithTile(String label) => AppDestination(
   label: label,
   icon: Icons.circle,
   builder: (_) =>
-      Column(children: [Text('$label screen'), MovieTile(testMovie)]),
+      Column(children: [Text('$label screen'), const MovieTile(testMovie)]),
 );
 
 int _selectedIndex(WidgetTester tester) =>

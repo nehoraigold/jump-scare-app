@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../domain/jump_scare.dart';
-import '../domain/jump_scare_alert.dart';
-import '../domain/jump_scare_schedule.dart';
-import '../domain/movie.dart';
-import '../domain/playback_clock.dart';
+import 'package:jump_scare_app/domain/jump_scare.dart';
+import 'package:jump_scare_app/domain/jump_scare_alert.dart';
+import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/playback_clock.dart';
 
 /// Lets a jump scare at 0:00:00 fire on the very first tick.
 const _beforeStart = Duration(microseconds: -1);

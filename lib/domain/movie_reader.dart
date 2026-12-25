@@ -1,4 +1,4 @@
-import 'movie.dart';
+import 'package:jump_scare_app/domain/movie.dart';
 
 abstract interface class MovieReader {
   /// Completes with every available movie, or completes with an error of

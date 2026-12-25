@@ -1,8 +1,7 @@
+import 'package:jump_scare_app/ui/navigation/app_destination.dart';
+import 'package:jump_scare_app/ui/screens/about_screen.dart';
+import 'package:jump_scare_app/ui/screens/main_screen.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../screens/about_screen.dart';
-import '../screens/main_screen.dart';
-import 'app_destination.dart';
 
 /// The app's bottom-navigation tabs, in display order.
 final List<AppDestination> appDestinations = [

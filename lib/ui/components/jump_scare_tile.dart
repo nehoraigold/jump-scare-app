@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/ui/formatting/format_duration.dart';
+import 'package:material_ui/material_ui.dart';
 
 class JumpScareTile extends StatefulWidget {
   final JumpScare jumpScare;
@@ -16,10 +16,10 @@ class _JumpScareTileState extends State<JumpScareTile> {
 
   @override
   Widget build(BuildContext context) {
-    String type = widget.jumpScare.type.name;
-    String timestamp = formatDuration(widget.jumpScare.time);
+    final String type = widget.jumpScare.type.name;
+    final String timestamp = formatDuration(widget.jumpScare.time);
     return ExpansionTile(
-      title: Text("$timestamp ($type)"),
+      title: Text('$timestamp ($type)'),
       onExpansionChanged: (value) => setState(() {
         _isExpanded = value;
       }),

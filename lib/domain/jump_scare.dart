@@ -1,4 +1,4 @@
-import 'jump_scare_type.dart';
+import 'package:jump_scare_app/domain/jump_scare_type.dart';
 
 class JumpScare {
   const JumpScare({

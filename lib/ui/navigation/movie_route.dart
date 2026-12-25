@@ -1,9 +1,8 @@
+import 'package:jump_scare_app/application/movie_selection.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-
-import '../../application/movie_selection.dart';
-import '../../domain/movie.dart';
-import '../screens/movie_screen.dart';
 
 /// The page that shows one movie, pushed over the app shell.
 class MovieRoute extends MaterialPageRoute<void> {

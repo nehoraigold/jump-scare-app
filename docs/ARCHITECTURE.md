@@ -36,9 +36,32 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
   - A port reports failures as one `sealed` exception base that its implementations translate every expected error into. The subtypes share the base's file, the only exception to one public type per file (why: #4).
 - **Widgets are thin.** A widget renders state and forwards user intent. Logic lives in plain Dart classes that can be unit-tested without Flutter.
 
-### Lint baseline
+### Enforcement
 
-The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutter rules), included from `analysis_options.yaml`. Fix findings in code; never add `// ignore:` lines or disable a rule without a tech plan. Stricter rules come in #22 (why: #16).
+The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutter rules), included from `analysis_options.yaml` (why: #16). Fix findings in code; never add `// ignore:` lines or disable a rule without a tech plan.
+
+- `analysis_options.yaml` enables the strict analyzer modes and a rule list grouped by the standard each rule enforces; correctness and future rules are errors, and rules are added or dropped only through a tech plan (why: #22).
+- Code under `lib/` is always imported as `package:jump_scare_app/...`, so layer checks match one form (why: #22).
+- A `TODO` is written `// TODO(#N): ...` and the architecture test rejects any other form (why: #22).
+
+| Standard | Enforced by |
+|---|---|
+| Explicit errors, no silent failures | Strict modes (`strict-casts`, `strict-inference`, `strict-raw-types`); `avoid_dynamic_calls`, `avoid_catches_without_on_clauses`, `only_throw_errors`, plus `empty_catches` and `avoid_print` from `flutter_lints`, all as errors |
+| No unhandled futures | `unawaited_futures`, `discarded_futures`, `avoid_void_async`, `cancel_subscriptions`, `close_sinks`, all as errors |
+| Immutability by default | `prefer_final_fields`, `prefer_final_locals`, `prefer_final_in_for_each`, `prefer_const_constructors`, `prefer_const_constructors_in_immutables`, `prefer_const_declarations`, `prefer_const_literals_to_create_immutables` |
+| Clear names, readable code | `always_declare_return_types`, `type_annotate_public_apis`, `avoid_positional_boolean_parameters`, `use_named_constants`, `unnecessary_lambdas` |
+| Consistency (one way to do things) | `always_use_package_imports`, `prefer_single_quotes`, `directives_ordering` |
+| Layout | `dart format` |
+| Layers, `lib/` folders, file size, one-way imports | `test/architecture_test.dart` |
+| No `TODO` without an issue number | `test/architecture_test.dart` |
+| **Review only** | SOLID, function size, naming quality, *why*-not-*what* comments, no magic values, thin widgets |
+
+Rules left out on purpose:
+- `flutter_style_todos`: it wants `TODO(username): ...`, an owner rather than an issue, so the architecture test checks the format instead.
+- `public_member_api_docs`: forces doc comments, against "minimal comments".
+- `one_member_abstracts`: flags single-method ports such as `MovieReader`, against interface segregation.
+- `prefer_relative_imports`: conflicts with the package-import rule above.
+- `always_specify_types`, `require_trailing_commas`, `lines_longer_than_80_chars`: type inference and `dart format` own these, and the rules would fight the formatter.
 
 ## Layers
 
