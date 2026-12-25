@@ -64,19 +64,21 @@ Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks
 
 ## System
 
-The app is a client only. Movie data comes from a separate backend. Everything that touches the platform (network, time, haptics) sits behind a domain interface.
+The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (why: #37). Everything that touches the platform (network, assets, time, haptics) sits behind a domain interface.
 
 ```mermaid
 flowchart LR
     viewer([Viewer in a dark theater])
     subgraph device[Phone or browser]
         app[Jump Scare Alert<br/>Flutter app]
+        bundled[(assets/movies.json<br/>bundled in the app)]
         haptics[[Vibration motor]]
     end
     backend[(Movie backend<br/>separate repo)]
-    config{{"BACKEND_URL<br/>--dart-define at build time"}}
+    config{{"BACKEND_URL (optional)<br/>--dart-define at build time"}}
 
     viewer -- picks a movie, starts the timer --> app
+    app -- reads when BACKEND_URL is unset --> bundled
     app -- GET /movies over HTTPS --> backend
     backend -- JSON: movies and jump scare times --> app
     app -- vibrates at each jump scare --> haptics
@@ -84,7 +86,9 @@ flowchart LR
     config -. configures .-> app
 ```
 
-The backend URL is build-time configuration (`--dart-define=BACKEND_URL`), checked by `BackendUri.parse` at startup: HTTPS only, absolute, with a host, and no query or fragment. A missing or invalid value fails fast (why: #4).
+Movie data source is chosen at build time in the composition root: a blank `BACKEND_URL` reads the bundled `assets/movies.json`, and a set but invalid value fails fast instead of falling back to bundled data (why: #37).
+
+The backend URL is build-time configuration (`--dart-define=BACKEND_URL`), checked by `BackendUri.parse` at startup: HTTPS only, absolute, with a host, and no query or fragment. A set but invalid value fails fast (why: #4).
 
 ### Target layers
 
@@ -147,7 +151,9 @@ classDiagram
     }
     namespace data {
         class HttpMovieReader
+        class BundledMovieReader
         class BackendUri
+        class MoviePayloadDecoder
         class MovieJsonDecoder
         class JumpScareJsonDecoder
         class TimerPlaybackClock
@@ -193,7 +199,10 @@ classDiagram
     }
 
     HttpMovieReader ..|> MovieReader
-    HttpMovieReader --> MovieJsonDecoder
+    BundledMovieReader ..|> MovieReader
+    HttpMovieReader --> MoviePayloadDecoder
+    BundledMovieReader --> MoviePayloadDecoder
+    MoviePayloadDecoder --> MovieJsonDecoder
     MovieJsonDecoder --> JumpScareJsonDecoder
     TimerPlaybackClock ..|> PlaybackClock
     HapticJumpScareAlert ..|> JumpScareAlert

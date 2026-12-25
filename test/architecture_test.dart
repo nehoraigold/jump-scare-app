@@ -63,6 +63,33 @@ void main() {
     }
   });
 
+  test('AC-25: only the composition root knows where movies come from', () {
+    const sourceAgnostic = [
+      'lib/domain',
+      'lib/application',
+      'lib/ui',
+      'lib/screens',
+      'lib/components',
+    ];
+    const sourceDetails = [
+      'bundled_movie_reader.dart',
+      'http_movie_reader.dart',
+      'rootBundle',
+    ];
+    for (final directory in sourceAgnostic) {
+      for (final file in _dartFilesUnder(directory)) {
+        final source = file.readAsStringSync();
+        for (final detail in sourceDetails) {
+          expect(source, isNot(contains(detail)), reason: file.path);
+        }
+      }
+    }
+    final rootBundleUsers = _dartFilesUnder('lib')
+        .where((file) => file.readAsStringSync().contains('rootBundle'))
+        .map((file) => file.path);
+    expect(rootBundleUsers, ['lib/main.dart']);
+  });
+
   test('the domain layer imports no Flutter and no other layer', () {
     for (final file in _dartFilesUnder('lib/domain')) {
       final source = file.readAsStringSync();

@@ -1,13 +1,14 @@
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'app/movie_reader_factory.dart';
 import 'application/movie_list_controller.dart';
 import 'application/movie_selection.dart';
 import 'application/playback_controller.dart';
 import 'data/backend_uri.dart';
 import 'data/haptic_jump_scare_alert.dart';
-import 'data/http_movie_reader.dart';
 import 'data/timer_playback_clock.dart';
 import 'domain/jump_scare_alert.dart';
 import 'domain/movie_reader.dart';
@@ -16,11 +17,11 @@ import 'home_page.dart';
 import 'ui/theme/app_theme.dart';
 
 void main() {
-  final movieReader = HttpMovieReader(
-    client: http.Client(),
-    baseUri: BackendUri.parse(
-      const String.fromEnvironment(BackendUri.environmentKey),
-    ),
+  WidgetsFlutterBinding.ensureInitialized();
+  final movieReader = MovieReaderFactory.create(
+    backendUrl: const String.fromEnvironment(BackendUri.environmentKey),
+    bundle: rootBundle,
+    createHttpClient: http.Client.new,
   );
   runApp(MyApp(
     movieReader: movieReader,

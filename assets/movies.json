@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Sample: The Hollow House",
+    "director": "Sample Director",
+    "year": "2024",
+    "jumpScares": [
+      {
+        "time": "0:12:30",
+        "description": "A cat leaps from the cupboard",
+        "type": "minor"
+      },
+      {
+        "time": "0:47:05",
+        "description": "Face at the window — behind the café sign",
+        "type": "major"
+      },
+      {
+        "time": "1:21:40",
+        "description": "The cellar door bursts open",
+        "type": "major"
+      }
+    ]
+  },
+  {
+    "title": "Sample: Whispering Pines",
+    "director": "Sample Director",
+    "year": "2025",
+    "jumpScares": [
+      {
+        "time": "0:33:15",
+        "description": "Branch snaps right behind the camper",
+        "type": "minor"
+      }
+    ]
+  },
+  {
+    "title": "Sample: A Quiet Evening",
+    "year": "2023"
+  }
+]

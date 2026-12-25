@@ -1,12 +1,9 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:http/http.dart' as http;
 
 import '../domain/movie.dart';
 import '../domain/movie_load_failure.dart';
 import '../domain/movie_reader.dart';
-import 'movie_json_decoder.dart';
+import 'movie_payload_decoder.dart';
 
 class HttpMovieReader implements MovieReader {
   HttpMovieReader({
@@ -29,7 +26,9 @@ class HttpMovieReader implements MovieReader {
   Future<List<Movie>> readAll() async {
     final response = await _fetch();
     _ensureSuccess(response);
-    return _decode(response.bodyBytes);
+    // Decodes the raw bytes because `response.body` falls back to latin1 when
+    // the server omits a charset, which garbles non-ASCII titles.
+    return MoviePayloadDecoder.decode(response.bodyBytes);
   }
 
   // Catches Exception only: an Error is a programming bug and must surface.
@@ -44,16 +43,6 @@ class HttpMovieReader implements MovieReader {
   void _ensureSuccess(http.Response response) {
     if (response.statusCode != _successStatus) {
       throw MovieServerFailure(response.statusCode);
-    }
-  }
-
-  // Decodes the raw bytes because `response.body` falls back to latin1 when
-  // the server omits a charset, which garbles non-ASCII titles.
-  List<Movie> _decode(Uint8List bodyBytes) {
-    try {
-      return MovieJsonDecoder.decodeList(utf8.decode(bodyBytes));
-    } on FormatException {
-      throw const MovieDataFailure();
     }
   }
 }
