@@ -27,6 +27,7 @@ class _AppShellState extends State<AppShell> {
           for (final destination in destinations)
             NavigationDestination(
               icon: Icon(destination.icon),
+              selectedIcon: Icon(destination.selectedIcon),
               label: destination.label,
             ),
         ],

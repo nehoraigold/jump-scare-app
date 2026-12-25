@@ -14,7 +14,8 @@ import '../material_app_harness.dart';
 
 AppDestination _tabWithTile(String label) => AppDestination(
   label: label,
-  icon: Icons.circle,
+  icon: Icons.circle_outlined,
+  selectedIcon: Icons.circle,
   builder: (_) =>
       Column(children: [Text('$label screen'), const MovieTile(testMovie)]),
 );
@@ -78,20 +79,21 @@ void main() {
     expect(await tester.binding.handlePopRoute(), isFalse);
   });
 
-  testWidgets('E-6: a failed load survives a tab switch and still retries', (
-    tester,
-  ) async {
-    final app = AppHarness(const []);
-    app.reader.failNext(const MovieNetworkFailure());
-    await app.pump(tester);
+  testWidgets(
+    'AC-25, E-6: a failed load survives a tab switch and still retries',
+    (tester) async {
+      final app = AppHarness(const []);
+      app.reader.failNext(const MovieNetworkFailure());
+      await app.pump(tester);
 
-    await _tapAndSettle(tester, find.text('About'));
-    await _tapAndSettle(tester, find.text('Movies'));
-    expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
+      await _tapAndSettle(tester, find.text('About'));
+      await _tapAndSettle(tester, find.text('Movies'));
+      expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
 
-    app.reader.returnNext(SampleMovies.two);
-    await _tapAndSettle(tester, find.text(MovieLoadErrorView.retryLabel));
+      app.reader.returnNext(SampleMovies.two);
+      await _tapAndSettle(tester, find.text(MovieLoadErrorView.retryLabel));
 
-    expect(find.text(SampleMovies.haunting.title), findsOneWidget);
-  });
+      expect(find.text(SampleMovies.haunting.title), findsOneWidget);
+    },
+  );
 }

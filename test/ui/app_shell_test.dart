@@ -12,6 +12,7 @@ import 'material_app_harness.dart';
 AppDestination _fake(String label, IconData icon) => AppDestination(
   label: label,
   icon: icon,
+  selectedIcon: icon,
   builder: (_) => Text('$label screen'),
 );
 

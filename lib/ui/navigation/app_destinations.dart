@@ -7,12 +7,14 @@ import 'package:material_ui/material_ui.dart';
 final List<AppDestination> appDestinations = [
   AppDestination(
     label: 'Movies',
-    icon: Icons.movie,
+    icon: Icons.movie_outlined,
+    selectedIcon: Icons.movie,
     builder: (_) => const MainScreen(),
   ),
   AppDestination(
     label: 'About',
-    icon: Icons.info,
+    icon: Icons.info_outline,
+    selectedIcon: Icons.info,
     builder: (_) => const AboutScreen(),
   ),
 ];
