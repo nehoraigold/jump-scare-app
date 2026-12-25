@@ -28,8 +28,10 @@ void main() {
     expect(movies.first.year, '1999');
     final scares = movies.first.jumpScares;
     expect(scares.map((scare) => scare.description), ['First', 'Second']);
-    expect(scares.map((scare) => scare.type),
-        [JumpScareType.minor, JumpScareType.major]);
+    expect(scares.map((scare) => scare.type), [
+      JumpScareType.minor,
+      JumpScareType.major,
+    ]);
     expect(scares.last.time, const Duration(hours: 1, minutes: 5, seconds: 30));
   });
 
@@ -58,13 +60,19 @@ void main() {
   });
 
   test('AC-11: decodes non-ASCII titles as UTF-8 without a charset', () async {
-    final bytes = utf8.encode(jsonEncode([
-      {'title': 'Amélie'},
-      {'title': '千と千尋'},
-    ]));
-    final reader = MockBackend.withHandler((_) async => http.Response.bytes(
-        bytes, 200,
-        headers: {'content-type': 'application/json'}));
+    final bytes = utf8.encode(
+      jsonEncode([
+        {'title': 'Amélie'},
+        {'title': '千と千尋'},
+      ]),
+    );
+    final reader = MockBackend.withHandler(
+      (_) async => http.Response.bytes(
+        bytes,
+        200,
+        headers: {'content-type': 'application/json'},
+      ),
+    );
 
     final movies = await reader.readAll();
 
@@ -89,8 +97,11 @@ void main() {
     expect(movies.first.jumpScares, isEmpty);
     final scares = movies.last.jumpScares;
     expect(scares.map((scare) => scare.description), ['', '', '']);
-    expect(scares.map((scare) => scare.type),
-        [JumpScareType.major, JumpScareType.minor, JumpScareType.unknown]);
+    expect(scares.map((scare) => scare.type), [
+      JumpScareType.major,
+      JumpScareType.minor,
+      JumpScareType.unknown,
+    ]);
   });
 
   test('E-2: decodes 1000 movies', () async {

@@ -10,10 +10,11 @@ const _gate = CoverageGate(23);
 LcovSummary _summary(int hit, int found) =>
     LcovSummary(linesFound: found, linesHit: hit);
 
-Iterable<File> _dartFilesUnder(String directory) => Directory(directory)
-    .listSync(recursive: true)
-    .whereType<File>()
-    .where((file) => file.path.endsWith('.dart'));
+Iterable<File> _dartFilesUnder(String directory) =>
+    Directory(directory)
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.dart'));
 
 void main() {
   test('AC-5: coverage exactly at the gate passes', () {

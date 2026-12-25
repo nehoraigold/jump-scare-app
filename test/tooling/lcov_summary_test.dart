@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../tool/coverage/lcov_summary.dart';
 
 String _record(String path, List<int> hits, {String summary = ''}) => [
-      'SF:$path',
-      for (var i = 0; i < hits.length; i++) 'DA:${i + 1},${hits[i]}',
-      if (summary.isNotEmpty) summary,
-      'end_of_record',
-    ].join('\n');
+  'SF:$path',
+  for (var i = 0; i < hits.length; i++) 'DA:${i + 1},${hits[i]}',
+  if (summary.isNotEmpty) summary,
+  'end_of_record',
+].join('\n');
 
 void main() {
   test('AC-1: totals every DA line across files', () {
@@ -57,10 +57,7 @@ void main() {
     ].join('\n');
 
     test('drops only the exact excluded file', () {
-      final summary = LcovSummary.parse(
-        lcov,
-        excluded: ['model/movie.g.dart'],
-      );
+      final summary = LcovSummary.parse(lcov, excluded: ['model/movie.g.dart']);
 
       expect(summary.linesFound, 4);
       expect(summary.linesHit, 1);

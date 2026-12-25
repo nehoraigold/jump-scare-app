@@ -21,10 +21,10 @@ class MovieLoadErrorView extends StatelessWidget {
       'Please try again later.';
 
   String get _message => switch (failure) {
-        MovieNetworkFailure() => _networkMessage,
-        MovieServerFailure(:final statusCode) => _serverMessage(statusCode),
-        MovieDataFailure() => _dataMessage,
-      };
+    MovieNetworkFailure() => _networkMessage,
+    MovieServerFailure(:final statusCode) => _serverMessage(statusCode),
+    MovieDataFailure() => _dataMessage,
+  };
 
   @override
   Widget build(BuildContext context) {

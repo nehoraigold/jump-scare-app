@@ -16,15 +16,19 @@ void main() {
   });
 
   test('parses minor type', () {
-    final scare =
-        JumpScareJsonDecoder.decode({'time': '0:00:01', 'type': 'minor'});
+    final scare = JumpScareJsonDecoder.decode({
+      'time': '0:00:01',
+      'type': 'minor',
+    });
 
     expect(scare.type, JumpScareType.minor);
   });
 
   test('defaults to unknown type and empty description', () {
-    final scare =
-        JumpScareJsonDecoder.decode({'time': '0:00:01', 'type': 'huge'});
+    final scare = JumpScareJsonDecoder.decode({
+      'time': '0:00:01',
+      'type': 'huge',
+    });
 
     expect(scare.type, JumpScareType.unknown);
     expect(scare.description, '');
@@ -32,7 +36,9 @@ void main() {
 
   test('E-4: accepts the zero and late time boundaries', () {
     expect(
-        JumpScareJsonDecoder.decode({'time': '0:00:00'}).time, Duration.zero);
+      JumpScareJsonDecoder.decode({'time': '0:00:00'}).time,
+      Duration.zero,
+    );
     expect(
       JumpScareJsonDecoder.decode({'time': '2:59:59'}).time,
       const Duration(hours: 2, minutes: 59, seconds: 59),
@@ -49,8 +55,11 @@ void main() {
       'not an object',
     ];
     for (final json in malformed) {
-      expect(() => JumpScareJsonDecoder.decode(json), throwsFormatException,
-          reason: '$json');
+      expect(
+        () => JumpScareJsonDecoder.decode(json),
+        throwsFormatException,
+        reason: '$json',
+      );
     }
   });
 }

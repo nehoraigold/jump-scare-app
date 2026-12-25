@@ -9,10 +9,10 @@ import '../fakes/pending_movie_reader.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
 MyApp _app() => MyApp(
-      movieReader: PendingMovieReader(),
-      playbackClock: FakePlaybackClock(),
-      jumpScareAlert: RecordingJumpScareAlert(),
-    );
+  movieReader: PendingMovieReader(),
+  playbackClock: FakePlaybackClock(),
+  jumpScareAlert: RecordingJumpScareAlert(),
+);
 
 void main() {
   testWidgets('AC-7: the app root builds and shows the home screen', (

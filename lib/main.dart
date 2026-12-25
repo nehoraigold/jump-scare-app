@@ -23,11 +23,13 @@ void main() {
     bundle: rootBundle,
     createHttpClient: http.Client.new,
   );
-  runApp(MyApp(
-    movieReader: movieReader,
-    playbackClock: TimerPlaybackClock(),
-    jumpScareAlert: const HapticJumpScareAlert(),
-  ));
+  runApp(
+    MyApp(
+      movieReader: movieReader,
+      playbackClock: TimerPlaybackClock(),
+      jumpScareAlert: const HapticJumpScareAlert(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {

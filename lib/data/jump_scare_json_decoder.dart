@@ -6,16 +6,16 @@ abstract final class JumpScareJsonDecoder {
   static final _timePattern = RegExp(r'^(\d+):(\d+):(\d+)$');
 
   static JumpScare decode(Object? json) => switch (json) {
-        final Map<String, Object?> fields && {'time': final String time} =>
-          JumpScare(
-            time: _parseTime(time),
-            description: JsonField.optionalString(fields, 'description') ?? '',
-            type: _parseType(fields['type']),
-          ),
-        _ => throw const FormatException(
-            'A jump scare must be an object with a string "time"',
-          ),
-      };
+    final Map<String, Object?> fields && {'time': final String time} =>
+      JumpScare(
+        time: _parseTime(time),
+        description: JsonField.optionalString(fields, 'description') ?? '',
+        type: _parseType(fields['type']),
+      ),
+    _ => throw const FormatException(
+      'A jump scare must be an object with a string "time"',
+    ),
+  };
 
   static Duration _parseTime(String time) {
     final match = _timePattern.firstMatch(time);
@@ -30,8 +30,8 @@ abstract final class JumpScareJsonDecoder {
   }
 
   static JumpScareType _parseType(Object? type) => switch (type) {
-        'major' => JumpScareType.major,
-        'minor' => JumpScareType.minor,
-        _ => JumpScareType.unknown,
-      };
+    'major' => JumpScareType.major,
+    'minor' => JumpScareType.minor,
+    _ => JumpScareType.unknown,
+  };
 }

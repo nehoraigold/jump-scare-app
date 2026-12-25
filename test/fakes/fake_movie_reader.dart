@@ -7,8 +7,8 @@ class FakeMovieReader implements MovieReader {
   FakeMovieReader.returning(List<Movie> movies) : _movies = movies;
 
   FakeMovieReader.failing(MovieLoadFailure failure)
-      : _movies = const [],
-        _failure = failure;
+    : _movies = const [],
+      _failure = failure;
 
   List<Movie> _movies;
   MovieLoadFailure? _failure;

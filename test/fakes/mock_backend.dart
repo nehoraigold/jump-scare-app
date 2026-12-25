@@ -12,12 +12,11 @@ abstract final class MockBackend {
   static HttpMovieReader withHandler(
     MockClientHandler handler, {
     Duration timeout = const Duration(seconds: 10),
-  }) =>
-      HttpMovieReader(
-        client: MockClient(handler),
-        baseUri: baseUri,
-        timeout: timeout,
-      );
+  }) => HttpMovieReader(
+    client: MockClient(handler),
+    baseUri: baseUri,
+    timeout: timeout,
+  );
 
   static HttpMovieReader respondingBytes(List<int> bytes, {int status = 200}) =>
       withHandler((_) async => http.Response.bytes(bytes, status));

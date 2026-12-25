@@ -4,8 +4,9 @@ import 'fakes/sample_movies.dart';
 import 'ui/app_harness.dart';
 
 void main() {
-  testWidgets('AC-2: MyApp renders the movie list from the injected reader',
-      (tester) async {
+  testWidgets('AC-2: MyApp renders the movie list from the injected reader', (
+    tester,
+  ) async {
     final app = AppHarness(SampleMovies.two);
 
     await app.pump(tester);

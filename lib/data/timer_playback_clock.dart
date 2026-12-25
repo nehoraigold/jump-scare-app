@@ -9,9 +9,8 @@ const _defaultTickInterval = Duration(milliseconds: 250);
 class TimerPlaybackClock implements PlaybackClock {
   TimerPlaybackClock({
     Stopwatch? stopwatch,
-    Duration tickInterval = _defaultTickInterval,
-  })  : _stopwatch = stopwatch ?? Stopwatch(),
-        _tickInterval = tickInterval;
+    this._tickInterval = _defaultTickInterval,
+  }) : _stopwatch = stopwatch ?? Stopwatch();
 
   final Stopwatch _stopwatch;
   final Duration _tickInterval;

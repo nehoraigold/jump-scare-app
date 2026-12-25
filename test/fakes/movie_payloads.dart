@@ -22,13 +22,13 @@ abstract final class MoviePayloads {
   static List<int> encode(Object? json) => utf8.encode(jsonEncode(json));
 
   static List<int> _scareWithTime(String time) => encode([
-        {
-          'title': 'Bad time',
-          'jumpScares': [
-            {'time': time},
-          ],
-        },
-      ]);
+    {
+      'title': 'Bad time',
+      'jumpScares': [
+        {'time': time},
+      ],
+    },
+  ]);
 
   /// Each value must decode to a data failure.
   static final malformed = <String, List<int>>{

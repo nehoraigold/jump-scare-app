@@ -49,18 +49,20 @@ import '../../tool/coverage/coverage_import_drift.dart';
 const _thisFile = 'test/tooling/coverage_imports_test.dart';
 final _packageImport = RegExp(r"^import 'package:jump_scare_app/(.+)';$");
 
-Set<String> _libFiles() => Directory('lib')
-    .listSync(recursive: true)
-    .whereType<File>()
-    .where((file) => file.path.endsWith('.dart'))
-    .map((file) => file.path.replaceAll(r'\', '/').substring('lib/'.length))
-    .toSet();
+Set<String> _libFiles() =>
+    Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.dart'))
+        .map((file) => file.path.replaceAll(r'\', '/').substring('lib/'.length))
+        .toSet();
 
-Set<String> _importedFiles() => File(_thisFile)
-    .readAsLinesSync()
-    .map((line) => _packageImport.firstMatch(line.trim())?.group(1))
-    .whereType<String>()
-    .toSet();
+Set<String> _importedFiles() =>
+    File(_thisFile)
+        .readAsLinesSync()
+        .map((line) => _packageImport.firstMatch(line.trim())?.group(1))
+        .whereType<String>()
+        .toSet();
 
 void main() {
   test('AC-7: this file imports every measured file in lib/', () {

@@ -14,17 +14,19 @@ String _read(String path) => File(path).readAsStringSync();
 
 String _readme() => _read('README.md');
 
-Iterable<String> _linkTargets(String markdown) => RegExp(r'\]\(([^)]+)\)')
-    .allMatches(markdown)
-    .map((match) => match.group(1)!);
+Iterable<String> _linkTargets(String markdown) =>
+    RegExp(r'\]\(([^)]+)\)')
+        .allMatches(markdown)
+        .map((match) => match.group(1)!);
 
 Iterable<String> _commandLines(String markdown) => markdown
     .split('\n')
     .where((line) => line.startsWith('flutter ') || line.startsWith('dart '));
 
-String _pinnedVersion() => RegExp(r'flutter-version:\s*(\S+)')
-    .firstMatch(_read('.github/actions/setup-flutter/action.yml'))!
-    .group(1)!;
+String _pinnedVersion() =>
+    RegExp(r'flutter-version:\s*(\S+)')
+        .firstMatch(_read('.github/actions/setup-flutter/action.yml'))!
+        .group(1)!;
 
 void main() {
   test('AC-1: the Flutter template text is gone', () {
@@ -35,15 +37,20 @@ void main() {
     expect(readme, isNot(contains('docs.flutter.dev')));
   });
 
-  test('AC-3: every command line matches CLAUDE.md character for character',
-      () {
-    final claudeLines = _read('CLAUDE.md').split('\n').toSet();
-    final commands = _commandLines(_readme()).toList();
+  test(
+    'AC-3: every command line matches CLAUDE.md character for character',
+    () {
+      final claudeLines = _read('CLAUDE.md').split('\n').toSet();
+      final commands = _commandLines(_readme()).toList();
 
-    expect(commands, contains(startsWith('flutter pub get')));
-    expect(commands, contains(contains('--dart-define=BACKEND_URL=https://')));
-    expect(commands.where((line) => !claudeLines.contains(line)), isEmpty);
-  });
+      expect(commands, contains(startsWith('flutter pub get')));
+      expect(
+        commands,
+        contains(contains('--dart-define=BACKEND_URL=https://')),
+      );
+      expect(commands.where((line) => !claudeLines.contains(line)), isEmpty);
+    },
+  );
 
   test('AC-4: names the pin file, not the pinned version', () {
     final readme = _readme();

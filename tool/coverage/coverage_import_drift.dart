@@ -13,13 +13,13 @@ class CoverageImportDrift {
   final List<String> excluded;
 
   List<String> get problems => [
-        for (final path in _sorted(_measured.difference(importedFiles)))
-          "add import 'package:jump_scare_app/$path'; to the coverage test",
-        for (final path in _sorted(importedFiles.difference(_measured)))
-          "remove import 'package:jump_scare_app/$path'; from the coverage test",
-        for (final entry in _sorted(excluded.toSet().difference(libFiles)))
-          "remove '$entry' from excludedFromCoverage: no such file in lib/",
-      ];
+    for (final path in _sorted(_measured.difference(importedFiles)))
+      "add import 'package:jump_scare_app/$path'; to the coverage test",
+    for (final path in _sorted(importedFiles.difference(_measured)))
+      "remove import 'package:jump_scare_app/$path'; from the coverage test",
+    for (final entry in _sorted(excluded.toSet().difference(libFiles)))
+      "remove '$entry' from excludedFromCoverage: no such file in lib/",
+  ];
 
   Set<String> get _measured => libFiles.difference(excluded.toSet());
 

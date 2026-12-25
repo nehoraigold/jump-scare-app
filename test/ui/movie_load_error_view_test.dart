@@ -13,19 +13,25 @@ const _failures = <MovieLoadFailure>[
 ];
 
 String _shownMessage(WidgetTester tester) => tester
-    .widget<Text>(find
-        .descendant(
-            of: find.byType(MovieLoadErrorView), matching: find.byType(Text))
-        .first)
+    .widget<Text>(
+      find
+          .descendant(
+            of: find.byType(MovieLoadErrorView),
+            matching: find.byType(Text),
+          )
+          .first,
+    )
     .data!;
 
 void main() {
-  testWidgets('AC-29: each failure shows its own plain-language message',
-      (tester) async {
+  testWidgets('AC-29: each failure shows its own plain-language message', (
+    tester,
+  ) async {
     final messages = <String>[];
     for (final failure in _failures) {
-      await tester
-          .pumpWidget(MainScreenHarness(FakeMovieReader.failing(failure)));
+      await tester.pumpWidget(
+        MainScreenHarness(FakeMovieReader.failing(failure)),
+      );
       await tester.pump();
       messages.add(_shownMessage(tester));
 
@@ -34,27 +40,36 @@ void main() {
     }
 
     expect(messages.toSet(), hasLength(_failures.length));
-    expect(messages.where((message) => message.contains('error 503')),
-        hasLength(1));
     expect(
-        messages.where((message) => message.contains('error ')), hasLength(1));
+      messages.where((message) => message.contains('error 503')),
+      hasLength(1),
+    );
+    expect(
+      messages.where((message) => message.contains('error ')),
+      hasLength(1),
+    );
     for (final message in messages) {
       expect(message, isNot(contains('Instance of')));
       expect(message, isNot(contains('Failure')));
     }
   });
 
-  testWidgets('AC-32: fits at text scale 2.0 and exposes its message',
-      (tester) async {
+  testWidgets('AC-32: fits at text scale 2.0 and exposes its message', (
+    tester,
+  ) async {
     final semantics = tester.ensureSemantics();
     for (final failure in _failures) {
-      await tester.pumpWidget(MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(
-              size: Size(320, 480), textScaler: TextScaler.linear(2.0)),
-          child: Scaffold(body: MovieLoadErrorView(failure, onRetry: () {})),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(320, 480),
+              textScaler: TextScaler.linear(2.0),
+            ),
+            child: Scaffold(body: MovieLoadErrorView(failure, onRetry: () {})),
+          ),
         ),
-      ));
+      );
 
       expect(tester.takeException(), isNull);
       final message = _shownMessage(tester);
