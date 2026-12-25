@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/application/playback_status.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/ui/components/movie_card.dart';
 import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
@@ -86,7 +87,10 @@ void main() {
     testWidgets('AC-9: ScareCountdownHero', (tester) async {
       await _expectRendersCleanly(
         tester,
-        const ScareCountdownHero(countdown: null),
+        const ScareCountdownHero(
+          status: PlaybackStatus.playing,
+          countdown: null,
+        ),
         find.text(ScareCountdownHero.noMoreLabel.toUpperCase()),
       );
     });

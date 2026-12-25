@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:jump_scare_app/application/playback_status.dart';
 import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/domain/jump_scare_alert.dart';
 import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movie_end.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
 import 'package:jump_scare_app/domain/playback_range.dart';
 import 'package:jump_scare_app/domain/scare_countdown.dart';
@@ -13,9 +15,7 @@ import 'package:jump_scare_app/domain/scare_countdown.dart';
 /// Lets a jump scare at 0:00:00 fire on the very first tick.
 const _beforeStart = Duration(microseconds: -1);
 
-/// Runs playback of the selected movie and alerts at each jump scare.
-///
-/// Owns the [PlaybackClock] it receives and disposes it.
+/// Plays the selected movie, alerts at each scare, and owns its clock.
 class PlaybackController extends ChangeNotifier {
   PlaybackController({
     required this._selection,
@@ -34,15 +34,22 @@ class PlaybackController extends ChangeNotifier {
 
   Movie? _movie;
   JumpScareSchedule _schedule = JumpScareSchedule.empty;
-  PlaybackRange _range = PlaybackRange.empty;
+  MovieEnd _end = MovieEnd.unknown;
   Duration _checkedUntil = _beforeStart;
   bool _hasStarted = false;
+  bool _isFinished = false;
 
   Duration get elapsed => Duration(seconds: _clock.elapsed.inSeconds);
 
   bool get isPlaying => _clock.isRunning;
 
   bool get hasStarted => _hasStarted;
+
+  PlaybackStatus get status {
+    if (_isFinished) return PlaybackStatus.finished;
+    if (!_hasStarted) return PlaybackStatus.notStarted;
+    return isPlaying ? PlaybackStatus.playing : PlaybackStatus.paused;
+  }
 
   JumpScare? get nextJumpScare => _schedule.nextAfter(_checkedUntil);
 
@@ -57,7 +64,7 @@ class PlaybackController extends ChangeNotifier {
   double get progress => _schedule.progressAt(elapsed);
 
   void start() {
-    if (_movie == null || _clock.isRunning) return;
+    if (_movie == null || _clock.isRunning || _isFinished) return;
     _clock.start();
     _hasStarted = true;
     notifyListeners();
@@ -71,10 +78,21 @@ class PlaybackController extends ChangeNotifier {
 
   void toggle() => isPlaying ? pause() : start();
 
-  // Whole seconds, so a button's state matches the time on screen.
-  bool get canMoveBack => _hasStarted && _range.canMoveBack(elapsed);
+  /// Starts a finished movie over, back to [PlaybackStatus.notStarted].
+  void dismissFinished() {
+    if (!_isFinished) return;
+    _resetSession();
+    notifyListeners();
+  }
 
-  bool get canMoveForward => _hasStarted && _range.canMoveForward(elapsed);
+  // Whole seconds, so a button's state matches the time on screen.
+  bool get canMoveBack => _canAdjust && _range.canMoveBack(elapsed);
+
+  bool get canMoveForward => _canAdjust && _range.canMoveForward(elapsed);
+
+  bool get _canAdjust => _hasStarted && !_isFinished;
+
+  PlaybackRange get _range => PlaybackRange(end: _schedule.end);
 
   /// Moves playback by [offset], clamped to the movie, keeping [isPlaying].
   /// Scares at or before the new position never alert; scares after it alert
@@ -94,21 +112,32 @@ class PlaybackController extends ChangeNotifier {
     final movie = _selection.value;
     if (movie == null || identical(movie, _movie)) return;
     _movie = movie;
-    _clock.reset();
     _schedule = JumpScareSchedule(movie.jumpScares);
-    _range = PlaybackRange(end: _schedule.end);
-    _checkedUntil = _beforeStart;
-    _hasStarted = false;
+    _end = MovieEnd(movie);
+    _resetSession();
     notifyListeners();
   }
 
+  void _resetSession() {
+    _clock.reset();
+    _checkedUntil = _beforeStart;
+    _hasStarted = false;
+    _isFinished = false;
+  }
+
+  // Alerts come before finishing, so a scare at the very end still warns.
   void _onTick(Duration _) {
+    if (_isFinished) return;
     final now = _clock.elapsed;
     final due = _schedule.dueBetween(after: _checkedUntil, upTo: now);
     final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
     _checkedUntil = now;
     if (due.isNotEmpty) _alert.warn(due.last);
-    if (due.isNotEmpty || secondChanged) notifyListeners();
+    if (_end.hasPassed(now)) {
+      _clock.pause();
+      _isFinished = true;
+    }
+    if (due.isNotEmpty || secondChanged || _isFinished) notifyListeners();
   }
 
   @override

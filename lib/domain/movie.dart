@@ -6,10 +6,14 @@ class Movie {
     required this.jumpScares,
     this.director,
     this.year,
+    this.runtime,
   });
 
   final String title;
   final String? director;
   final String? year;
   final List<JumpScare> jumpScares;
+
+  /// Null when the movie data has no runtime.
+  final Duration? runtime;
 }

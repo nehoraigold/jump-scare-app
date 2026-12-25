@@ -44,6 +44,22 @@ void main() {
     },
   );
 
+  test(
+    '#106 AC-25: the sample covers movies with and without a runtime',
+    () async {
+      final runtimes = {
+        for (final movie in await readShippedMovies())
+          movie.title: movie.runtime,
+      };
+
+      expect(runtimes, {
+        'Sample: The Hollow House': const Duration(hours: 1, minutes: 35),
+        'Sample: Whispering Pines': const Duration(hours: 1, minutes: 28),
+        'Sample: A Quiet Evening': null,
+      });
+    },
+  );
+
   test('AC-14: pubspec.yaml declares the asset under flutter: assets:', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final declaration = RegExp(

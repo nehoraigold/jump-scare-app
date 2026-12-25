@@ -8,7 +8,13 @@ import '../watch_movie.dart';
 import 'golden_test_case.dart';
 
 /// The second scare is past a third of the way, so the bar shows clearly.
-final _movie = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
+final _movie = movieWithScaresAt('The Haunting', [
+  seconds(5),
+  seconds(65),
+], runtime: _runtime);
+
+/// Past the last scare, so the finished state shows a full bar.
+final _runtime = seconds(90);
 
 final _screen = find.byType(MovieScreen);
 
@@ -39,7 +45,7 @@ void main() {
   );
 
   testGolden(
-    'AC-7, E-3: paused, the control shows a play icon',
+    '#106 AC-9: paused, the label says Paused and the control shows play',
     goldenFile: 'goldens/movie_screen_paused.png',
     subject: _screen,
     pumpState: (tester) async {
@@ -47,5 +53,12 @@ void main() {
       await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
       await tester.pumpAndSettle();
     },
+  );
+
+  testGolden(
+    '#106 AC-9: finished, a check and Back to movies',
+    goldenFile: 'goldens/movie_screen_finished.png',
+    subject: _screen,
+    pumpState: (tester) => _playTo(tester, _runtime),
   );
 }

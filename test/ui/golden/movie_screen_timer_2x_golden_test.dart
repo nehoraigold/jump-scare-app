@@ -7,8 +7,14 @@ import '../app_harness.dart';
 import '../watch_movie.dart';
 import 'golden_test_case.dart';
 
-/// Ends at its last scare, 1:05, like the 1x timer goldens.
-final _movie = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
+/// Its last scare is at 1:05 and its runtime is 1:30, like the 1x timer
+/// goldens.
+final _movie = movieWithScaresAt('The Haunting', [
+  seconds(5),
+  seconds(65),
+], runtime: _runtime);
+
+final _runtime = seconds(90);
 
 final _screen = find.byType(MovieScreen);
 
@@ -33,7 +39,7 @@ void main() {
   );
 
   testGolden(
-    'AC-18: paused at 2x text',
+    'AC-18, #106 AC-9: paused at 2x text',
     goldenFile: 'goldens/movie_screen_paused_2x_text.png',
     subject: _screen,
     pumpState: (tester) async {
@@ -55,5 +61,12 @@ void main() {
     goldenFile: 'goldens/movie_screen_adjust_at_end_2x_text.png',
     subject: _screen,
     pumpState: (tester) => _playTo(tester, seconds(65)),
+  );
+
+  testGolden(
+    '#106 AC-9: finished at 2x text, Back to movies is pinned',
+    goldenFile: 'goldens/movie_screen_finished_2x_text.png',
+    subject: _screen,
+    pumpState: (tester) => _playTo(tester, _runtime),
   );
 }

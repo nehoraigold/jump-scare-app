@@ -1,5 +1,7 @@
 import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/application/playback_status.dart';
 import 'package:jump_scare_app/ui/components/playback_progress.dart';
+import 'package:jump_scare_app/ui/components/primary_action_button.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen/movie_timer_controls.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen/movie_title_row.dart';
@@ -7,13 +9,15 @@ import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// `MovieScreen` once the timer has started. The controls are pinned to the
-/// bottom, in thumb reach at any text size; only the content above scrolls.
+/// `MovieScreen` once the timer has started. The bottom block is pinned, in
+/// thumb reach at any text size; only the content above scrolls.
 class MovieTimerLayout extends StatelessWidget {
   const MovieTimerLayout(this.title, this.playback, {super.key});
 
   final String title;
   final PlaybackController playback;
+
+  static const backToMoviesLabel = 'Back to movies';
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -22,7 +26,7 @@ class MovieTimerLayout extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(child: _topBlock()),
-        MovieTimerControls(playback),
+        _bottomBlock(context),
       ],
     ),
   );
@@ -41,7 +45,7 @@ class MovieTimerLayout extends StatelessWidget {
   // spaceBetween over an empty last child keeps the timer centered between
   // the title and the controls, where it sat before they were pinned; the
   // symmetric padding adds the md gap above the controls without moving it.
-  // At large text the top gap goes, so the block fits a phone (#131).
+  // At large text the top gap goes, so the block fits a phone.
   Widget _topContent(bool isLargeText) => Column(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -64,9 +68,30 @@ class MovieTimerLayout extends StatelessWidget {
   Widget _timer() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      ScareCountdownHero(countdown: playback.countdown),
+      ScareCountdownHero(
+        status: playback.status,
+        countdown: playback.countdown,
+      ),
       const SizedBox(height: AppSpacing.xl),
       PlaybackProgress(progress: playback.progress, elapsed: playback.elapsed),
     ],
   );
+
+  /// "Back to movies" once the movie is over, otherwise the adjust row and
+  /// the play/pause control.
+  Widget _bottomBlock(BuildContext context) {
+    if (playback.status == PlaybackStatus.finished) {
+      return PrimaryActionButton(
+        label: backToMoviesLabel,
+        onPressed: () => _backToMovies(context),
+      );
+    }
+    return MovieTimerControls(playback);
+  }
+
+  // Once this route has popped, a second tap in the same frame would
+  // otherwise pop the app shell too.
+  static void _backToMovies(BuildContext context) {
+    if (ModalRoute.isCurrentOf(context) ?? false) Navigator.of(context).pop();
+  }
 }

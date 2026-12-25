@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/application/playback_status.dart';
 import 'package:jump_scare_app/domain/scare_countdown.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/theme/app_motion.dart';
@@ -16,7 +17,10 @@ ScareCountdown _left(int value) =>
     ScareCountdown.until(seconds(value), elapsed: Duration.zero);
 
 Future<void> _pumpHero(WidgetTester tester, ScareCountdown? countdown) =>
-    pumpComponent(tester, ScareCountdownHero(countdown: countdown));
+    pumpComponent(
+      tester,
+      ScareCountdownHero(status: PlaybackStatus.playing, countdown: countdown),
+    );
 
 Color? _colorOf(WidgetTester tester, String text) =>
     DefaultTextStyle.of(tester.element(find.text(text))).style.color;
