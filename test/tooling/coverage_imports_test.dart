@@ -38,6 +38,7 @@ import 'package:jump_scare_app/domain/movie_reader.dart';
 import 'package:jump_scare_app/domain/movies_matching_title.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
 import 'package:jump_scare_app/domain/playback_range.dart';
+import 'package:jump_scare_app/domain/progress_span.dart';
 import 'package:jump_scare_app/domain/scare_countdown.dart';
 import 'package:jump_scare_app/main.dart';
 import 'package:jump_scare_app/ui/app_name.dart';

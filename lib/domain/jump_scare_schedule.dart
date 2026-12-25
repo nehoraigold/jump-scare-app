@@ -31,16 +31,9 @@ final class JumpScareSchedule {
     return null;
   }
 
-  /// The last jump scare's time, or zero when there are none. The progress
-  /// bar and adjusting time stop here; `MovieEnd` decides when a movie is over.
+  /// The last jump scare's time, or zero when there are none. Adjusting time
+  /// stops here; `MovieEnd` decides when a movie is over, and `ProgressSpan`
+  /// where the progress bar ends.
   Duration get end =>
       _jumpScares.isEmpty ? Duration.zero : _jumpScares.last.time;
-
-  /// How far [elapsed] is from 0 to [end], clamped to 0..1.
-  /// 1.0 when the schedule is empty or the last scare is at zero.
-  double progressAt(Duration elapsed) {
-    final endMicroseconds = end.inMicroseconds;
-    if (endMicroseconds <= 0) return 1;
-    return (elapsed.inMicroseconds / endMicroseconds).clamp(0, 1).toDouble();
-  }
 }
