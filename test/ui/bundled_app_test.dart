@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/app/jump_scare_app.dart';
 import 'package:jump_scare_app/data/bundled_movie_reader.dart';
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
 import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 
 import '../fakes/fake_asset_bundle.dart';
@@ -20,8 +22,9 @@ JumpScareApp _app(MovieReader movieReader) => JumpScareApp(
 void main() {
   const key = BundledMovieReader.defaultAssetKey;
   const titles = ['The Haunting', 'Quiet Film'];
-  const dataFailureMessage =
-      "We couldn't read the movie list. Please try again later.";
+  final dataFailureMessage = MovieLoadFailureMessage.of(
+    const MovieDataFailure(),
+  ).title;
 
   Future<void> pumpBundledApp(WidgetTester tester, FakeAssetBundle bundle) =>
       tester.pumpWidget(_app(BundledMovieReader(bundle: bundle)));

@@ -1,0 +1,114 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
+import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/ui/components/primary_action_button.dart';
+import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../fakes/fake_movie_reader.dart';
+import '../fakes/pending_movie_reader.dart';
+import '../fakes/sample_movies.dart';
+import '../fakes/sequenced_movie_reader.dart';
+import 'main_screen_harness.dart';
+
+final _retry = find.text(MovieLoadErrorView.retryLabel);
+
+Future<void> _pumpFailed(WidgetTester tester, MovieLoadFailure failure) async {
+  await tester.pumpWidget(MainScreenHarness(FakeMovieReader.failing(failure)));
+  await tester.pump();
+}
+
+void _expectErrorFor(WidgetTester tester, MovieLoadFailure failure) {
+  final message = MovieLoadFailureMessage.of(failure);
+  expect(find.text(message.title), findsOneWidget);
+  expect(find.text(message.detail), findsOneWidget);
+  final icon = tester.widget<Icon>(find.byIcon(message.icon));
+  final colors = Theme.of(tester.element(find.byIcon(message.icon)));
+  expect(icon.color, colors.colorScheme.error);
+  expect(
+    find.widgetWithText(PrimaryActionButton, MovieLoadErrorView.retryLabel),
+    findsOneWidget,
+  );
+}
+
+void main() {
+  const failures = <String, MovieLoadFailure>{
+    'AC-1: a network failure': MovieNetworkFailure(),
+    'AC-2: a server failure': MovieServerFailure(503),
+    'AC-3: a data failure': MovieDataFailure(),
+  };
+  for (final MapEntry(key: name, value: failure) in failures.entries) {
+    testWidgets('$name shows its icon, two lines and Try again', (
+      tester,
+    ) async {
+      await _pumpFailed(tester, failure);
+
+      _expectErrorFor(tester, failure);
+    });
+  }
+
+  testWidgets('AC-2: the server detail names the status code', (tester) async {
+    await _pumpFailed(tester, const MovieServerFailure(503));
+
+    expect(find.textContaining('503'), findsOneWidget);
+  });
+
+  testWidgets('AC-5: Try again loads once, shows loading, then the list', (
+    tester,
+  ) async {
+    final pending = PendingMovieReader();
+    final reader = SequencedMovieReader([
+      FakeMovieReader.failing(const MovieNetworkFailure()),
+      pending,
+    ]);
+    await tester.pumpWidget(MainScreenHarness(reader));
+    await tester.pump();
+
+    await tester.tap(_retry);
+    await tester.pump();
+
+    expect(reader.callCount, 2);
+    expect(find.byType(MovieListLoadingView), findsOneWidget);
+    pending.complete(SampleMovies.two);
+    await tester.pump();
+    expect(find.text(SampleMovies.haunting.title), findsOneWidget);
+  });
+
+  testWidgets('AC-6: a second, different failure replaces the first copy', (
+    tester,
+  ) async {
+    final reader = FakeMovieReader.failing(const MovieNetworkFailure());
+    await tester.pumpWidget(MainScreenHarness(reader));
+    await tester.pump();
+
+    reader.failNext(const MovieServerFailure(503));
+    await tester.tap(_retry);
+    await tester.pump();
+
+    _expectErrorFor(tester, const MovieServerFailure(503));
+    final stale = MovieLoadFailureMessage.of(const MovieNetworkFailure());
+    expect(find.text(stale.title), findsNothing);
+    expect(find.text(stale.detail), findsNothing);
+  });
+
+  testWidgets('AC-24: rapid taps on Try again start one load', (tester) async {
+    final reader = SequencedMovieReader([
+      FakeMovieReader.failing(const MovieNetworkFailure()),
+      PendingMovieReader(),
+    ]);
+    await tester.pumpWidget(MainScreenHarness(reader));
+    await tester.pump();
+
+    final retrySpot = tester.getCenter(_retry);
+    await tester.tap(_retry);
+    await tester.tap(_retry);
+    await tester.pump();
+    await tester.tapAt(retrySpot);
+    await tester.pump();
+
+    expect(reader.callCount, 2);
+    expect(_retry, findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+}

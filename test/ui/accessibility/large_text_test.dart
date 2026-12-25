@@ -121,6 +121,6 @@ void main() {
     await tester.pump();
 
     expect(tester.takeException(), isNull);
-    expect(find.textContaining('error 503'), findsOneWidget);
+    expect(find.textContaining('503'), findsOneWidget);
   });
 }
