@@ -1,4 +1,5 @@
 import 'package:jump_scare_app/ui/theme/app_color_scheme.dart';
+import 'package:jump_scare_app/ui/theme/app_navigation_bar_theme.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,5 +9,9 @@ abstract final class AppTheme {
     useMaterial3: true,
     colorScheme: AppColorScheme.dark,
     textTheme: AppTypography.textTheme,
+    navigationBarTheme: AppNavigationBarTheme.of(
+      AppColorScheme.dark,
+      AppTypography.textTheme,
+    ),
   );
 }
