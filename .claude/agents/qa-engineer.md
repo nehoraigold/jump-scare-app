@@ -26,7 +26,7 @@ If your cases assume other issues are merged first, make sure the issue body has
 4. Check that a bug fix includes a regression test.
 5. Run `flutter test` locally to confirm the results.
 
-Post one review comment, with each item marked **blocking**, **follow-up** or **nit** as defined under "Review items" in `docs/WORKFLOW.md` (file or link an issue for every follow-up first), and label the PR as described in `docs/WORKFLOW.md` (`qa-approved` or `changes-requested`).
+Post one review comment, with each item marked **blocking**, **follow-up** or **nit** as defined under "Review items" in `docs/WORKFLOW.md`. Put the commit you reviewed in the header, and on a re-review follow "Re-reviews" there (file or link an issue for every follow-up first), and label the PR as described in `docs/WORKFLOW.md` (`qa-approved` or `changes-requested`).
 
 ## Nightly run (on `main`)
 

@@ -75,12 +75,20 @@ Each reviewer posts **one** comment. The header is `**[Role] Approved**` or `**[
 
 Every item in a review starts with one of three kinds:
 - **blocking:** must be fixed in this PR. Any blocking item means `changes-requested`.
-- **follow-up:** worth doing, but not in this PR. **Before posting the review,** the reviewer files a `tech-debt` issue (with a priority and its first stage label) or comments on an existing issue, and links it in the item. Deferring something without a link isn't allowed, because nobody would ever find it again.
-- **nit:** optional polish. The developer may ignore it, and nobody tracks it.
+- **follow-up:** worth doing, but not in this PR. **Before posting the review,** the reviewer files an issue with its type label (`tech-debt`, `bug`, `enhancement` or `ux`) plus `needs-triage`, so the PM sets the priority and routes it, or comments on an existing issue, and links it in the item. Deferring something without a link isn't allowed, because nobody would ever find it again. Review follow-ups don't count toward the architect's weekly cap.
+- **nit:** optional polish. The author may ignore it, and nobody tracks it.
 
-**A stale PR description is always blocking.** Decisions are recorded in the PR (see `docs/ARCHITECTURE.md`), so the description must match what will actually merge: decisions, numbers, and departures from the plan.
+**A stale PR description is always blocking.** Decisions are recorded in the PR (see "Record decisions where they're made" in `.claude/agents/architect.md`), so the description must match what will actually merge: decisions, numbers, and departures from the plan.
 
-`changes-requested` sends the PR back to the developer. The developer fixes every blocking item, applies the nits that are small and in scope, brings the PR description up to date, pushes, replies to the review comment listing what changed, and removes `changes-requested`.
+### Re-reviews
+
+Every push clears the approvals, so each reviewer looks again. To keep a PR from looping on new findings:
+- **Every review records the commit it reviewed** in its header, for example `**[Architect] Approved** (reviewed at abc1234)`.
+- **A re-review checks two things only:** whether the reviewer's own earlier blocking items were fixed, and the diff since the commit it last reviewed (`git diff <sha>..HEAD`).
+- **New blocking items are allowed only** for problems that the new commits introduced, or for a real bug or security issue. Anything else found in unchanged code becomes a follow-up or a nit.
+- A reviewer whose earlier review approved, and whose area the new commits didn't touch, approves again.
+
+`changes-requested` sends the PR back to its author: the developer, or the platform engineer for PRs labeled `platform`. The author fixes every blocking item, applies the nits that are small and in scope, brings the PR description up to date, pushes, replies to the review comment listing what changed, and removes `changes-requested`.
 
 **A PR is ready for the human when** CI is green and it has every approval label that applies. Only the human merges.
 

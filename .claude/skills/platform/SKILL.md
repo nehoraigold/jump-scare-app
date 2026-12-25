@@ -60,7 +60,7 @@ git -C "$dir" merge --no-edit origin/main
 ## 4. Make the change
 
 - **Issue:** read the issue body, the tech plan, the test plan and every comment. Apply the developer's patch if there is one (`git apply`). If it doesn't apply cleanly because the files changed after the merge, make the same edits by hand against the current files. Otherwise implement the platform part of the tech plan. Change only what the plan needs.
-- **PR feedback:** fix every blocking item in the latest `Changes requested` comments. Reply to each comment with what changed, then remove `changes-requested`.
+- **PR feedback:** fix every **blocking** item in the latest `Changes requested` comments, apply **nits** that are small and in scope, leave **follow-ups** (they're tracked in issues), and update the PR description to match what will merge (see "Review items" in `docs/WORKFLOW.md`). Reply to each comment with what changed, then remove `changes-requested`.
 
 Verify as described in your role file, including that every check or test named in the issue's test plan still holds after the merge. Then commit with an imperative message that references the issue (for example `Pin Flutter in CI via shared setup action (#13)`).
 
@@ -88,7 +88,7 @@ gh pr list --head "<branch>" --state open --json number   # reuse an existing PR
 gh pr create --head "<branch>" --base main --label platform --title "<title>" --body-file <tmp-file>
 ```
 
-- The PR body includes `Closes #N`, a summary, and a **Guardrails** line: either "unchanged" or each guardrail change the owner confirmed.
+- Keep the PR body current on every push: it's the record of what was decided. It includes `Closes #N`, a summary, and a **Guardrails** line: either "unchanged" or each guardrail change the owner confirmed.
 - If the PR changes `.github/workflows/agent*.yml` or `.github/workflows/claude*.yml`, add a line to the body: **"Agent reviewers can't run on this PR: `claude-code-action` skips PRs that change the workflows its job runs until they're on `main`. Please review it yourself."** Their checks will show green without a review. Changes to other workflows, such as `ci.yml`, get normal agent reviews.
 - **Don't** add `no-agent-review`: QA and the architect review platform PRs. The `platform` label lets them do that and keeps the developer off the PR.
 - On the issue, remove `needs-platform`, leave `in-progress` until the PR merges, and comment `**[Platform] Applied**` with the PR link.
