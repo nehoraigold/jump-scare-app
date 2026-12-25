@@ -8,6 +8,7 @@ import 'package:jump_scare_app/ui/components/playback_progress.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/components/scare_summary.dart';
+import 'package:jump_scare_app/ui/components/section_heading.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,7 +41,7 @@ class MovieScreen extends StatelessWidget {
     final blocks = <Widget>[
       _TitleRow(movie.title),
       ..._idleBlocks(context, playback),
-      if (jumpScares.isNotEmpty) const _SectionHeading(jumpScaresHeading),
+      if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
     ];
     return Padding(
@@ -128,23 +129,5 @@ class _TitleRow extends StatelessWidget {
         ),
       ),
     ],
-  );
-}
-
-/// Upper case only on screen, so screen readers say the words instead of
-/// spelling them out.
-class _SectionHeading extends StatelessWidget {
-  const _SectionHeading(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Text(
-      text.toUpperCase(),
-      semanticsLabel: text,
-      style: AppTypography.label(Theme.of(context)),
-    ),
   );
 }

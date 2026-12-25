@@ -79,6 +79,13 @@ void main() {
     }
   });
 
+  test('AC-4 (#115): CapsText is the one home of upper-casing text', () {
+    final upperCasers = _dartFilesUnder('lib')
+        .where((file) => file.readAsStringSync().contains('toUpperCase('))
+        .map((file) => file.path.replaceAll(r'\', '/'));
+    expect(upperCasers, ['lib/ui/components/caps_text.dart']);
+  });
+
   test('AC-25: only the composition root knows where movies come from', () {
     const sourceAgnostic = ['lib/domain', 'lib/application', 'lib/ui'];
     const sourceDetails = [

@@ -1,4 +1,5 @@
 import 'package:jump_scare_app/domain/scare_countdown.dart';
+import 'package:jump_scare_app/ui/components/caps_text.dart';
 import 'package:jump_scare_app/ui/formatting/describe_duration.dart';
 import 'package:jump_scare_app/ui/formatting/format_duration.dart';
 import 'package:jump_scare_app/ui/theme/app_motion.dart';
@@ -47,9 +48,8 @@ class _HeroLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     liveRegion: true,
-    child: Text(
-      text.toUpperCase(),
-      semanticsLabel: text,
+    child: CapsText(
+      text,
       textAlign: TextAlign.center,
       style: AppTypography.label(Theme.of(context)),
     ),
