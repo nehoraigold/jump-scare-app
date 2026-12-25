@@ -109,7 +109,7 @@ Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks
 
 Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`JumpScareSchedule.end`; it sets the alert boundary to the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109).
 
-The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `JumpScareSchedule.progressAt`; widgets never subtract scare times or compare against the threshold (why: #105).
+The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `ProgressSpan`, which runs to `MovieEnd.time` when known and otherwise to the last jump scare; widgets never subtract scare times or compare against the threshold (why: #105, #132).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 
@@ -166,7 +166,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #106, #107, #109, #110 and #115.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #106, #107, #109, #110, #115 and #132.
 
 ```mermaid
 classDiagram
@@ -211,7 +211,6 @@ classDiagram
             +Duration end
             +dueBetween(Duration after, Duration upTo) List
             +nextAfter(Duration elapsed) JumpScare
-            +progressAt(Duration elapsed) double
         }
         class ScareCountdown {
             +Duration remaining
@@ -226,6 +225,10 @@ classDiagram
         class MovieEnd {
             +Duration time
             +hasPassed(Duration elapsed) bool
+        }
+        class ProgressSpan {
+            +Duration end
+            +at(Duration elapsed) double
         }
     }
     namespace data {
@@ -334,8 +337,11 @@ classDiagram
     PlaybackController --> JumpScareAlert
     PlaybackController --> JumpScareSchedule
     PlaybackController --> MovieEnd
+    PlaybackController --> ProgressSpan
     PlaybackController --> PlaybackStatus
     MovieEnd --> JumpScareSchedule
+    ProgressSpan --> MovieEnd
+    ProgressSpan --> JumpScareSchedule
     Movie *-- JumpScare
     JumpScare --> JumpScareType
     AppShell --> AppDestination
