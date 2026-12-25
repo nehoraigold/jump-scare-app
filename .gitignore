@@ -32,6 +32,9 @@ migrate_working_dir/
 .pub/
 /build/
 
+# Failure diffs written by the golden comparator
+/test/**/failures/
+
 # Symbolication related
 app.*.symbols
 
