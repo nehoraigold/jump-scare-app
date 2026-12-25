@@ -7,6 +7,7 @@ abstract final class MoviePayloads {
       'title': 'The Haunting',
       'director': 'Jane Doe',
       'year': '1999',
+      'runtime': '1:30:00',
       'jumpScares': [
         {'time': '0:10:00', 'description': 'First', 'type': 'minor'},
         {'time': '1:05:30', 'description': 'Second', 'type': 'major'},
@@ -30,6 +31,10 @@ abstract final class MoviePayloads {
     },
   ]);
 
+  static List<int> _movieWithRuntime(Object runtime) => encode([
+    {'title': 'Bad runtime', 'runtime': runtime},
+  ]);
+
   /// Each value must decode to a data failure.
   static final malformed = <String, List<int>>{
     'not JSON': utf8.encode('{oops'),
@@ -45,5 +50,8 @@ abstract final class MoviePayloads {
     'time "1:2"': _scareWithTime('1:2'),
     'time "abc"': _scareWithTime('abc'),
     'negative time': _scareWithTime('-0:01:00'),
+    'runtime "1:35"': _movieWithRuntime('1:35'),
+    'runtime 95': _movieWithRuntime(95),
+    'runtime "0:00:00"': _movieWithRuntime('0:00:00'),
   };
 }

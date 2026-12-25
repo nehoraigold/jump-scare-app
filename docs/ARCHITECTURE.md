@@ -111,6 +111,8 @@ Moving playback goes only through `PlaybackController.adjustBy`, clamped by `Pla
 
 The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `JumpScareSchedule.progressAt`; widgets never subtract scare times or compare against the threshold (why: #105).
 
+Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
+
 ## System
 
 The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (why: #37). Everything that touches the platform (network, assets, time, haptics) sits behind a domain interface.
@@ -164,7 +166,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #107, #109, #110 and #115.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #106, #107, #109, #110 and #115.
 
 ```mermaid
 classDiagram
@@ -221,6 +223,10 @@ classDiagram
             +int minor
             +bool isEmpty
         }
+        class MovieEnd {
+            +Duration time
+            +hasPassed(Duration elapsed) bool
+        }
     }
     namespace data {
         class HttpMovieReader
@@ -229,6 +235,7 @@ classDiagram
         class MoviePayloadDecoder
         class MovieJsonDecoder
         class JumpScareJsonDecoder
+        class ClockTime
         class TimerPlaybackClock
         class HapticJumpScareAlert
         class PlatformHapticDevice
@@ -251,12 +258,17 @@ classDiagram
             +JumpScare nextJumpScare
             +ScareCountdown countdown
             +double progress
+            +PlaybackStatus status
             +bool canMoveBack
             +bool canMoveForward
             +start()
             +pause()
             +toggle()
             +adjustBy(Duration offset)
+            +dismissFinished()
+        }
+        class PlaybackStatus {
+            <<enumeration>>
         }
         class HapticCheckController {
             +HapticCheckStatus status
@@ -288,6 +300,7 @@ classDiagram
         class JumpScareTypeStyle
         class ScareSummary
         class ScareCountdownHero
+        class MovieTitleRow
         class PlaybackProgress
         class PrimaryActionButton
         class PlaybackControl
@@ -307,6 +320,8 @@ classDiagram
     BundledMovieReader --> MoviePayloadDecoder
     MoviePayloadDecoder --> MovieJsonDecoder
     MovieJsonDecoder --> JumpScareJsonDecoder
+    MovieJsonDecoder --> ClockTime
+    JumpScareJsonDecoder --> ClockTime
     TimerPlaybackClock ..|> PlaybackClock
     HapticJumpScareAlert ..|> JumpScareAlert
     PlatformHapticDevice ..|> HapticDevice
@@ -318,6 +333,9 @@ classDiagram
     PlaybackController --> PlaybackClock
     PlaybackController --> JumpScareAlert
     PlaybackController --> JumpScareSchedule
+    PlaybackController --> MovieEnd
+    PlaybackController --> PlaybackStatus
+    MovieEnd --> JumpScareSchedule
     Movie *-- JumpScare
     JumpScare --> JumpScareType
     AppShell --> AppDestination
@@ -350,6 +368,10 @@ classDiagram
     ScareSummary --> JumpScareTypeStyle
     JumpScareTile --> JumpScareTypeStyle
     MovieScreen --> ScareCountdownHero
+    MovieScreen --> MovieTitleRow
+    MovieScreen --> PrimaryActionButton
+    ScareCountdownHero --> PlaybackStatus
+    MovieRoute --> PlaybackController : dismissFinished
     MovieScreen --> PlaybackProgress
     MovieScreen --> PlaybackControl
     MovieScreen --> AdjustTimeRow
