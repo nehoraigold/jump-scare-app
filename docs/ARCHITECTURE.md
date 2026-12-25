@@ -93,6 +93,8 @@ The composition root injects a factory for each collaborator a state holder owns
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
 
+Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
+
 Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks only trigger re-evaluation, and `PlaybackController` alerts for every jump scare crossed since its last check (why: #5).
 
 ## System
