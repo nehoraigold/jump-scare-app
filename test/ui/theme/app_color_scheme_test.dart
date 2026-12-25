@@ -9,8 +9,8 @@ const _scheme = AppColorScheme.dark;
 
 /// The tech plan's role-to-palette mapping.
 final _mapping = <String, (Color, Color)>{
-  'primary': (_scheme.primary, AppColors.signal),
-  'onPrimary': (_scheme.onPrimary, AppColors.onSignal),
+  'primary': (_scheme.primary, AppColors.accent),
+  'onPrimary': (_scheme.onPrimary, AppColors.onAccent),
   'secondary': (_scheme.secondary, AppColors.surfaceHigh),
   'onSecondary': (_scheme.onSecondary, AppColors.textPrimary),
   'error': (_scheme.error, AppColors.error),
@@ -57,8 +57,7 @@ final _palette = {
   AppColors.surface,
   AppColors.surfaceHigh,
   AppColors.outline,
-  AppColors.signal,
-  AppColors.onSignal,
+  AppColors.accent,
   AppColors.textPrimary,
   AppColors.textMuted,
   AppColors.error,

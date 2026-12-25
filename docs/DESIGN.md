@@ -10,41 +10,44 @@ The app is used **in a dark movie theater, mid-movie, often while scared**. That
 - **Large touch targets:** at least 48×48 dp, operable by feel.
 - **Silent.** Haptics only, never sound.
 - **No spoilers.** Scare descriptions stay collapsed until the user asks.
+- **The app keeps its current name** and has no logo yet. The inspiration's name and cat mark are the owner's call.
 
 ## Tokens
 
 All design values live in code under `lib/ui/theme/`. Widgets must read them from `Theme.of(context)` or the token classes and never hard-code colors, sizes or fonts.
 
-**Look:** a dark, quiet horror mood. Blood red is the one signal color, used sparingly. Nothing glows, pulses or flashes. Dark only, no light theme. The countdown to the next scare is the main visual while watching. Inspiration, never copied: Shudder (mood), Letterboxd (browsing), Flighty (countdown as hero).
+**Look:** dark, cinematic and calm: a premium utility, not a horror game. Near-black background (OLED-friendly), one purple accent for brand and primary actions, and red only for a real warning. Nothing glows, pulses or flashes. Dark only, no light theme. The countdown to the next scare is the main visual while watching. The direction comes from `docs/design/inspiration/DESIGN_DIRECTION.md`, adopted where this file says so and never copied.
 
-The token classes hold the target below. The screens move onto it in #51 to #55, so the spacing roles keep their current values until then:
+The token classes hold the target below. The screens move onto it in the issues listed in #99, so the spacing roles keep their current values until then:
 
 | Token class | Current values |
 |---|---|
 | `AppSpacing` | scale `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32; roles `screenEdge` 20, `stackGap` 16 (= `md`) |
-| `AppRadius` | `card` 12, `button` 12 |
+| `AppRadius` | `card` 16, `button` 12 |
 | `AppSizes` | `statusIcon` 48, `timerPanelMaxWidth` 300 (the timer panel narrows below it when the screen is narrower, and the countdown shrinks to fit), `primaryActionHeight` 56 (the minimum height of `PrimaryActionButton`, which grows with large text), `playbackControl` 72 and `playbackControlIcon` 40 (the round `PlaybackControl` and its icon) |
 | `AppColors` | the palette in the table below. Only `AppColorScheme` reads it |
-| `AppColorScheme` | `dark`, built role by role from `AppColors` and never seeded: `primary`/`onPrimary` = `signal`/`onSignal`; `secondary`/`onSecondary` = `surfaceHigh`/`textPrimary`; `error`/`onError` = `error`/`background`; `surface` and `surfaceContainerLowest` = `background`; `surfaceContainerLow`, `surfaceContainer` and `surfaceContainerHigh` = `surface`; `surfaceContainerHighest` = `surfaceHigh`; `onSurface`/`onSurfaceVariant` = `textPrimary`/`textMuted`; `outline` and `outlineVariant` = `outline`; `surfaceTint` and `shadow` transparent |
-| `AppTypography` | `textTheme`: `displaySmall` 28/w700 spacing 1.5, `headlineSmall` 24/w700, `titleLarge` 18/w600, `bodyLarge` 16/w400, `labelLarge` 13/w500 spacing 1.2 (sizes and weights only); `countdown` 96 in `E1234`; `countdownFontFamily` `E1234`; `timer` = `displaySmall` in `E1234` on `onPrimary` |
+| `AppColorScheme` | `dark`, built role by role from `AppColors` and never seeded: `primary`/`onPrimary` = `accent`/`onAccent`; `secondary`/`onSecondary` = `surfaceHigh`/`textPrimary`; `error`/`onError` = `error`/`background`; `surface` and `surfaceContainerLowest` = `background`; `surfaceContainerLow`, `surfaceContainer` and `surfaceContainerHigh` = `surface`; `surfaceContainerHighest` = `surfaceHigh`; `onSurface`/`onSurfaceVariant` = `textPrimary`/`textMuted`; `outline` and `outlineVariant` = `outline`; `surfaceTint` and `shadow` transparent |
+| `AppTypography` | `textTheme`: `displaySmall` 28/w700 spacing 1.5, `headlineSmall` 24/w700, `titleLarge` 18/w600, `bodyLarge` 16/w400, `labelLarge` 13/w500 spacing 1.2 (sizes and weights only); `countdown` 96 in `E1234`; `countdownFontFamily` `E1234`; `timer` = `displaySmall` in `E1234` on `onPrimary`. **Target, not yet in code:** the system font everywhere, the countdown at 72/w600 with tabular figures, and `E1234` removed (the "timer hero" issue does this) |
 
-`signal` is never a text color on `background` (2.96:1, just under 3:1). Text pairs reach 4.5:1, checked by `test/ui/theme/theme_contrast_test.dart`.
+`accent` works as a text color, a component border and a fill: it reaches 4.5:1 on `background`, `surface` and `surfaceHigh`. Text on an accent fill is `onAccent` (near-black), never white (white on `accent` is under 3:1). Text pairs reach 4.5:1, checked by `test/ui/theme/theme_contrast_test.dart`.
 
 | Token | Value | Use |
 |---|---|---|
-| `background` | `#0B0B0D` | screen |
-| `surface` | `#16161A` | cards, search |
-| `surfaceHigh` | `#1F1F25` | expanded rows, pressed |
-| `outline` | `#2E2E36` | dividers |
-| `signal` | `#B3202A` | primary buttons, imminent countdown |
-| `onSignal` | `#F5F1EC` | text on signal |
-| `textPrimary` | `#E8E4DE` | body |
-| `textMuted` | `#A09A92` | meta text |
-| `error` | `#E5736F` | error text and icon |
+| `background` | `#08090D` | screen |
+| `surface` | `#171923` | cards, panels, bottom bar |
+| `surfaceHigh` | `#20212B` | search field, secondary controls, pressed |
+| `outline` | `#2D2F3D` | card borders, dividers |
+| `accent` | `#A78BFA` | primary buttons, selected state, icons, progress |
+| `onAccent` | `#08090D` | text and icons on `accent` |
+| `textPrimary` | `#FFFFFF` | body |
+| `textMuted` | `#A1A1AA` | meta text |
+| `error` | `#F87171` | the warning color: an imminent scare, major scare icon, errors |
 
-- **Type (1x):** `display` 28/w700, `headline` 24/w700, `title` 18/w600, `body` 16/w400, `label` 13/w500 uppercase, `countdown` 96. The `E1234` font (`fonts/`) is used for the countdown and timestamps. Headings may use a bundled OFL display font once the owner approves it.
-- **Spacing:** `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32. **Radius:** `card` 12, `button` 12. **Elevation:** none; use surface steps, not shadows.
-- **Motion:** 150 ms fades only, honoring reduce-motion. **Haptics:** at each scare, plus a light tap on Start and play/pause.
+Severity and state are never color alone: they always come with a label or an icon. `caution` (`#FBBF24`) and `success` (`#4ADE80`) from the inspiration are not adopted until a feature needs them.
+
+- **Type (1x):** `display` 28/w700, `headline` 24/w700, `title` 18/w600, `body` 16/w400, `label` 13/w500 uppercase, `countdown` 96 (target 72). The `E1234` font (`fonts/`) is used for the countdown and timestamps until the timer hero issue removes it.
+- **Spacing:** `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 32. **Radius:** `card` 16, `button` 12. **Elevation:** none; use surface steps and `outline` borders, not shadows.
+- **Motion:** 150 ms fades only, honoring reduce-motion; no pulsing countdown. **Haptics:** at each scare, plus a light tap on Start and play/pause.
 - **Icons:** bundled Material rounded/outlined icons only, one per jump scare type, `warning_amber` as the fallback.
 
 ## Screens
@@ -52,8 +55,14 @@ The token classes hold the target below. The screens move onto it in #51 to #55,
 | Screen | Purpose | States to design |
 |---|---|---|
 | Movies | Search and pick a movie | loading, error/offline, empty search, list |
-| Movie | Scare list and Watch | idle, playing, paused, finished |
+| Movie | Scare summary, scare list and Watch | idle, playing, paused, finished |
 | About | App info | — |
+
+**Layouts (target):** every screen has `screenEdge` on each side and `stackGap` between blocks, with `AppHeader` or a back row on top.
+- **Movies:** `AppHeader` (the app name), a search field (`surfaceHigh`, `card` radius, 56 high), a `label` section heading, then one `MovieCard` per movie: `surface` with an `outline` border and `card` radius, title in `title`, year and scare count in `textMuted`, a chevron. The whole card is the tap target. No posters until #73.
+- **Movie:** back row with the title (`headline`), a `ScareSummary` row of three equal stat tiles (total, major, minor, derived from the scares), the `PrimaryActionButton` "Watch Movie" with a one-line hint under it, then the scare list. A scare tile shows an icon, the timestamp (`title`), the type and a chevron; the description stays collapsed until tapped.
+- **Timer (playing, paused, finished):** the hero is the time to the next scare, with a `label` above it ("Next warning in", "Paused", "The movie is over"), a progress bar through the movie, elapsed time, and the round `PlaybackControl` at the bottom, within thumb reach. When a scare is under 10 seconds away the countdown turns `error` and the label reads "Jump scare now". Finished replaces the control with a "Back to movies" `PrimaryActionButton`.
+- **Loading, error, empty:** centered, one line of `title`, one line of `textMuted`, and for errors a "Try again" `PrimaryActionButton`. The error icon uses `error` and is never the only signal.
 
 **About layout:** `headline` heading, `body` text, `screenEdge` sides, `xl` top and bottom, `stackGap` between them, safe-area aware.
 
