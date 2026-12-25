@@ -1,0 +1,76 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/data/bundled_movie_reader.dart';
+import 'package:jump_scare_app/main.dart';
+
+import '../fakes/fake_asset_bundle.dart';
+import '../fakes/mock_backend.dart';
+import '../fakes/movie_payloads.dart';
+
+void main() {
+  const key = BundledMovieReader.defaultAssetKey;
+  const titles = ['The Haunting', 'Quiet Film'];
+  const dataFailureMessage =
+      "We couldn't read the movie list. Please try again later.";
+
+  Future<void> pumpBundledApp(WidgetTester tester, FakeAssetBundle bundle) =>
+      tester.pumpWidget(MyApp(movieReader: BundledMovieReader(bundle: bundle)));
+
+  testWidgets('AC-20: the bundled app shows the bundled movies',
+      (tester) async {
+    await pumpBundledApp(
+        tester, FakeAssetBundle({key: MoviePayloads.twoMovies}));
+    await tester.pumpAndSettle();
+
+    for (final title in titles) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
+  testWidgets('AC-21: the backend app still shows the backend movies',
+      (tester) async {
+    final reader = MockBackend.respondingBytes(MoviePayloads.twoMovies);
+
+    await tester.pumpWidget(MyApp(movieReader: reader));
+    await tester.pumpAndSettle();
+
+    for (final title in titles) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
+  testWidgets('AC-22: a missing file shows the data error and Retry',
+      (tester) async {
+    await pumpBundledApp(tester, FakeAssetBundle());
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text(dataFailureMessage), findsOneWidget);
+    expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
+  });
+
+  testWidgets('AC-23: Retry shows the movies once the file is there',
+      (tester) async {
+    final bundle = FakeAssetBundle();
+    await pumpBundledApp(tester, bundle);
+    await tester.pumpAndSettle();
+
+    bundle.put(key, MoviePayloads.twoMovies);
+    await tester.tap(find.text(MovieLoadErrorView.retryLabel));
+    await tester.pumpAndSettle();
+
+    for (final title in titles) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
+  testWidgets('AC-24: an empty file shows the empty state, not an error',
+      (tester) async {
+    await pumpBundledApp(
+        tester, FakeAssetBundle({key: MoviePayloads.emptyList}));
+    await tester.pumpAndSettle();
+
+    expect(find.text('No movies.'), findsOneWidget);
+    expect(find.text(dataFailureMessage), findsNothing);
+  });
+}
