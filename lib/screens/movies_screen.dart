@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import "package:jump_scare_app/components/movie_tile.dart";
 import "package:jump_scare_app/domain/movie.dart";
+import "package:jump_scare_app/domain/movies_matching_title.dart";
 import "package:jump_scare_app/ui/theme/app_spacing.dart";
 
 class MoviesScreen extends StatefulWidget {
@@ -14,42 +15,28 @@ class MoviesScreen extends StatefulWidget {
 }
 
 class _MoviesScreenState extends State<MoviesScreen> {
-  late List<Movie>? _movies = widget.allMovies;
+  String _query = '';
 
-  void _filterMovies(String search) {
-    _movies = widget.allMovies
-        .where(
-            (movie) => movie.title.toLowerCase().contains(search.toLowerCase()))
-        .toList();
+  Widget _movieTitles(List<Movie> movies) {
+    if (movies.isEmpty) {
+      return const Center(child: Text("No movies."));
+    }
+    return Wrap(children: [for (final movie in movies) MovieTile(movie)]);
   }
 
   @override
   Widget build(BuildContext context) {
-    Widget movieTitles;
-    if (_movies == null || _movies!.isEmpty) {
-      movieTitles = const Center(child: Text("No movies."));
-    } else {
-      final tiles = <MovieTile>[];
-      for (final movie in _movies!) {
-        tiles.add(MovieTile(movie));
-      }
-      movieTitles = Wrap(children: tiles);
-    }
-
+    final movies = moviesMatchingTitle(widget.allMovies, _query);
     return SafeArea(
       child: ListView(children: [
         Padding(
           padding: const EdgeInsets.all(AppSpacing.screenEdge),
           child: SearchBar(
             leading: const Icon(Icons.search_rounded),
-            onChanged: (value) {
-              setState(() {
-                _filterMovies(value);
-              });
-            },
+            onChanged: (value) => setState(() => _query = value),
           ),
         ),
-        movieTitles,
+        _movieTitles(movies),
       ]),
     );
   }
