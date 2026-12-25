@@ -90,6 +90,8 @@ Screens below the shell open as routes pushed on the root `Navigator`, never by 
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
+Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens watch state holders (why: #51).
+
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
@@ -151,7 +153,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20 and #21.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21 and #51.
 
 ```mermaid
 classDiagram
@@ -229,6 +231,9 @@ classDiagram
         class MovieTile
         class JumpScareTile
         class PlaybackComponent
+        class PrimaryActionButton
+        class PlaybackControl
+        class AppHeader
     }
 
     HttpMovieReader ..|> MovieReader

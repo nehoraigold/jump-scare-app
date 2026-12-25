@@ -6,6 +6,7 @@ import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/domain/jump_scare_alert.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
+import 'package:jump_scare_app/ui/app_name.dart';
 import 'package:jump_scare_app/ui/app_shell.dart';
 import 'package:jump_scare_app/ui/navigation/app_destinations.dart';
 import 'package:jump_scare_app/ui/theme/app_theme.dart';
@@ -48,7 +49,7 @@ class JumpScareApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        title: 'Jump Scare Alert',
+        title: appName,
         theme: AppTheme.build(),
         home: AppShell(destinations: appDestinations),
       ),
