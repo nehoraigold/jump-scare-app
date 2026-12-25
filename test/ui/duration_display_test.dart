@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:jump_scare_app/app_state.dart';
 import 'package:jump_scare_app/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/components/playback_component.dart';
 import 'package:provider/provider.dart';
 
+import '../application/playback_rig.dart';
 import '../fakes/sample_movies.dart';
 
 void main() {
@@ -26,12 +26,12 @@ void main() {
     // The test font is wider than E1234 and the timer card is a fixed 300px.
     tester.platformDispatcher.textScaleFactorTestValue = 0.5;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final appState = AppState()
-      ..currTime = const Duration(hours: 1, minutes: 2, seconds: 3);
+    final rig = PlaybackRig(SampleMovies.haunting)
+      ..playThrough([const Duration(hours: 1, minutes: 2, seconds: 3)]);
 
     await tester.pumpWidget(
       ChangeNotifierProvider.value(
-        value: appState,
+        value: rig.controller,
         child: const MaterialApp(home: Scaffold(body: PlaybackComponent())),
       ),
     );
