@@ -2,7 +2,7 @@
 
 Owner: **architect**. Every PR must follow these rules. Reviewers reject PRs that break them.
 
-This doc holds only current rules and the target design. Decisions are recorded in tech plans and PRs, and a lasting one becomes one line here ending with (why: #N) (why: #40).
+This doc holds only current rules and the target design. Decisions are recorded in tech plans and PRs, and a lasting one becomes one line here ending with `(why: #N)` (why: #40).
 
 ## Principles
 
@@ -55,6 +55,8 @@ lib/
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
+
+Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks only trigger re-evaluation, and `PlaybackController` alerts for every jump scare crossed since its last check (why: #5).
 
 ## System
 
