@@ -15,8 +15,8 @@ List<File> _dartFiles() => [
 
 Iterable<String> _importLines(File file) => file
     .readAsLinesSync()
-    .where((line) => line.startsWith('import '))
-    .map((line) => line.trim());
+    .map((line) => line.trim())
+    .where((line) => line.startsWith('import '));
 
 bool _importsSdkMaterial(File file) =>
     _importLines(file).any((line) => line.contains(_sdkMaterial));
