@@ -43,7 +43,6 @@ When your PR conflicts with `main`, the automation starts a run for you after ea
 1. `gh pr checkout <N>`, then `git merge origin/main`. **Never rebase or force-push.**
 2. Resolve each conflict so that both sides' intent survives. Keep what `main` added.
    - **`pubspec.lock`:** take `main`'s lockfile, then run `flutter pub get` so pub applies your `pubspec.yaml` changes.
-   - **Numbered ADR entries (interim, until #40 removes the ADR log):** if both sides add an `### ADR-NNN` entry, keep both and renumber the branch's entry to the next free number, updating any references and tests that name it.
    - If resolving it needs a product, design or architecture decision, stop and add `needs-human` with the options.
 3. If your PR touches `.github/` or `.claude/`, don't resolve it: add `needs-platform` instead.
 4. Run format, analyze and test, commit the merge, push, and comment on the PR with what you resolved. The new commits restart the reviews.
