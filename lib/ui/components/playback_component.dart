@@ -9,6 +9,10 @@ import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+/// The timer panel: the elapsed time and a play/pause toggle.
+///
+/// It is as wide as [AppSizes.timerPanelMaxWidth] when there is room, and
+/// narrower when there isn't.
 class PlaybackComponent extends StatelessWidget {
   const PlaybackComponent({super.key});
 
@@ -17,47 +21,63 @@ class PlaybackComponent extends StatelessWidget {
     final playback = context.watch<PlaybackController>();
     final theme = Theme.of(context);
 
-    return FractionallySizedBox(
-      widthFactor: AppSizes.timerPanelWidthFactor,
-      child: IntrinsicWidth(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: AppSizes.timerPanelWidth,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary,
-                borderRadius: BorderRadius.circular(AppRadius.card),
-                boxShadow: AppShadows.timerPanel,
-              ),
-              child: Row(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(AppSpacing.screenEdge),
-                    child: Text(
-                      formatDuration(playback.elapsed),
-                      style: AppTypography.timer(theme),
-                    ),
-                  ),
-                  Ink(
-                    decoration: const ShapeDecoration(
-                      color: AppColors.playToggle,
-                      shape: CircleBorder(),
-                    ),
-                    child: IconButton(
-                      onPressed: playback.toggle,
-                      color: theme.colorScheme.onPrimary,
-                      icon: Icon(
-                        playback.isPlaying ? Icons.pause : Icons.play_arrow,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: AppSizes.timerPanelMaxWidth,
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: theme.colorScheme.primary,
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            boxShadow: AppShadows.timerPanel,
+          ),
+          child: Row(
+            children: [
+              Flexible(child: _CountdownText(playback.elapsed)),
+              _PlayToggle(playback),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _CountdownText extends StatelessWidget {
+  const _CountdownText(this.elapsed);
+
+  final Duration elapsed;
+
+  // Shrinking the text on a narrow screen beats clipping or wrapping it.
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(AppSpacing.screenEdge),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        formatDuration(elapsed),
+        style: AppTypography.timer(Theme.of(context)),
+      ),
+    ),
+  );
+}
+
+class _PlayToggle extends StatelessWidget {
+  const _PlayToggle(this.playback);
+
+  final PlaybackController playback;
+
+  @override
+  Widget build(BuildContext context) => Ink(
+    decoration: const ShapeDecoration(
+      color: AppColors.playToggle,
+      shape: CircleBorder(),
+    ),
+    child: IconButton(
+      onPressed: playback.toggle,
+      color: Theme.of(context).colorScheme.onPrimary,
+      icon: Icon(playback.isPlaying ? Icons.pause : Icons.play_arrow),
+    ),
+  );
 }
