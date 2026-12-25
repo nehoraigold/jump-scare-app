@@ -10,6 +10,8 @@ const _componentFiles = {
   'ui/components/primary_action_button.dart',
   'ui/components/playback_control.dart',
   'ui/components/app_header.dart',
+  'ui/components/secondary_action_button.dart',
+  'ui/components/haptic_status_card.dart',
 };
 
 final _sources = SourceFile.allUnder('lib');
@@ -44,9 +46,12 @@ void main() {
   });
 
   // Each screen redesign (#104 for MovieScreen) adopts these on purpose, and
-  // the rest wait for theirs.
+  // the rest wait for theirs. ReadyScreen (#110) was designed with them.
   test('AC-22: no screen uses the new components before its redesign', () {
-    const redesigned = {'ui/screens/movie_screen.dart'};
+    const redesigned = {
+      'ui/screens/movie_screen.dart',
+      'ui/screens/ready_screen.dart',
+    };
     final importers = _sources
         .where((file) => file.libPath.startsWith('ui/screens/'))
         .where((file) => !redesigned.contains(file.libPath))

@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 
 JumpScare _scare(int second, JumpScareType type) => JumpScare(
   time: Duration(seconds: second),
@@ -90,8 +91,7 @@ void main() {
   ) async {
     await _open(tester, _mixed);
 
-    await tester.tap(find.text(MovieScreen.watchLabel));
-    await tester.pump();
+    await watchMovie(tester);
 
     expect(find.byType(PlaybackComponent), findsOneWidget);
     expect(find.byType(ScareSummary), findsNothing);

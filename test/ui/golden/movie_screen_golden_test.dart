@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 import 'golden_test_case.dart';
 
 /// Both types, so the images show both icons and both labels.
@@ -45,8 +46,7 @@ Future<AppHarness> _openMovie(
 
 Future<void> _play(WidgetTester tester) async {
   final app = await _openMovie(tester);
-  await tester.tap(find.text(MovieScreen.watchLabel));
-  await tester.pumpAndSettle();
+  await watchMovie(tester);
   app.clock.tickAt(_playingAt);
   await tester.pumpAndSettle();
 }

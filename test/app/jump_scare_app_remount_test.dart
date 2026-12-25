@@ -9,17 +9,18 @@ import 'package:material_ui/material_ui.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/pending_movie_reader.dart';
+import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/scare_at.dart';
 import '../ui/app_harness.dart';
+import '../ui/watch_movie.dart';
 
 final _movie = movieWithScaresAt('Movie A', [seconds(5)]);
 
 Future<void> _watch(WidgetTester tester) async {
   await tester.tap(find.text(_movie.title));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Watch Movie'));
-  await tester.pump();
+  await watchMovie(tester);
 }
 
 Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
@@ -27,6 +28,7 @@ Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
     movieReader: reader,
     createPlaybackClock: FakePlaybackClock.new,
     jumpScareAlert: RecordingJumpScareAlert(),
+    hapticDevice: RecordingHapticDevice(),
   );
   await tester.pumpWidget(app());
   await tester.pump();

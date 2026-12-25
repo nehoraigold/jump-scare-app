@@ -11,6 +11,7 @@ import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../large_text_phone.dart';
 import '../main_screen_harness.dart';
+import '../watch_movie.dart';
 
 final _movie = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
 
@@ -62,8 +63,7 @@ void main() {
     final app = await _pumpApp(tester, [_movie]);
     await app.openMovie(tester, _movie.title);
 
-    await tester.tap(find.text('Watch Movie'));
-    await tester.pump();
+    await watchMovie(tester);
     app.clock.tickAt(const Duration(hours: 1, minutes: 59, seconds: 59));
     await tester.pump();
 

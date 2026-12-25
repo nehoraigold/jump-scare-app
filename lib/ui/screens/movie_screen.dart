@@ -6,6 +6,7 @@ import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/ui/components/playback_component.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
 import 'package:jump_scare_app/ui/components/scare_summary.dart';
+import 'package:jump_scare_app/ui/navigation/ready_route.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,7 +31,7 @@ class MovieScreen extends StatelessWidget {
       if (playback.hasStarted)
         const PlaybackComponent()
       else
-        ..._idleBlocks(context, playback),
+        ..._idleBlocks(context),
       if (jumpScares.isNotEmpty) const _SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
     ];
@@ -49,7 +50,7 @@ class MovieScreen extends StatelessWidget {
     );
   }
 
-  List<Widget> _idleBlocks(BuildContext context, PlaybackController playback) {
+  List<Widget> _idleBlocks(BuildContext context) {
     final tally = JumpScareTally(movie.jumpScares);
     final theme = Theme.of(context);
     return [
@@ -57,7 +58,7 @@ class MovieScreen extends StatelessWidget {
       PrimaryActionButton(
         label: watchLabel,
         icon: Icons.play_arrow_rounded,
-        onPressed: playback.start,
+        onPressed: () => ReadyRoute.open(context, movie),
       ),
       Text(
         watchHint,

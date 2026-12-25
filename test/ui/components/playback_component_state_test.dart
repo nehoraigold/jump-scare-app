@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 
 final _movie = movieWithScaresAt('The Haunting', [seconds(5)]);
 
@@ -14,8 +15,7 @@ Future<AppHarness> _startWatching(WidgetTester tester) async {
   final app = AppHarness([_movie]);
   await app.pump(tester);
   await app.openMovie(tester, _movie.title);
-  await tester.tap(find.text('Watch Movie'));
-  await tester.pump();
+  await watchMovie(tester);
   return app;
 }
 
