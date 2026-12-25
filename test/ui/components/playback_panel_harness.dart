@@ -54,6 +54,30 @@ class PlaybackPanelHarness {
     ),
   );
 
+  /// The color of the circle behind the play/pause icon. Only a circle painted
+  /// inside [panel] counts, because the panel's opaque background covers
+  /// anything painted beneath it.
+  static Color? toggleCircleColor(WidgetTester tester) => tester
+      .widget<Material>(
+        find.descendant(
+          of: panel,
+          matching: find.descendant(
+            of: find.byType(IconButton),
+            matching: find.byType(Material),
+          ),
+        ),
+      )
+      .color;
+
+  /// The color the play/pause [icon] is drawn in.
+  static Color? toggleIconColor(WidgetTester tester, IconData icon) => tester
+      .widget<RichText>(
+        find.descendant(of: find.byIcon(icon), matching: find.byType(RichText)),
+      )
+      .text
+      .style
+      ?.color;
+
   static Finder countdown(String shown) => find.descendant(
     of: find.byType(PlaybackComponent),
     matching: find.text(shown),

@@ -29,11 +29,6 @@ void _expectTimerStyle(WidgetTester tester, String shown) {
   expect(timer.style?.color, scheme.onPrimary, reason: shown);
 }
 
-Color? _toggleColor(WidgetTester tester) {
-  final ink = tester.widget<Ink>(_inPlayback(find.byType(Ink)));
-  return (ink.decoration! as ShapeDecoration).color;
-}
-
 ColorScheme _scheme(WidgetTester tester) =>
     Theme.of(tester.element(find.byType(PlaybackComponent))).colorScheme;
 
@@ -73,13 +68,12 @@ void main() {
     await _watch(tester);
     final scheme = _scheme(tester);
 
-    final button = tester.widget<IconButton>(
-      _inPlayback(find.byType(IconButton)),
-    );
-
     expect(_panelDecoration(tester).boxShadow, isNull);
-    expect(_toggleColor(tester), scheme.onPrimary);
-    expect(button.color, scheme.primary);
+    expect(PlaybackPanelHarness.toggleCircleColor(tester), scheme.onPrimary);
+    expect(
+      PlaybackPanelHarness.toggleIconColor(tester, Icons.pause),
+      scheme.primary,
+    );
   });
 
   testWidgets('AC-10: tapping the toggle pauses and resumes as before', (
@@ -125,6 +119,9 @@ void main() {
 
     expect(app.clock.isRunning, isFalse);
     expect(_inPlayback(find.byIcon(Icons.play_arrow)), findsOneWidget);
-    expect(_toggleColor(tester), _scheme(tester).onPrimary);
+    expect(
+      PlaybackPanelHarness.toggleCircleColor(tester),
+      _scheme(tester).onPrimary,
+    );
   });
 }

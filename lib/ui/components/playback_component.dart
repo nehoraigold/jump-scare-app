@@ -68,22 +68,21 @@ class _PlayToggle extends StatelessWidget {
 
   final PlaybackController playback;
 
+  // The circle is the button's own background, not an Ink: an Ink paints on
+  // the Scaffold's Material, underneath the panel, where nobody can see it.
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Ink(
-      decoration: ShapeDecoration(
-        color: scheme.onPrimary,
-        shape: const CircleBorder(),
+    return IconButton(
+      onPressed: playback.toggle,
+      tooltip: playback.isPlaying
+          ? PlaybackComponent.pauseLabel
+          : PlaybackComponent.playLabel,
+      style: IconButton.styleFrom(
+        backgroundColor: scheme.onPrimary,
+        foregroundColor: scheme.primary,
       ),
-      child: IconButton(
-        onPressed: playback.toggle,
-        tooltip: playback.isPlaying
-            ? PlaybackComponent.pauseLabel
-            : PlaybackComponent.playLabel,
-        color: scheme.primary,
-        icon: Icon(playback.isPlaying ? Icons.pause : Icons.play_arrow),
-      ),
+      icon: Icon(playback.isPlaying ? Icons.pause : Icons.play_arrow),
     );
   }
 }
