@@ -1,10 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/playback_progress.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 
-import '../application/playback_rig.dart';
 import '../fakes/sample_movies.dart';
 
 void main() {
@@ -21,16 +19,15 @@ void main() {
     expect(find.text('Minor'), findsOneWidget);
   });
 
-  testWidgets('AC-6: the playback timer shows the current time as h:mm:ss', (
-    tester,
-  ) async {
-    final rig = PlaybackRig(SampleMovies.haunting)
-      ..playThrough([const Duration(hours: 1, minutes: 2, seconds: 3)]);
-
+  testWidgets('AC-6: the elapsed time shows as h:mm:ss', (tester) async {
     await tester.pumpWidget(
-      ChangeNotifierProvider.value(
-        value: rig.controller,
-        child: const MaterialApp(home: Scaffold(body: PlaybackComponent())),
+      const MaterialApp(
+        home: Scaffold(
+          body: PlaybackProgress(
+            progress: 0.5,
+            elapsed: Duration(hours: 1, minutes: 2, seconds: 3),
+          ),
+        ),
       ),
     );
 

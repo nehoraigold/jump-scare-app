@@ -40,13 +40,13 @@ const _forbiddenLines = [
 
 const _allowedLines = [
   'padding: const EdgeInsets.all(AppSpacing.md),',
-  'maxWidth: AppSizes.timerPanelMaxWidth,',
+  'minHeight: AppSizes.progressBar,',
   'width: double.infinity,',
   'color: Theme.of(context).colorScheme.primary,',
   'colorScheme: AppColorScheme.dark,',
   'final ColorScheme scheme = theme.colorScheme;',
   "static const message = 'Loading movies...';",
-  'fontFamily: AppTypography.countdownFontFamily,',
+  'fontFamily: theme.textTheme.bodyLarge?.fontFamily,',
 ];
 
 void main() {
