@@ -127,7 +127,7 @@ The owner reviews UI work from images, without running the app. Work with no vis
 
 **Mockups** (design specs and options) are rendered from throwaway Flutter code. Only the PNGs are pushed, to the `screenshots` branch, which never merges:
 1. Check that branch out under `build/`, which git ignores: `git worktree add build/screenshots screenshots`. If the branch doesn't exist yet: `git worktree add --orphan -b screenshots build/screenshots`.
-2. Write `test/ui/golden/mockup_test.dart`. It has to be in that folder to get the real fonts. Pump each state at phone size (360×640) with the app's theme, and save it with `matchesGoldenFile('../../../build/screenshots/issue-<N>/<state>.png')`.
+2. Write `test/ui/golden/mockup_test.dart`. It has to be in that folder to get the real fonts. Declare each state with `testGolden('<state>', goldenFile: '../../../build/screenshots/issue-<N>/<state>.png', pumpState: ...)`, which renders at phone size (360×640) and pixel ratio 1. Pump a component inside `GoldenFrame`, or a screen through `AppHarness`, so it gets the app's theme. `testGolden` skips off Linux, so render mockups on Linux.
 3. Run `flutter test --update-goldens test/ui/golden/mockup_test.dart`, always with that path so no real golden changes. Then look at each PNG.
 4. Publish: `git -C build/screenshots add issue-<N>`, then commit and `git -C build/screenshots push -u origin screenshots`. If the push is rejected, run `git -C build/screenshots pull --no-rebase origin screenshots` and push again. Get the SHA for the URLs with `git -C build/screenshots rev-parse HEAD`.
 5. Delete the throwaway test: `git clean -f test/ui/golden/mockup_test.dart`. Never commit it.
