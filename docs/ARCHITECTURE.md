@@ -40,15 +40,6 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 
 The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutter rules), included from `analysis_options.yaml`. Fix findings in code; never add `// ignore:` lines or disable a rule without a tech plan. Stricter rules come in #22 (why: #16).
 
-All the rules new in 6.0 support the standards above, so none is disabled:
-
-| Rule | Set | Verdict | Why |
-|---|---|---|---|
-| `strict_top_level_inference` | core | Keep | Explicit types on top-level and public members support interface-first design and clear contracts. |
-| `unnecessary_underscores` | recommended | Keep | Wildcard `_` is clearer than `__`/`___`. Clean code. |
-| `use_null_aware_elements` | recommended | Keep | `?x` in collection literals removes `if (x != null)` noise. |
-| `no_wildcard_variable_uses` | recommended | Keep | Reading a variable named `_` hides intent. Clear names. |
-
 ## Layers
 
 ```
