@@ -37,7 +37,7 @@ The full rules are in `docs/ARCHITECTURE.md`. In short:
 |---|---|---|
 | `docs/PRODUCT.md` | product-manager | Vision, users, principles, roadmap |
 | `docs/DESIGN.md` | designer | Design system and UX patterns |
-| `docs/ARCHITECTURE.md` | architect | Code standards, layers, decisions (ADRs) |
+| `docs/ARCHITECTURE.md` | architect | Code standards, layers, target design (current rules only, no history) |
 | `docs/TESTING.md` | qa-engineer | Test strategy, coverage, CI/CD |
 | `docs/WORKFLOW.md` | coordinator | Labels, handoffs, escalation, WIP limits |
 | `docs/IDEAS.md` | human | Raw ideas inbox for the PM |

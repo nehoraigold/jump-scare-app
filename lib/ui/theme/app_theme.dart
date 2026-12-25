@@ -1,5 +1,4 @@
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The app's [ThemeData], in one place so the app and golden tests share it.
 abstract final class AppTheme {
