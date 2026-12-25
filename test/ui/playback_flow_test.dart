@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:jump_scare_app/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
 
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';

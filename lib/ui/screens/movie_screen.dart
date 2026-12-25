@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jump_scare_app/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
 import 'package:provider/provider.dart';
 
 import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 
 class MovieScreen extends StatelessWidget {

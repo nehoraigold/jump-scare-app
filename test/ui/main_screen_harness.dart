@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:jump_scare_app/application/movie_list_controller.dart';
 import 'package:jump_scare_app/application/movie_selection.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
-import 'package:jump_scare_app/screens/main_screen.dart';
+import 'package:jump_scare_app/ui/screens/main_screen.dart';
 import 'package:provider/provider.dart';
 
 /// Hosts [MainScreen] over a controller that has started loading from

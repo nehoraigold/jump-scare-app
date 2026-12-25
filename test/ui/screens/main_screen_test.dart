@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
 
-import '../fakes/fake_movie_reader.dart';
-import '../fakes/pending_movie_reader.dart';
-import '../fakes/sample_movies.dart';
-import 'main_screen_harness.dart';
+import '../../fakes/fake_movie_reader.dart';
+import '../../fakes/pending_movie_reader.dart';
+import '../../fakes/sample_movies.dart';
+import '../main_screen_harness.dart';
 
 const _loadingText = 'Loading movies...';
 

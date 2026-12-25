@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 
 import '../../fakes/fake_playback_clock.dart';
