@@ -6,7 +6,7 @@
 
 > **These are ideas, not requirements.** Nothing in this document or its mockups has to be implemented. The product manager and designer choose what to adopt, adapt or drop. Where the text sounds definite ("must", "required", "selected", "out of scope", "MVP"), read it as a suggestion. Decisions belong in issues (including their tech plans), `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/ARCHITECTURE.md`, which win wherever they differ from this document. That includes its technical guidance, such as data modeling and background timers.
 
-> **The app's name is undecided.** "NoJump" in the text, mockups and logo is only a placeholder. "ScaredyCat" is another idea. Don't rename the app or build branding around either name until the owner decides.
+> **The app's name is undecided.** "ScaredyCat" is the current idea, not a final choice, even where the text (such as section 13) states it as fact. Don't rename the app or build branding around it until the owner decides.
 
 > **Important:** The included visuals are concept mockups generated to communicate layout, hierarchy, mood, and interaction intent. Text, film metadata, scare counts, timestamps, and example content shown in the images are illustrative—not verified movie data or implementation requirements.
 
@@ -14,7 +14,7 @@
 
 ## 1. Product concept
 
-NoJump is a discreet companion for people watching horror movies in theaters. A user finds a movie, starts a manually synchronized session when the feature presentation begins, and receives a haptic warning shortly before a recorded jump scare.
+ScaredyCat is a discreet companion for people watching horror movies in theaters. A user finds a movie, starts a manually synchronized session when the feature presentation begins, and receives a haptic warning shortly before a recorded jump scare.
 
 The product promise is:
 
@@ -344,11 +344,26 @@ Prioritize validating timing accuracy, haptic delivery, background behavior, and
 
 ## Included assets
 
-- `images/design_board.png` — full design direction board.
-- `images/01_discover.png` — discovery/search concept.
-- `images/02_movie_details.png` — movie details and spoiler choice.
-- `images/03_session_setup.png` — readiness and synchronization setup.
-- `images/04_active_session.png` — active playback experience.
-- `images/05_full_timeline.png` — optional spoiler-rich timeline.
+- `scaredycat_design_board.png` — full design direction board.
 
 All imagery is illustrative concept art. Treat any generated text, film details, counts, and timestamps as placeholders.
+
+
+## 13. Brand update: ScaredyCat
+
+The product name is **ScaredyCat**. Replace the previous ghost mark with a friendly, recognizable cat icon.
+
+### Cat mark direction
+- Use a simple cat-head silhouette or line-art face.
+- Pointed ears and a compact face should remain recognizable at small app-icon sizes.
+- Purple is the primary brand treatment; a dark/black face fill can be used against the purple outline.
+- Keep the expression friendly and slightly mischievous, not frightening or childish.
+- Avoid adding a ghost, sheet, or floating-spirit motif.
+- Use the cat mark consistently in the app icon, home header, and brand assets.
+
+### Wordmark
+- Spell the brand exactly: **ScaredyCat**.
+- Suggested treatment: “Scaredy” in the primary text color and “Cat” in the purple accent.
+- Do not use “NoJump” in product UI, assets, or copy.
+
+The presentation board uses the ScaredyCat name and cat icon. The generated visuals are still illustrative and should be treated as design references rather than final production assets.
