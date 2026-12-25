@@ -12,6 +12,9 @@ final class JumpScareSchedule {
 
   final List<JumpScare> _jumpScares;
 
+  /// Every jump scare, in time order. The list can't be modified.
+  List<JumpScare> get inTimeOrder => _jumpScares;
+
   /// Jump scares with `after < time <= upTo`, in time order.
   List<JumpScare> dueBetween({
     required Duration after,

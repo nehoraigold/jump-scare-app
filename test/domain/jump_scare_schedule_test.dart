@@ -65,6 +65,41 @@ void main() {
     }
   });
 
+  test('AC-18: inTimeOrder lists unsorted scares ascending by time', () {
+    final schedule = JumpScareSchedule([
+      scareAt(seconds(65)),
+      scareAt(Duration.zero),
+      scareAt(seconds(5)),
+    ]);
+
+    expect(_times(schedule.inTimeOrder), [
+      Duration.zero,
+      seconds(5),
+      seconds(65),
+    ]);
+  });
+
+  test('E-3: the last scare sorts last even when listed first', () {
+    final schedule = JumpScareSchedule([
+      scareAt(seconds(90)),
+      scareAt(seconds(5)),
+    ]);
+
+    expect(schedule.inTimeOrder.last.time, seconds(90));
+  });
+
+  test('AC-19: inTimeOrder cannot be modified', () {
+    final scares = JumpScareSchedule([scareAt(seconds(5))]).inTimeOrder;
+
+    expect(() => scares.add(scareAt(seconds(1))), throwsUnsupportedError);
+    expect(scares.removeLast, throwsUnsupportedError);
+  });
+
+  test('AC-20: an empty schedule lists no scares', () {
+    expect(JumpScareSchedule.empty.inTimeOrder, isEmpty);
+    expect(JumpScareSchedule(const []).inTimeOrder, isEmpty);
+  });
+
   test('AC-9: mutating the source list does not change the schedule', () {
     final source = [scareAt(seconds(5))];
     final schedule = JumpScareSchedule(source);

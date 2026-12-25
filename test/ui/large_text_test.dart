@@ -2,19 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../fakes/scare_at.dart';
 import 'app_harness.dart';
+import 'large_text_phone.dart';
 
 final _movie = movieWithScaresAt('The Haunting', [seconds(5)]);
-
-void _useLargeText(WidgetTester tester) {
-  tester.platformDispatcher.textScaleFactorTestValue = 2.0;
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-}
 
 void main() {
   testWidgets('E-2: the movie list renders at 2x text without overflow', (
     tester,
   ) async {
-    _useLargeText(tester);
+    useLargeTextOnPhone(tester);
 
     await AppHarness([_movie]).pump(tester);
 
@@ -25,7 +21,7 @@ void main() {
   testWidgets('E-2: the movie screen renders at 2x text without overflow', (
     tester,
   ) async {
-    _useLargeText(tester);
+    useLargeTextOnPhone(tester);
     final app = AppHarness([_movie]);
     await app.pump(tester);
 
