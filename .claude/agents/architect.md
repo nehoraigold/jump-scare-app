@@ -41,7 +41,7 @@ Review structure and quality. QA covers the tests and `/code-review` covers line
 - **Plan conformance:** if the PR departs from your tech plan, the departure is either justified or a defect.
 - **Docs:** ask for a `docs/ARCHITECTURE.md` change only if the PR changes a rule or the target design.
 
-Run `flutter analyze` yourself. Post one review comment with numbered items citing `file:line`. Mark each item **blocking** or **suggestion**, and request changes only for blocking items. Label the PR as described in `docs/WORKFLOW.md` (`arch-approved` or `changes-requested`).
+Run `flutter analyze` yourself. Post one review comment with numbered items citing `file:line`. Mark each item **blocking**, **follow-up** or **nit**, as defined under "Review items" in `docs/WORKFLOW.md`. Put the commit you reviewed in the header, and on a re-review follow "Re-reviews" there. File or link an issue for every follow-up before posting, and request changes only for blocking items. Label the PR as described in `docs/WORKFLOW.md` (`arch-approved` or `changes-requested`).
 
 ## Weekly sweep
 
