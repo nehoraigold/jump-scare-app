@@ -21,7 +21,7 @@ People who are scared of horror movies can still watch them with friends, becaus
 ## Product principles
 
 1. **Usable in a dark theater.** It must be glanceable, low-brightness, silent and operable one-handed. Haptics come before visuals.
-2. **Never spoil the movie.** Descriptions are hidden until the user asks to see them.
+2. **Never spoil the movie.** Spoiler-free is the default: during playback only the next scare shows (countdown, intensity), with no description, no future timestamps and no remaining count. The prep list is collapsed by default, shows no scare count, and keeps each description hidden until tapped. The user can turn spoiler-free off in Settings, which adds only the next scare's description.
 3. **Trust comes from accuracy.** A warning that comes too late is worse than none. Staying in sync is a core feature, not a detail.
 4. **Simple first.** Every feature must justify the complexity it adds.
 
