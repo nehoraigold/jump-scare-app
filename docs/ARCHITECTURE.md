@@ -298,7 +298,7 @@ The code predates these rules. Every item has a `tech-debt` issue. Whoever fixes
 3. **`AppState`** mixes movie selection, the playback clock and haptics (breaks SRP). It builds the concrete `Metronome` and calls `HapticFeedback` directly (breaks DIP), so it can't be tested. Playback isn't reset when the movie changes. A jump scare only fires when a tick lands on exactly its second, so a late tick skips it. → #5
 4. **DRY and dead code.** Duration formatting is duplicated in `jump_scare_tile.dart` and `utils.dart`. `watch_movie_screen.dart` is entirely commented out. `english_words` is unused. `MoviesScreen` copies the movie list into its state (the copy goes stale) and filters inside the widget. → #6
 5. **Unused `google_fonts`** pulls in `path_provider` and its native plugins, and is 3 major versions behind. → #14
-6. **Outdated packages:** `http` 1.2.2 (latest 1.7.0), `provider` 6.1.2 (6.1.6), plus 22 transitive packages behind their latest compatible versions. → #15; `flutter_lints` 5 → 6 (major) → #16
+6. **Outdated packages:** `flutter_lints` 5 → 6 (major) → #16. The minor and patch updates are done (#15).
 7. **Ten `// ignore: deprecated_member_use` lines** on `package:flutter/material.dart` imports hide every deprecation on those lines. → #9
 8. **`environment.sdk: ^3.1.1`** is lower than the dependency graph needs, and it pins language version 3.1. → #11
 9. **Folder layout** doesn't match the layers, and only review enforces the dependency rule and the file-size limit. → #18
