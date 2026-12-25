@@ -6,7 +6,6 @@ import 'contrast_ratio.dart';
 
 const _scheme = AppColorScheme.dark;
 const _textMinimum = 4.5;
-const _measuredSignalOnBackground = 2.96;
 
 final _surfaces = <String, Color>{
   'surface': _scheme.surface,
@@ -23,6 +22,12 @@ final _textPairs = <String, (Color, Color)>{
   },
   'onPrimary on primary': (_scheme.onPrimary, _scheme.primary),
   'onError on error': (_scheme.onError, _scheme.error),
+  'primary on surface': (_scheme.primary, _scheme.surface),
+  'primary on surfaceContainer': (_scheme.primary, _scheme.surfaceContainer),
+  'primary on surfaceContainerHighest': (
+    _scheme.primary,
+    _scheme.surfaceContainerHighest,
+  ),
   'error on surface': (_scheme.error, _scheme.surface),
   'error on surfaceContainer': (_scheme.error, _scheme.surfaceContainer),
 };
@@ -40,13 +45,19 @@ void main() {
     });
   });
 
-  test('AC-8: signal red on the background is never a text color', () {
+  test('AC-8: the accent can be text and a component border', () {
     final ratio = contrastRatio(_scheme.primary, _scheme.surface);
 
-    expect(ratio, lessThan(_textMinimum));
-    // The spec's #B3202A measures 2.96:1, just under the 3:1 component
-    // threshold. Pinned so any palette change here is a conscious one; the
-    // designer decides on the PR whether to keep it.
-    expect(ratio, closeTo(_measuredSignalOnBackground, 0.01));
+    expect(ratio, greaterThanOrEqualTo(_textMinimum));
+  });
+
+  test('AC-3b: white text on the accent fails 4.5:1, so onAccent is dark', () {
+    const white = Color(0xFFFFFFFF);
+
+    expect(contrastRatio(white, _scheme.primary), lessThan(_textMinimum));
+    expect(
+      contrastRatio(_scheme.onPrimary, _scheme.primary),
+      greaterThanOrEqualTo(_textMinimum),
+    );
   });
 }

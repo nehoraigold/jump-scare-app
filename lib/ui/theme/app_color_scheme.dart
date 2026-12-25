@@ -10,8 +10,8 @@ abstract final class AppColorScheme {
 
   static const ColorScheme dark = ColorScheme(
     brightness: Brightness.dark,
-    primary: AppColors.signal,
-    onPrimary: AppColors.onSignal,
+    primary: AppColors.accent,
+    onPrimary: AppColors.onAccent,
     secondary: AppColors.surfaceHigh,
     onSecondary: AppColors.textPrimary,
     error: AppColors.error,

@@ -59,7 +59,7 @@ void main() {
 
     expect(_inPlayback(find.byType(FractionallySizedBox)), findsNothing);
     expect(sized.constraints, const BoxConstraints(maxWidth: 300));
-    expect(_panelDecoration(tester).borderRadius, BorderRadius.circular(12));
+    expect(_panelDecoration(tester).borderRadius, BorderRadius.circular(16));
     expect(padding.padding, const EdgeInsets.all(20));
   });
 

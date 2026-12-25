@@ -8,15 +8,15 @@ import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _palette = {
-  'background': (AppColors.background, Color(0xFF0B0B0D)),
-  'surface': (AppColors.surface, Color(0xFF16161A)),
-  'surfaceHigh': (AppColors.surfaceHigh, Color(0xFF1F1F25)),
-  'outline': (AppColors.outline, Color(0xFF2E2E36)),
-  'signal': (AppColors.signal, Color(0xFFB3202A)),
-  'onSignal': (AppColors.onSignal, Color(0xFFF5F1EC)),
-  'textPrimary': (AppColors.textPrimary, Color(0xFFE8E4DE)),
-  'textMuted': (AppColors.textMuted, Color(0xFFA09A92)),
-  'error': (AppColors.error, Color(0xFFE5736F)),
+  'background': (AppColors.background, Color(0xFF08090D)),
+  'surface': (AppColors.surface, Color(0xFF171923)),
+  'surfaceHigh': (AppColors.surfaceHigh, Color(0xFF20212B)),
+  'outline': (AppColors.outline, Color(0xFF2D2F3D)),
+  'accent': (AppColors.accent, Color(0xFFA78BFA)),
+  'onAccent': (AppColors.onAccent, Color(0xFF08090D)),
+  'textPrimary': (AppColors.textPrimary, Color(0xFFFFFFFF)),
+  'textMuted': (AppColors.textMuted, Color(0xFFA1A1AA)),
+  'error': (AppColors.error, Color(0xFFF87171)),
 };
 
 void main() {
@@ -34,8 +34,8 @@ void main() {
     });
   });
 
-  test('AC-5: radii are 12, spacing and sizes are unchanged', () {
-    expect(AppRadius.card, 12);
+  test('AC-5: the card radius is 16, spacing and sizes are unchanged', () {
+    expect(AppRadius.card, 16);
     expect(AppRadius.button, 12);
     expect(AppSpacing.xs, 4);
     expect(AppSpacing.sm, 8);

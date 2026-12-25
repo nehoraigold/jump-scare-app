@@ -11,7 +11,7 @@ const _widgetImport = "import 'package:material_ui/material_ui.dart';\n";
 
 const _forbiddenLines = [
   'color: Colors.red,',
-  'color: AppColors.signal,',
+  'color: AppColors.accent,',
   "fontFamily: 'X',",
   'fontFamily: "X",',
   'width: 300,',
