@@ -3,7 +3,7 @@ import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:jump_scare_app/ui/components/scare_summary.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 
@@ -69,7 +69,7 @@ void main() {
     await tester.pump();
 
     expect(tester.takeException(), isNull);
-    expect(find.byTooltip(PlaybackComponent.pauseLabel), findsOneWidget);
+    expect(find.byTooltip(PlaybackControl.pauseLabel), findsOneWidget);
   });
 
   testWidgets('AC-23 and #52 AC-10: the About tab fits at text scale 2.0', (

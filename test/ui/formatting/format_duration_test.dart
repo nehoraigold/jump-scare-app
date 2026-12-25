@@ -38,4 +38,27 @@ void main() {
       );
     });
   });
+
+  group('formatCountdown', () {
+    test('#105 AC-23: mm:ss under an hour, h:mm:ss from an hour up', () {
+      const cases = [
+        (Duration(seconds: 42), '00:42'),
+        (Duration(minutes: 59, seconds: 59), '59:59'),
+        (Duration(hours: 1), '1:00:00'),
+        (Duration(hours: 1, minutes: 3, seconds: 5), '1:03:05'),
+        (Duration.zero, '00:00'),
+      ];
+
+      for (final (duration, text) in cases) {
+        expect(formatCountdown(duration), text, reason: '$duration');
+      }
+    });
+
+    test('#105: a negative countdown throws ArgumentError', () {
+      expect(
+        () => formatCountdown(const Duration(seconds: -1)),
+        throwsArgumentError,
+      );
+    });
+  });
 }

@@ -22,20 +22,24 @@ void main() {
     expect(_textTheme.labelLarge?.letterSpacing, 1.2);
   });
 
-  test('AC-4: the countdown style is 96 in E1234', () {
-    expect(AppTypography.countdown.fontFamily, 'E1234');
-    expect(AppTypography.countdown.fontSize, 96);
+  test('#105: the countdown is 72/w600 with tabular figures, system font', () {
+    const style = AppTypography.countdown;
+
+    expect(style.fontFamily, isNull);
+    expect(style.fontSize, 72);
+    expect(style.fontWeight, FontWeight.w600);
+    expect(style.fontFeatures, [const FontFeature.tabularFigures()]);
+    expect(style.color, isNull, reason: 'the hero picks the color');
   });
 
-  test('AC-4: the timer style is 28/w700 in E1234 on onPrimary', () {
+  test('the label style is labelLarge in onSurfaceVariant', () {
     final theme = AppTheme.build();
 
-    final style = AppTypography.timer(theme);
+    final style = AppTypography.label(theme);
 
-    expect(style.fontFamily, 'E1234');
-    expect(style.fontSize, 28);
-    expect(style.fontWeight, FontWeight.w700);
-    expect(style.color, theme.colorScheme.onPrimary);
+    expect(style.fontSize, theme.textTheme.labelLarge?.fontSize);
+    expect(style.letterSpacing, theme.textTheme.labelLarge?.letterSpacing);
+    expect(style.color, theme.colorScheme.onSurfaceVariant);
   });
 
   test('the muted style is bodyLarge in onSurfaceVariant', () {

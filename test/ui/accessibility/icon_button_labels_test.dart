@@ -1,6 +1,6 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
@@ -49,7 +49,7 @@ void main() {
 
     final names = _iconButtonNames(tester);
     expect(names, everyElement(isNotEmpty));
-    expect(names, contains(PlaybackComponent.pauseLabel));
+    expect(names, contains(PlaybackControl.pauseLabel));
     semantics.dispose();
   });
 
@@ -60,11 +60,11 @@ void main() {
     await _openMovie(tester);
     await watchMovie(tester);
 
-    await tester.tap(find.byTooltip(PlaybackComponent.pauseLabel));
+    await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
     await tester.pump();
 
-    expect(_iconButtonNames(tester), contains(PlaybackComponent.playLabel));
-    expect(find.byTooltip(PlaybackComponent.pauseLabel), findsNothing);
+    expect(_iconButtonNames(tester), contains(PlaybackControl.playLabel));
+    expect(find.byTooltip(PlaybackControl.pauseLabel), findsNothing);
     semantics.dispose();
   });
 }

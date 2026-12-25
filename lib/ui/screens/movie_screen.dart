@@ -3,9 +3,12 @@ import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/jump_scare_tally.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/playback_control.dart';
+import 'package:jump_scare_app/ui/components/playback_progress.dart';
 import 'package:jump_scare_app/ui/components/primary_action_button.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/components/scare_summary.dart';
+import 'package:jump_scare_app/ui/components/section_heading.dart';
 import 'package:jump_scare_app/ui/navigation/ready_route.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
@@ -25,34 +28,35 @@ class MovieScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final playback = context.watch<PlaybackController>();
+    return Scaffold(
+      body: SafeArea(
+        child: playback.hasStarted
+            ? _TimerLayout(movie.title, playback)
+            : _idleLayout(context),
+      ),
+    );
+  }
+
+  Widget _idleLayout(BuildContext context) {
     final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
     final blocks = <Widget>[
       _TitleRow(movie.title),
-      if (playback.hasStarted)
-        const PlaybackComponent()
-      else
-        ..._idleBlocks(context),
-      if (jumpScares.isNotEmpty) const _SectionHeading(jumpScaresHeading),
+      ..._idleBlocks(context),
+      if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),
     ];
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.screenEdge),
-          child: ListView.separated(
-            itemCount: blocks.length,
-            itemBuilder: (_, index) => blocks[index],
-            separatorBuilder: (_, _) =>
-                const SizedBox(height: AppSpacing.stackGap),
-          ),
-        ),
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.screenEdge),
+      child: ListView.separated(
+        itemCount: blocks.length,
+        itemBuilder: (_, index) => blocks[index],
+        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.stackGap),
       ),
     );
   }
 
   List<Widget> _idleBlocks(BuildContext context) {
     final tally = JumpScareTally(movie.jumpScares);
-    final theme = Theme.of(context);
     return [
       if (!tally.isEmpty) ScareSummary(tally),
       PrimaryActionButton(
@@ -63,10 +67,50 @@ class MovieScreen extends StatelessWidget {
       Text(
         watchHint,
         textAlign: TextAlign.center,
-        style: AppTypography.muted(theme),
+        style: AppTypography.muted(Theme.of(context)),
       ),
     ];
   }
+}
+
+/// Keeps the control in thumb reach, and scrolls rather than overflow.
+class _TimerLayout extends StatelessWidget {
+  const _TimerLayout(this.title, this.playback);
+
+  final String title;
+  final PlaybackController playback;
+
+  @override
+  Widget build(BuildContext context) => CustomScrollView(
+    slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.screenEdge),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _TitleRow(title),
+              const Spacer(),
+              ScareCountdownHero(countdown: playback.countdown),
+              const SizedBox(height: AppSpacing.xl),
+              PlaybackProgress(
+                progress: playback.progress,
+                elapsed: playback.elapsed,
+              ),
+              const Spacer(),
+              Center(
+                child: PlaybackControl(
+                  isPlaying: playback.isPlaying,
+                  onPressed: playback.toggle,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 class _TitleRow extends StatelessWidget {
@@ -87,27 +131,4 @@ class _TitleRow extends StatelessWidget {
       ),
     ],
   );
-}
-
-/// Upper case only on screen, so screen readers say the words instead of
-/// spelling them out.
-class _SectionHeading extends StatelessWidget {
-  const _SectionHeading(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Semantics(
-      header: true,
-      child: Text(
-        text.toUpperCase(),
-        semanticsLabel: text,
-        style: theme.textTheme.labelLarge?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
 }

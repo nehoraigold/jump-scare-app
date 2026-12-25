@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/haptic_status_card.dart';
 import 'package:jump_scare_app/ui/components/haptic_status_message.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:jump_scare_app/ui/screens/ready_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -79,7 +79,7 @@ void main() {
 
     expect(find.byType(ReadyScreen), findsNothing);
     expect(find.byType(MovieScreen), findsOneWidget);
-    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(app.clock.isRunning, isTrue);
   });
 

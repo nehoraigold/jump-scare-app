@@ -5,9 +5,6 @@ import 'package:material_ui/material_ui.dart';
 /// colors. Upper-casing `label` text is the widget's job, since [TextStyle]
 /// can't transform case.
 abstract final class AppTypography {
-  /// Must match the family declared under `fonts:` in `pubspec.yaml`.
-  static const String countdownFontFamily = 'E1234';
-
   static const TextTheme textTheme = TextTheme(
     displaySmall: TextStyle(
       fontSize: 28,
@@ -24,18 +21,19 @@ abstract final class AppTypography {
     ),
   );
 
+  /// Tabular figures keep every digit the same width, so the countdown
+  /// doesn't jitter as it ticks.
   static const TextStyle countdown = TextStyle(
-    fontFamily: countdownFontFamily,
-    fontSize: 96,
+    fontSize: 72,
+    fontWeight: FontWeight.w600,
+    fontFeatures: [FontFeature.tabularFigures()],
   );
-
-  static TextStyle timer(ThemeData theme) =>
-      theme.textTheme.displaySmall!.copyWith(
-        fontFamily: countdownFontFamily,
-        color: theme.colorScheme.onPrimary,
-      );
 
   /// Secondary body text: hints, labels and descriptions.
   static TextStyle muted(ThemeData theme) => theme.textTheme.bodyLarge!
+      .copyWith(color: theme.colorScheme.onSurfaceVariant);
+
+  /// The `label` role: small muted headings, upper-cased by the widget.
+  static TextStyle label(ThemeData theme) => theme.textTheme.labelLarge!
       .copyWith(color: theme.colorScheme.onSurfaceVariant);
 }

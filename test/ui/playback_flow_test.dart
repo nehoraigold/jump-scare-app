@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../fakes/scare_at.dart';
@@ -26,7 +26,7 @@ void main() {
     await _openMovie(tester, _movieA.title);
 
     expect(find.text(_watchMovie), findsOneWidget);
-    expect(find.byType(PlaybackComponent), findsNothing);
+    expect(find.byType(ScareCountdownHero), findsNothing);
   });
 
   testWidgets('AC-35: watching shows playback, and its toggle pauses/resumes', (
@@ -35,15 +35,15 @@ void main() {
     final app = await _openMovie(tester, _movieA.title);
     await _watch(tester);
 
-    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(find.text(_start), findsOneWidget);
     expect(app.clock.isRunning, isTrue);
 
-    await tester.tap(find.byIcon(Icons.pause));
+    await tester.tap(find.byIcon(Icons.pause_rounded));
     await tester.pump();
     expect(app.clock.isRunning, isFalse);
 
-    await tester.tap(find.byIcon(Icons.play_arrow));
+    await tester.tap(find.byIcon(Icons.play_arrow_rounded));
     await tester.pump();
     expect(app.clock.isRunning, isTrue);
   });

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/theme/app_colors.dart';
+import 'package:jump_scare_app/ui/theme/app_motion.dart';
 import 'package:jump_scare_app/ui/theme/app_radius.dart';
 import 'package:jump_scare_app/ui/theme/app_sizes.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
@@ -45,7 +46,8 @@ void main() {
     expect(AppSpacing.screenEdge, 20);
     expect(AppSpacing.stackGap, 16);
     expect(AppSizes.statusIcon, 48);
-    expect(AppSizes.timerPanelMaxWidth, 300);
+    expect(AppSizes.progressBar, 6);
+    expect(AppMotion.fade, const Duration(milliseconds: 150));
   });
 
   test('AC-9: the shadow and seed-era color tokens are gone', () {

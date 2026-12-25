@@ -4,7 +4,7 @@ import 'package:jump_scare_app/application/haptic_check_controller.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/haptic_status_card.dart';
 import 'package:jump_scare_app/ui/components/haptic_status_message.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:jump_scare_app/ui/screens/ready_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -90,7 +90,7 @@ void main() {
 
     await tapAndSettle(tester, startButton);
 
-    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.byType(ScareCountdownHero), findsOneWidget);
     expect(app.clock.isRunning, isTrue);
   });
 

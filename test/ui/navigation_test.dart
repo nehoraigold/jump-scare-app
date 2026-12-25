@@ -42,7 +42,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await watchMovie(tester);
-      expect(find.byIcon(Icons.pause), findsOneWidget);
+      expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
 

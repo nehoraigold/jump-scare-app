@@ -31,7 +31,7 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 
 ### Merge conflicts
 
-GitHub doesn't run `pull_request` workflows on a PR that conflicts with `main`, so neither the reviewers nor `changes-requested` can reach it. Instead, after every merge, `agent-on-merge.yml` finds open agent PRs that now conflict and dispatches `agent-fix-conflicts.yml`. In that run, the developer merges `main` into the branch (see "Merge conflicts" in its role file). The owner can also run that workflow by hand, with a PR number.
+GitHub doesn't run `pull_request` workflows on a PR that conflicts with `main`, so neither the reviewers nor `changes-requested` can reach it. Instead, `agent-find-conflicts.yml` finds open agent PRs that conflict and dispatches `agent-fix-conflicts.yml` for each. It runs after every merge, after every developer run, after every conflict fix, and in the pipeline sweep every 4 hours. Each PR gets at most one fix per version of `main`, so a conflict that a fix couldn't resolve doesn't start an endless loop. In that run, the developer merges `main` into the branch (see "Merge conflicts" in its role file). The owner can also run that workflow by hand, with a PR number.
 
 ### Failed runs
 

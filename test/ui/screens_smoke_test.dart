@@ -2,7 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/ui/components/movie_card.dart';
 import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
-import 'package:jump_scare_app/ui/components/playback_component.dart';
+import 'package:jump_scare_app/ui/components/playback_progress.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/screens/about_screen.dart';
 import 'package:jump_scare_app/ui/screens/main_screen.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
@@ -82,10 +83,18 @@ void main() {
       );
     });
 
-    testWidgets('AC-9: PlaybackComponent', (tester) async {
+    testWidgets('AC-9: ScareCountdownHero', (tester) async {
       await _expectRendersCleanly(
         tester,
-        const PlaybackComponent(),
+        const ScareCountdownHero(countdown: null),
+        find.text(ScareCountdownHero.noMoreLabel.toUpperCase()),
+      );
+    });
+
+    testWidgets('AC-9: PlaybackProgress', (tester) async {
+      await _expectRendersCleanly(
+        tester,
+        const PlaybackProgress(progress: 0, elapsed: Duration.zero),
         find.text('0:00:00'),
       );
     });

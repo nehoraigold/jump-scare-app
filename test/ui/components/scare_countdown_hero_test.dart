@@ -1,0 +1,119 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/domain/scare_countdown.dart';
+import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
+import 'package:jump_scare_app/ui/theme/app_motion.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../fakes/scare_at.dart';
+import 'component_harness.dart';
+
+const _next = 'NEXT WARNING IN';
+const _now = 'JUMP SCARE NOW';
+const _noMore = 'NO MORE WARNINGS';
+const _heroLabel = '42 seconds to the next warning';
+
+ScareCountdown _left(int value) =>
+    ScareCountdown.until(seconds(value), elapsed: Duration.zero);
+
+Future<void> _pumpHero(WidgetTester tester, ScareCountdown? countdown) =>
+    pumpComponent(tester, ScareCountdownHero(countdown: countdown));
+
+Color? _colorOf(WidgetTester tester, String text) =>
+    DefaultTextStyle.of(tester.element(find.text(text))).style.color;
+
+ColorScheme _scheme(WidgetTester tester) =>
+    appTheme(tester, find.byType(ScareCountdownHero)).colorScheme;
+
+final _numberStyleFinder = find.descendant(
+  of: find.byType(ScareCountdownHero),
+  matching: find.byType(AnimatedDefaultTextStyle),
+);
+
+AnimatedDefaultTextStyle _numberStyle(WidgetTester tester) =>
+    tester.widget(_numberStyleFinder);
+
+void main() {
+  testWidgets('AC-4: with no scare left only the label shows', (tester) async {
+    await _pumpHero(tester, null);
+
+    expect(find.text(_noMore), findsOneWidget);
+    expect(_numberStyleFinder, findsNothing);
+  });
+
+  testWidgets('AC-7: the number reads in words and is not a live region', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpHero(tester, _left(42));
+
+    expect(find.text('00:42'), findsOneWidget);
+    expect(find.bySemanticsLabel('00:42'), findsNothing);
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(_heroLabel)),
+      isSemantics(isLiveRegion: false),
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('AC-10: 11 s and 10 s are normal, 9 s is the warning', (
+    tester,
+  ) async {
+    for (final seconds in [11, 10]) {
+      await _pumpHero(tester, _left(seconds));
+      await tester.pumpAndSettle();
+      expect(find.text(_next), findsOneWidget);
+      expect(_colorOf(tester, '00:$seconds'), _scheme(tester).onSurface);
+    }
+
+    await _pumpHero(tester, _left(9));
+    await tester.pumpAndSettle();
+
+    expect(find.text(_now), findsOneWidget);
+    expect(_colorOf(tester, '00:09'), _scheme(tester).error);
+  });
+
+  testWidgets('AC-11: the colour fades over 150 ms and then stops', (
+    tester,
+  ) async {
+    await _pumpHero(tester, _left(10));
+    expect(_numberStyle(tester).duration, AppMotion.fade);
+
+    await _pumpHero(tester, _left(9));
+    await tester.pump(const Duration(milliseconds: 75));
+    expect(_colorOf(tester, '00:09'), isNot(_scheme(tester).error));
+
+    await tester.pumpAndSettle();
+    expect(_colorOf(tester, '00:09'), _scheme(tester).error);
+    expect(tester.binding.hasScheduledFrame, isFalse);
+  });
+
+  testWidgets('AC-11: with reduce motion the colour changes at once', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await _pumpHero(tester, _left(10));
+
+    await _pumpHero(tester, _left(9));
+    await tester.pump();
+
+    expect(_numberStyle(tester).duration, Duration.zero);
+    expect(_colorOf(tester, '00:09'), _scheme(tester).error);
+  });
+
+  testWidgets('AC-12: only the label line is a live region', (tester) async {
+    final semantics = tester.ensureSemantics();
+    for (final (countdown, label) in [
+      (_left(9), ScareCountdownHero.imminentLabel),
+      (null, ScareCountdownHero.noMoreLabel),
+    ]) {
+      await _pumpHero(tester, countdown);
+      expect(
+        tester.getSemantics(find.bySemanticsLabel(label)),
+        isSemantics(isLiveRegion: true),
+      );
+    }
+    semantics.dispose();
+  });
+}
