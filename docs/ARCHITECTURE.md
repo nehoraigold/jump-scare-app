@@ -294,20 +294,19 @@ classDiagram
 The code predates these rules. Every item has a `tech-debt` issue. Whoever fixes an item removes it from this list in the same PR.
 
 1. **Unpinned toolchain.** CI installs the latest `stable` Flutter, and the committed `pubspec.lock` doesn't match it, so a `pub get` on CI rewrites about 20 entries. → #13
-2. **Movie loading.** `lib/http/client.dart` hard-codes an ngrok host over plain `http`, exposes a global singleton (`final client`), and ignores non-200 responses and bad JSON. `MainScreen` calls `client.getMovies()` and uses `debugPrint`. Release builds lack the Android `INTERNET` permission. → #4 (PR #19)
-3. **`AppState`** mixes movie selection, the playback clock and haptics (breaks SRP). It builds the concrete `Metronome` and calls `HapticFeedback` directly (breaks DIP), so it can't be tested. Playback isn't reset when the movie changes. A jump scare only fires when a tick lands on exactly its second, so a late tick skips it. → #5
-4. **DRY and dead code.** Duration formatting is duplicated in `jump_scare_tile.dart` and `utils.dart`. `watch_movie_screen.dart` is entirely commented out. `english_words` is unused. `MoviesScreen` copies the movie list into its state (the copy goes stale) and filters inside the widget. → #6
-5. **Unused `google_fonts`** pulls in `path_provider` and its native plugins, and is 3 major versions behind. → #14
-6. **Outdated packages:** `flutter_lints` 5 → 6 (major) → #16. The minor and patch updates are done (#15).
-7. **Ten `// ignore: deprecated_member_use` lines** on `package:flutter/material.dart` imports hide every deprecation on those lines. → #9
-8. **`environment.sdk: ^3.1.1`** is lower than the dependency graph needs, and it pins language version 3.1. → #11
-9. **Folder layout** doesn't match the layers, and only review enforces the dependency rule and the file-size limit. → #18
-10. **Navigation.** `MainScreen` swaps `MovieScreen` in place, so the system Back gesture leaves the app. The tab `switch` throws `UnimplementedError` (breaks open/closed). The root widgets keep the template names `MyApp` and `MyHomePage`. → #20
-11. **Magic values.** Colors, sizes, radii, shadows, padding and the `'E1234'` font family string are hard-coded in widgets, and `ThemeData` is built inline in `main.dart`. → #21
-12. **Lint rules** are the unmodified Flutter template. Strict casts, unhandled futures and immutability aren't checked. → #22
-13. **Test coverage is about 10%** (see the baseline below). There is no coverage gate, there are no widget tests for most UI, and there are no golden tests. → #17, #23, #24
+2. **`AppState`** mixes movie selection, the playback clock and haptics (breaks SRP). It builds the concrete `Metronome` and calls `HapticFeedback` directly (breaks DIP), so it can't be tested. Playback isn't reset when the movie changes. A jump scare only fires when a tick lands on exactly its second, so a late tick skips it. → #5
+3. **DRY and dead code.** Duration formatting is duplicated in `jump_scare_tile.dart` and `utils.dart`. `watch_movie_screen.dart` is entirely commented out. `english_words` is unused. `MoviesScreen` copies the movie list into its state (the copy goes stale) and filters inside the widget. → #6
+4. **Unused `google_fonts`** pulls in `path_provider` and its native plugins, and is 3 major versions behind. → #14
+5. **Outdated packages:** `flutter_lints` 5 → 6 (major) → #16. The minor and patch updates are done (#15).
+6. **Ten `// ignore: deprecated_member_use` lines** on `package:flutter/material.dart` imports hide every deprecation on those lines. → #9
+7. **`environment.sdk: ^3.1.1`** is lower than the dependency graph needs, and it pins language version 3.1. → #11
+8. **Folder layout** doesn't match the layers, and only review enforces the dependency rule and the file-size limit. → #18
+9. **Navigation.** `MainScreen` swaps `MovieScreen` in place, so the system Back gesture leaves the app. The tab `switch` throws `UnimplementedError` (breaks open/closed). The root widgets keep the template names `MyApp` and `MyHomePage`. → #20
+10. **Magic values.** Colors, sizes, radii, shadows, padding and the `'E1234'` font family string are hard-coded in widgets. `ThemeData` lives in `lib/ui/theme/app_theme.dart` but still has no dark variant. → #21
+11. **Lint rules** are the unmodified Flutter template. Strict casts, unhandled futures and immutability aren't checked. → #22
+12. **Test coverage is about 10%** (see the baseline below). There is no coverage gate, there are no widget tests for most UI, and there are no golden tests. → #17, #23, #24
 
-Fixed since the list was written: the broken build and the template widget test (#3, PR #8), and `_MoviesScreenState` taking data through its constructor (#3).
+Fixed since the list was written: the broken build and the template widget test (#3, PR #8), `_MoviesScreenState` taking data through its constructor (#3), and movie loading through a hard-coded global HTTP client (#4, PR #19).
 
 ## Tech-debt roadmap
 
@@ -316,21 +315,21 @@ The owner's goal is a clean codebase with no tech debt. The issues below clear t
 | # | Issue | Priority | Depends on | Clears |
 |---|---|---|---|---|
 | 1 | #13 Pin the Flutter version in CI and commit a matching lockfile | P1 | none | 1 |
-| 2 | #4 Put movie loading behind an interface (PR #19 open) | P1 | none | 2 |
-| 3 | #14 Remove the unused `google_fonts` dependency | P2 | none | 5 |
-| 4 | #16 Upgrade `flutter_lints` to 6.0.0 | P2 | #13 | 6 (part) |
-| 5 | #15 Apply all minor and patch dependency updates | P2 | #13, #14 | 6 (part) |
-| 6 | #17 Add a CI coverage gate that counts untested files | P2 | #13 | 13 (part) |
-| 7 | #9 Migrate to `material_ui` and remove the suppressions | P2 | #13 | 7 |
-| 8 | #5 Split `AppState` into selection, playback clock and alert | P2 | #4 | 3 |
-| 9 | #6 Remove duplicated duration formatting and dead code | P3 | #4 | 4 |
-| 10 | #11 Raise the pubspec SDK constraint | P3 | #9 | 8 |
-| 11 | #22 Enforce the code standards with stricter analyzer rules | P2 | #16, #5, #6, #11 | 12 |
-| 12 | #18 Move UI into `lib/ui/` and enforce the layer rule with a test | P2 | #5, #6, #11 | 9 |
-| 13 | #20 Make navigation route-based | P2 | #18 | 10 |
-| 14 | #21 Move hard-coded design values into theme tokens | P2 | #18 | 11 |
-| 15 | #23 Widget tests for the remaining screens and components | P2 | #17, #18, #20 | 13 (part) |
-| 16 | #24 Golden tests for every screen and component state | P3 | #21, #23 | 13 (part) |
+| 2 | #4 Put movie loading behind an interface (PR #19) | P1 | none | done |
+| 3 | #14 Remove the unused `google_fonts` dependency | P2 | none | 4 |
+| 4 | #16 Upgrade `flutter_lints` to 6.0.0 | P2 | #13 | 5 (part) |
+| 5 | #15 Apply all minor and patch dependency updates | P2 | #13, #14 | 5 (part) |
+| 6 | #17 Add a CI coverage gate that counts untested files | P2 | #13 | 12 (part) |
+| 7 | #9 Migrate to `material_ui` and remove the suppressions | P2 | #13 | 6 |
+| 8 | #5 Split `AppState` into selection, playback clock and alert | P2 | #4 | 2 |
+| 9 | #6 Remove duplicated duration formatting and dead code | P3 | #4 | 3 |
+| 10 | #11 Raise the pubspec SDK constraint | P3 | #9 | 7 |
+| 11 | #22 Enforce the code standards with stricter analyzer rules | P2 | #16, #5, #6, #11 | 11 |
+| 12 | #18 Move UI into `lib/ui/` and enforce the layer rule with a test | P2 | #5, #6, #11 | 8 |
+| 13 | #20 Make navigation route-based | P2 | #18 | 9 |
+| 14 | #21 Move hard-coded design values into theme tokens | P2 | #18 | 10 |
+| 15 | #23 Widget tests for the remaining screens and components | P2 | #17, #18, #20 | 12 (part) |
+| 16 | #24 Golden tests for every screen and component state | P3 | #21, #23 | 12 (part) |
 
 ```mermaid
 flowchart LR
@@ -358,7 +357,7 @@ flowchart LR
     i23 --> i24
 ```
 
-**Sequencing rules.** #11 reformats every file and #18 moves every UI file. Neither should run alongside another open PR on `lib/`. Each new ADR takes the next free number on `main` when its PR opens: #4 takes ADR-002 and ADR-003, and #5, #9, #11 and #13 each add one.
+**Sequencing rules.** #11 reformats every file and #18 moves every UI file. Neither should run alongside another open PR on `lib/`. Each new ADR takes the next free number on `main` when its PR opens: #13 took ADR-002, #4 takes ADR-003 and ADR-004, and #5, #9 and #11 each add one.
 
 ### Coverage baseline (`main` at `eacd8c1`)
 
@@ -391,3 +390,9 @@ Record each significant decision as `### ADR-NNN: Title` with **Context / Decisi
 
 ### ADR-002: Pin the Flutter toolchain in one composite action
 **Context:** CI installed whatever Flutter was current on `stable`. Flutter 3.47 turned `main` red without a code change, and the committed `pubspec.lock` was never the one CI tested. **Decision:** Pin one exact Flutter version in `.github/actions/setup-flutter/action.yml`, which every workflow that needs Flutter uses. CI runs `flutter pub get --enforce-lockfile`. Bumps happen only in a dedicated PR (see `docs/TESTING.md`). Rejected: `environment.flutter` + `flutter-version-file` (couples the pin to pub's loose constraint resolution and collides with `environment` changes), a repository variable (lives outside the repo, so a bump isn't reviewed), and repeating the version in each workflow (not DRY). **Consequences:** Builds are reproducible and toolchain changes get reviewed. Someone has to bump the version deliberately, and local developers should use the same version.
+
+### ADR-003: Backend URL is build-time configuration, HTTPS only
+**Context:** The backend host was hard-coded (a temporary ngrok host over plain `http`). **Decision:** The base URL comes from `--dart-define=BACKEND_URL=https://<host>/`. The composition root validates it with `BackendUri.parse`: it must be absolute, use `https`, have a host, and have no query or fragment. A missing or invalid value fails fast at startup with a message naming `BACKEND_URL`. **Consequences:** No host is committed, and each build targets its backend explicitly. Local development against an `http://` backend needs a TLS tunnel. Relaxing HTTPS-only needs a new ADR.
+
+### ADR-004: Ports report failures as sealed exception types
+**Context:** Callers must handle every way a port can fail, and the UI must show a distinct message per failure. **Decision:** A port documents one `sealed` exception base (for example `MovieLoadFailure`) and its implementations translate every expected error into a subtype of it. Nothing else may escape, except `Error`s, which are bugs. Dart requires a sealed class's subtypes to live in the same library, so a sealed hierarchy may share one file. This is the only exception to "one public type per file". **Consequences:** `switch` over a failure is checked for exhaustiveness by the compiler, and adding a failure type breaks every switch that must handle it.

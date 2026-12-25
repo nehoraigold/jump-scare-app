@@ -13,7 +13,7 @@ flutter analyze                      # CI fails on any warning
 flutter test                         # all tests
 flutter test --coverage              # writes coverage/lcov.info
 flutter test --update-goldens        # only when a UI change is intended and approved
-flutter run -d chrome                # run the web build locally
+flutter run -d chrome --dart-define=BACKEND_URL=https://<host>/   # run the web build locally (HTTPS backend required)
 ```
 
 CI uses Flutter **3.50.4**, pinned in `.github/actions/setup-flutter/action.yml`. Use the same version locally. To bump it, follow the procedure under "Toolchain" in `docs/TESTING.md`.
