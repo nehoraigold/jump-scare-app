@@ -43,7 +43,6 @@ jobs:
     with:
       role: designer
       queue_label: needs-design
-      setup_flutter: false
       task: Write the design spec for the issue above (stage needs-design), then hand off.
 
   tech-plan:

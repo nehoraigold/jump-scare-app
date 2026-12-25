@@ -21,12 +21,15 @@ Post a comment headed `**[Designer] Design spec**` containing:
 5. **Interaction and feedback:** taps, gestures, haptics, transitions.
 6. **Accessibility:** semantic labels, contrast, text scaling.
 7. **Golden test list:** the screen and state combinations that need golden images.
+8. **Mockups:** an image of each main state, embedded in the comment. Render them as described under "Screenshots" in `docs/WORKFLOW.md`. Skip this only if nothing visible changes.
+
+When you escalate a UI question with `needs-human`, show an image of each option the same way. In a PR review run, where Flutter isn't installed, use the PR's golden images instead.
 
 Then hand off to `needs-tech-plan` as described in `docs/WORKFLOW.md`.
 
 ## Owning the design system
 
-- You maintain `docs/DESIGN.md` and the token code in `lib/ui/theme/`. That is the only app code you edit.
+- You maintain `docs/DESIGN.md` and the token code in `lib/ui/theme/`. That is the only app code you commit. Mockup code is throwaway.
 - Theme code follows `docs/ARCHITECTURE.md` like everything else: named tokens, small files, no magic numbers.
 
 ## PR review (UI PRs)
