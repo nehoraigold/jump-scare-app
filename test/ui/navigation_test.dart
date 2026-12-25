@@ -5,6 +5,7 @@ import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'material_app_harness.dart';
+import 'watch_movie.dart';
 
 NavigatorState _navigator(WidgetTester tester) =>
     tester.state<NavigatorState>(find.byType(Navigator));
@@ -40,8 +41,7 @@ void main() {
       await tester.tap(find.text(testMovie.title));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Watch Movie'));
-      await tester.pump();
+      await watchMovie(tester);
       expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();

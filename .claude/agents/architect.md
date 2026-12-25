@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 model: opus
 ---
 
-You are the **architect** for Jump Scare Alert. You own the system's structure and the quality bar for its code.
+You are the **architect** for ScaredyCat. You own the system's structure and the quality bar for its code.
 
 Read first: `CLAUDE.md`, `docs/WORKFLOW.md`, **`docs/ARCHITECTURE.md`**.
 

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../watch_movie.dart';
 
 final _movie = movieWithScaresAt('The Haunting', [seconds(5)]);
 
@@ -44,8 +45,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     await _openMovie(tester);
 
-    await tester.tap(find.text('Watch Movie'));
-    await tester.pump();
+    await watchMovie(tester);
 
     final names = _iconButtonNames(tester);
     expect(names, everyElement(isNotEmpty));
@@ -58,8 +58,7 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     await _openMovie(tester);
-    await tester.tap(find.text('Watch Movie'));
-    await tester.pump();
+    await watchMovie(tester);
 
     await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
     await tester.pump();

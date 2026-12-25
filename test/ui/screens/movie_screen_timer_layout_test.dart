@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 import '../large_text_phone.dart';
+import '../watch_movie.dart';
 
 final _movie = movieWithScaresAt('The Haunting of Hill House', [
   const Duration(hours: 1, minutes: 30),
@@ -17,10 +18,8 @@ Future<void> _playAt42Seconds(WidgetTester tester) async {
   final app = AppHarness([_movie]);
   await app.pump(tester);
   await app.openMovie(tester, _movie.title);
-  final watch = find.text(MovieScreen.watchLabel);
-  await tester.scrollUntilVisible(watch, 100);
-  await tester.tap(watch);
-  await tester.pump();
+  await tester.scrollUntilVisible(find.text(MovieScreen.watchLabel), 100);
+  await watchMovie(tester);
   app.clock.tickAt(seconds(42));
   await tester.pumpAndSettle();
 }

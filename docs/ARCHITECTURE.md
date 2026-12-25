@@ -101,6 +101,8 @@ The composition root injects a factory for each collaborator a state holder owns
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
 
+Every vibration goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
+
 Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
 
 Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks only trigger re-evaluation, and `PlaybackController` alerts for every jump scare crossed since its last check (why: #5).
@@ -160,7 +162,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #107 and #115.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #107, #110 and #115.
 
 ```mermaid
 classDiagram
@@ -189,6 +191,11 @@ classDiagram
             <<interface>>
             +warn(JumpScare jumpScare)
         }
+        class HapticDevice {
+            <<interface>>
+            +bool isUnavailable
+            +vibrate()
+        }
         class JumpScareSchedule {
             +dueBetween(Duration after, Duration upTo) List
             +nextAfter(Duration elapsed) JumpScare
@@ -214,6 +221,7 @@ classDiagram
         class JumpScareJsonDecoder
         class TimerPlaybackClock
         class HapticJumpScareAlert
+        class PlatformHapticDevice
     }
     namespace application {
         class MovieListController {
@@ -236,6 +244,13 @@ classDiagram
             +start()
             +pause()
             +toggle()
+        }
+        class HapticCheckController {
+            +HapticCheckStatus status
+            +bool canTest
+            +testVibration()
+            +confirmFelt()
+            +reportNotFelt()
         }
     }
     namespace ui {
@@ -264,6 +279,11 @@ classDiagram
         class PrimaryActionButton
         class PlaybackControl
         class AppHeader
+        class ReadyRoute
+        class ReadyScreen
+        class SecondaryActionButton
+        class HapticStatusCard
+        class HapticStatusMessage
     }
 
     HttpMovieReader ..|> MovieReader
@@ -274,6 +294,9 @@ classDiagram
     MovieJsonDecoder --> JumpScareJsonDecoder
     TimerPlaybackClock ..|> PlaybackClock
     HapticJumpScareAlert ..|> JumpScareAlert
+    PlatformHapticDevice ..|> HapticDevice
+    HapticJumpScareAlert --> HapticDevice
+    HapticCheckController --> HapticDevice
     MovieListController --> MovieReader
     MovieListController --> MovieListState
     PlaybackController --> MovieSelection : as ValueListenable
@@ -316,6 +339,14 @@ classDiagram
     MovieScreen --> PlaybackControl
     ScareCountdownHero --> ScareCountdown
     PlaybackController --> ScareCountdown
+    MovieScreen --> ReadyRoute : opens
+    ReadyRoute --> HapticCheckController : creates
+    ReadyRoute --> ReadyScreen
+    ReadyScreen --> HapticCheckController : watches
+    ReadyScreen --> PlaybackController : start
+    ReadyScreen --> HapticStatusCard
+    ReadyScreen --> SecondaryActionButton
+    HapticStatusCard --> HapticStatusMessage
     AppShell --> AppTheme
 ```
 
