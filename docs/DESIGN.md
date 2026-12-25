@@ -28,7 +28,7 @@ The token classes hold the target below. The screens move onto it in #51 to #55,
 | `AppColorScheme` | `dark`, built role by role from `AppColors` and never seeded: `primary`/`onPrimary` = `signal`/`onSignal`; `secondary`/`onSecondary` = `surfaceHigh`/`textPrimary`; `error`/`onError` = `error`/`background`; `surface` and `surfaceContainerLowest` = `background`; `surfaceContainerLow`, `surfaceContainer` and `surfaceContainerHigh` = `surface`; `surfaceContainerHighest` = `surfaceHigh`; `onSurface`/`onSurfaceVariant` = `textPrimary`/`textMuted`; `outline` and `outlineVariant` = `outline`; `surfaceTint` and `shadow` transparent |
 | `AppTypography` | `textTheme`: `displaySmall` 28/w700 spacing 1.5, `headlineSmall` 24/w700, `titleLarge` 18/w600, `bodyLarge` 16/w400, `labelLarge` 13/w500 spacing 1.2 (sizes and weights only); `countdown` 96 in `E1234`; `countdownFontFamily` `E1234`; `timer` = `displaySmall` in `E1234` on `onPrimary` |
 
-`signal` is never a text color on `background` (about 3:1). Text pairs reach 4.5:1, checked by `test/ui/theme/theme_contrast_test.dart`.
+`signal` is never a text color on `background` (2.96:1, just under 3:1). Text pairs reach 4.5:1, checked by `test/ui/theme/theme_contrast_test.dart`.
 
 | Token | Value | Use |
 |---|---|---|
