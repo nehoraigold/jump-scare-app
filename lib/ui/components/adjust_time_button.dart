@@ -5,9 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 /// A button that moves playback by [offset]. Both its label (`-30 s`) and
 /// what screen readers say (`Back 30 seconds`) come from [offset].
-///
-/// Tap feedback is off because Android's default is a click sound, and the
-/// app must stay silent in a theater.
 class AdjustTimeButton extends StatelessWidget {
   const AdjustTimeButton({
     required this.offset,
@@ -47,6 +44,5 @@ class AdjustTimeButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.button),
     ),
     textStyle: theme.textTheme.titleLarge,
-    enableFeedback: false,
   );
 }
