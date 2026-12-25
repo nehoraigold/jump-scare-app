@@ -17,8 +17,12 @@ class TimerPlaybackClock implements PlaybackClock {
   final _ticks = StreamController<Duration>.broadcast();
   Timer? _timer;
 
+  /// Seeking shifts the reading instead of touching the stopwatch, so time
+  /// between seeks stays monotonic.
+  Duration _offset = Duration.zero;
+
   @override
-  Duration get elapsed => _stopwatch.elapsed;
+  Duration get elapsed => _stopwatch.elapsed + _offset;
 
   @override
   bool get isRunning => _stopwatch.isRunning;
@@ -44,6 +48,15 @@ class TimerPlaybackClock implements PlaybackClock {
   void reset() {
     pause();
     _stopwatch.reset();
+    _offset = Duration.zero;
+  }
+
+  @override
+  void seekTo(Duration position) {
+    if (position.isNegative) {
+      throw ArgumentError.value(position, 'position', 'must not be negative');
+    }
+    _offset = position - _stopwatch.elapsed;
   }
 
   @override

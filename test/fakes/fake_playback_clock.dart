@@ -50,6 +50,14 @@ class FakePlaybackClock implements PlaybackClock {
   }
 
   @override
+  void seekTo(Duration position) {
+    if (position.isNegative) {
+      throw ArgumentError.value(position, 'position', 'must not be negative');
+    }
+    _elapsed = position;
+  }
+
+  @override
   Future<void> dispose() {
     _isDisposed = true;
     _isRunning = false;

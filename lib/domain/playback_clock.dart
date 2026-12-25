@@ -18,5 +18,10 @@ abstract interface class PlaybackClock {
   /// Pauses and sets [elapsed] to zero.
   void reset();
 
+  /// Sets [elapsed] to [position] without changing [isRunning], and keeps
+  /// measuring from there. Emits no tick. Throws [ArgumentError] if
+  /// [position] is negative.
+  void seekTo(Duration position);
+
   Future<void> dispose();
 }

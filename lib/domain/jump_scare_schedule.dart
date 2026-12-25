@@ -31,12 +31,16 @@ final class JumpScareSchedule {
     return null;
   }
 
-  /// How far [elapsed] is from 0 to the last jump scare, clamped to 0..1.
+  /// The last jump scare's time, or zero when there are none. Movies have no
+  /// runtime yet, so this is where playback ends.
+  Duration get end =>
+      _jumpScares.isEmpty ? Duration.zero : _jumpScares.last.time;
+
+  /// How far [elapsed] is from 0 to [end], clamped to 0..1.
   /// 1.0 when the schedule is empty or the last scare is at zero.
   double progressAt(Duration elapsed) {
-    if (_jumpScares.isEmpty) return 1;
-    final end = _jumpScares.last.time.inMicroseconds;
-    if (end <= 0) return 1;
-    return (elapsed.inMicroseconds / end).clamp(0, 1).toDouble();
+    final endMicroseconds = end.inMicroseconds;
+    if (endMicroseconds <= 0) return 1;
+    return (elapsed.inMicroseconds / endMicroseconds).clamp(0, 1).toDouble();
   }
 }
