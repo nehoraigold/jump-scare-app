@@ -42,6 +42,8 @@ import 'package:jump_scare_app/ui/app_shell.dart';
 import 'package:jump_scare_app/ui/components/adjust_time_button.dart';
 import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
 import 'package:jump_scare_app/ui/components/app_header.dart';
+import 'package:jump_scare_app/ui/components/caps_heading.dart';
+import 'package:jump_scare_app/ui/components/caps_text.dart';
 import 'package:jump_scare_app/ui/components/haptic_status_card.dart';
 import 'package:jump_scare_app/ui/components/haptic_status_message.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
