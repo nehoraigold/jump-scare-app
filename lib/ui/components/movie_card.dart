@@ -14,7 +14,6 @@ class MovieCard extends StatelessWidget {
   final Movie movie;
   final VoidCallback onTap;
 
-  /// The year, when known, and the scare count.
   List<String> get _details => [
     ?movie.year,
     formatScareCount(movie.jumpScares.length),
