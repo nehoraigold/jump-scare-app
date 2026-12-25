@@ -7,6 +7,7 @@ import 'package:jump_scare_app/domain/jump_scare_alert.dart';
 import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
+import 'package:jump_scare_app/domain/playback_range.dart';
 import 'package:jump_scare_app/domain/scare_countdown.dart';
 
 /// Lets a jump scare at 0:00:00 fire on the very first tick.
@@ -33,6 +34,7 @@ class PlaybackController extends ChangeNotifier {
 
   Movie? _movie;
   JumpScareSchedule _schedule = JumpScareSchedule.empty;
+  PlaybackRange _range = PlaybackRange.empty;
   Duration _checkedUntil = _beforeStart;
   bool _hasStarted = false;
 
@@ -69,6 +71,23 @@ class PlaybackController extends ChangeNotifier {
 
   void toggle() => isPlaying ? pause() : start();
 
+  // Whole seconds, so a button's state matches the time on screen.
+  bool get canMoveBack => _hasStarted && _range.canMoveBack(elapsed);
+
+  bool get canMoveForward => _hasStarted && _range.canMoveForward(elapsed);
+
+  /// Moves playback by [offset], clamped to the movie, keeping [isPlaying].
+  /// Scares at or before the new position never alert; scares after it alert
+  /// once when reached. Does nothing if that direction isn't allowed.
+  void adjustBy(Duration offset) {
+    final isAllowed = offset.isNegative ? canMoveBack : canMoveForward;
+    if (!isAllowed) return;
+    final target = _range.shift(_clock.elapsed, offset);
+    _clock.seekTo(target);
+    _checkedUntil = target;
+    notifyListeners();
+  }
+
   // Null means no movie has been opened yet. Going Back leaves the selection
   // as it was, so a viewer browsing the list mid-movie still gets warned.
   void _onSelectionChanged() {
@@ -77,6 +96,7 @@ class PlaybackController extends ChangeNotifier {
     _movie = movie;
     _clock.reset();
     _schedule = JumpScareSchedule(movie.jumpScares);
+    _range = PlaybackRange(end: _schedule.end);
     _checkedUntil = _beforeStart;
     _hasStarted = false;
     notifyListeners();
