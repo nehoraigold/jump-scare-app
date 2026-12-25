@@ -1,7 +1,7 @@
 name: Agent resume
 
-# When the owner replies to an issue labeled needs-human, clears the escalation and runs the pipeline,
-# so the reply alone resumes the work.
+# When the owner, or the owner's delegate account (see "Trust boundary" in CLAUDE.md), replies to an issue
+# labeled needs-human, clears the escalation and runs the pipeline, so the reply alone resumes the work.
 
 on:
   issue_comment:
@@ -14,7 +14,9 @@ permissions:
 
 jobs:
   resume:
-    if: github.actor == github.repository_owner && contains(github.event.issue.labels.*.name, 'needs-human')
+    if: >-
+      (github.actor == github.repository_owner || github.actor == 'nehoraigold-agent') &&
+      contains(github.event.issue.labels.*.name, 'needs-human')
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}

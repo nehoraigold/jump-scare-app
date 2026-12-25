@@ -109,7 +109,7 @@ Add `needs-human` instead of guessing whenever:
 
 Post a comment `**[Role] Needs human:**` with **one specific question** and the options you see, giving your recommendation first. Remove `in-progress`.
 
-The human answers with a comment, and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. On a PR, the human adds `changes-requested` to send it back to the developer.
+The human answers with a comment, from their own account or their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. On a PR, the human adds `changes-requested` to send it back to the developer.
 
 ## Screenshots
 
