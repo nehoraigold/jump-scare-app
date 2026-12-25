@@ -79,5 +79,7 @@ void main() {
     await pumpEventQueue();
 
     expect(reported.single.exception, isA<PlatformException>());
+    expect(reported.single.library, 'haptics');
+    expect(reported.single.context.toString(), contains('vibrating'));
   });
 }
