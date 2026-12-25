@@ -21,6 +21,8 @@ class FakeMovieReader implements MovieReader {
     _failure = null;
   }
 
+  void failNext(MovieLoadFailure failure) => _failure = failure;
+
   @override
   Future<List<Movie>> readAll() async {
     _callCount++;

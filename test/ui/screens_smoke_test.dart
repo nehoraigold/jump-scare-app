@@ -53,7 +53,7 @@ void main() {
     testWidgets('AC-9: MovieScreen', (tester) async {
       await _expectRendersCleanly(
         tester,
-        MovieScreen(testMovie, () {}),
+        const MovieScreen(testMovie),
         find.text('Watch Movie'),
       );
     });

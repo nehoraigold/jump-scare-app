@@ -29,11 +29,16 @@ void main() {
     expect(notifications, 1);
   });
 
-  test('AC-3: clear removes the selection and notifies', () {
-    selection.select(SampleMovies.haunting);
-    selection.clear();
-
+  test('a new selection starts empty', () {
     expect(selection.value, isNull);
+    expect(notifications, 0);
+  });
+
+  test('selecting a different movie replaces it and notifies', () {
+    selection.select(SampleMovies.haunting);
+    selection.select(SampleMovies.quietFilm);
+
+    expect(selection.value, same(SampleMovies.quietFilm));
     expect(notifications, 2);
   });
 }

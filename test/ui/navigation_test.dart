@@ -6,6 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'material_app_harness.dart';
 
+NavigatorState _navigator(WidgetTester tester) =>
+    tester.state<NavigatorState>(find.byType(Navigator));
+
 void main() {
   group('AC-10: select a movie, start the timer and go back', () {
     testWidgets('AC-10: tapping a movie tile selects that movie', (
@@ -19,31 +22,33 @@ void main() {
       );
 
       await tester.tap(find.text(testMovie.title));
-      await tester.pump();
+      await tester.pumpAndSettle();
 
       expect(selection.value, same(testMovie));
+      expect(find.byType(MovieScreen), findsOneWidget);
     });
 
-    testWidgets('AC-10: the movie screen starts the timer and goes back', (
+    testWidgets('AC-10: Back keeps the selection and the running timer', (
       tester,
     ) async {
-      final selection = MovieSelection()..select(testMovie);
+      final selection = MovieSelection();
       final playback = await pumpInMaterialApp(
         tester,
-        MovieScreen(testMovie, selection.clear),
+        const MoviesScreen([testMovie]),
         selection: selection,
       );
+      await tester.tap(find.text(testMovie.title));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Watch Movie'));
-      await tester.pump(const Duration(seconds: 2));
-      expect(playback.isPlaying, isTrue);
-      expect(find.byIcon(Icons.pause), findsOneWidget);
-
-      playback.pause();
-      await tester.tap(find.byType(BackButton));
       await tester.pump();
+      expect(find.byIcon(Icons.pause), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
 
-      expect(selection.value, isNull);
+      expect(find.byType(MoviesScreen), findsOneWidget);
+      expect(selection.value, same(testMovie));
+      expect(playback.isPlaying, isTrue);
       expect(tester.takeException(), isNull);
     });
   });
@@ -60,10 +65,11 @@ void main() {
 
     await tester.tap(find.text(testMovie.title));
     await tester.tap(find.text(testMovie.title));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    _navigator(tester).pop();
+    await tester.pumpAndSettle();
 
     expect(selection.value, same(testMovie));
-    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-    expect(navigator.canPop(), isFalse);
+    expect(_navigator(tester).canPop(), isFalse);
   });
 }
