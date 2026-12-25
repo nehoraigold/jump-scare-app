@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import 'playback_panel_harness.dart';
 
 final _movie = movieWithScaresAt('Movie A', [seconds(5), seconds(8)]);
 
@@ -12,9 +13,6 @@ Finder _inPlayback(Finder matching) =>
 
 /// Opens [_movie] in the full app and starts watching it.
 Future<AppHarness> _watch(WidgetTester tester) async {
-  // The test font is wider than E1234 and the timer card is a fixed 300px.
-  tester.platformDispatcher.textScaleFactorTestValue = 0.5;
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   final app = AppHarness([_movie]);
   await app.pump(tester);
   await app.openMovie(tester, _movie.title);
@@ -37,22 +35,21 @@ Color? _toggleColor(WidgetTester tester) {
 }
 
 void main() {
-  testWidgets('AC-5b: the timer panel keeps today\'s layout values', (
+  testWidgets('AC-5b and AC-9: the timer panel keeps its layout values', (
     tester,
   ) async {
     await _watch(tester);
 
-    final sized = tester.widget<FractionallySizedBox>(
-      _inPlayback(find.byType(FractionallySizedBox)),
+    final sized = tester.widget<ConstrainedBox>(
+      find
+          .ancestor(
+            of: PlaybackPanelHarness.panel,
+            matching: find.byType(ConstrainedBox),
+          )
+          .first,
     );
-    final panel = tester.widget<Container>(
-      _inPlayback(
-        find.byWidgetPredicate(
-          (widget) => widget is Container && widget.decoration is BoxDecoration,
-        ),
-      ),
-    );
-    final decoration = panel.decoration! as BoxDecoration;
+    final panel = tester.widget<DecoratedBox>(PlaybackPanelHarness.panel);
+    final decoration = panel.decoration as BoxDecoration;
     final shadow = decoration.boxShadow!.single;
     final padding = tester.widget<Padding>(
       find
@@ -60,8 +57,8 @@ void main() {
           .first,
     );
 
-    expect(sized.widthFactor, 0.9);
-    expect(panel.constraints, const BoxConstraints.tightFor(width: 300));
+    expect(_inPlayback(find.byType(FractionallySizedBox)), findsNothing);
+    expect(sized.constraints, const BoxConstraints(maxWidth: 300));
     expect(decoration.borderRadius, BorderRadius.circular(20));
     expect(shadow.spreadRadius, 2);
     expect(shadow.blurRadius, 8);
