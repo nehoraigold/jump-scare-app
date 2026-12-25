@@ -6,8 +6,8 @@ import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
 
 const _watchMovie = 'Watch Movie';
-const _at5s = '0:00:05 (minor)';
-const _at65s = '0:01:05 (minor)';
+const _at5s = '0:00:05';
+const _at65s = '0:01:05';
 
 final _outOfOrder = movieWithScaresAt('Out of Order', [
   seconds(65),

@@ -22,8 +22,9 @@ Future<AppHarness> _watch(WidgetTester tester) async {
 }
 
 void _expectTimerStyle(WidgetTester tester, String shown) {
-  final timer = tester.widget<Text>(find.text(shown));
-  final scheme = Theme.of(tester.element(find.text(shown))).colorScheme;
+  final shownTime = _inPlayback(find.text(shown));
+  final timer = tester.widget<Text>(shownTime);
+  final scheme = Theme.of(tester.element(shownTime)).colorScheme;
 
   expect(timer.style?.fontFamily, 'E1234', reason: shown);
   expect(timer.style?.color, scheme.onPrimary, reason: shown);
