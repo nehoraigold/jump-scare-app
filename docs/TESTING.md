@@ -34,7 +34,7 @@ The developer implements each case as a test whose name includes its ID (`'AC-1:
 
 Every PR and every push to `main` runs:
 0. `flutter pub get --enforce-lockfile` (fails if `pubspec.lock` can't satisfy `pubspec.yaml` with the pinned SDK. It doesn't check the lockfile's `sdks:` section: step 5 does.)
-1. `dart format --set-exit-if-changed`
+1. `dart format --set-exit-if-changed lib test tool`. Every top-level directory with committed Dart code must be in that list, and `test/tooling/format_scope_test.dart` enforces it.
 2. `flutter analyze` (no warnings)
 3. `flutter test --coverage`
 4. `dart run tool/check_coverage.dart` (the coverage gate, see below)

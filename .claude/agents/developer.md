@@ -29,7 +29,7 @@ Before pushing, read your own diff as the architect would and fix anything they'
 4. Work in this order: interfaces → tests against them → implementations → wiring → UI.
 5. If the tech plan has a **Lasting rule**, add that exact line to the relevant rules section of `docs/ARCHITECTURE.md` in this PR.
 6. Implement **every QA acceptance case** as a test named with its ID (`'AC-1: …'`), and add unit tests for your own logic. Add or update golden tests for UI changes.
-7. Run `dart format lib test`, `flutter analyze` and `flutter test`. All must pass.
+7. Run `dart format lib test tool`, `flutter analyze` and `flutter test`. All must pass.
 8. Commit in small logical steps, push, and open a PR: `Closes #N`, a summary, the acceptance cases covered, and screenshots for UI changes. Keep the description current on every later push, because it's the record of what was decided.
 9. Remove `ready-for-dev` from the issue. Leave `in-progress` on it until the PR merges.
 

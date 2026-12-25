@@ -25,7 +25,7 @@ flutter run -d chrome --dart-define=BACKEND_URL=https://<host>/   # run the web 
 ## Development
 
 ```bash
-dart format lib test                 # CI fails on unformatted code
+dart format lib test tool            # CI fails on unformatted code
 flutter analyze                      # CI fails on any warning
 flutter test                         # all tests
 flutter test --coverage              # writes coverage/lcov.info
