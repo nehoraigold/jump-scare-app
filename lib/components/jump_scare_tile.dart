@@ -1,5 +1,4 @@
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/ui/formatting/format_duration.dart';
 
