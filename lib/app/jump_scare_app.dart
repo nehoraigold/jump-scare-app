@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:jump_scare_app/application/movie_list_controller.dart';
 import 'package:jump_scare_app/application/movie_selection.dart';
 import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/domain/haptic_device.dart';
 import 'package:jump_scare_app/domain/jump_scare_alert.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
@@ -18,6 +19,7 @@ class JumpScareApp extends StatelessWidget {
     required this.movieReader,
     required this.createPlaybackClock,
     required this.jumpScareAlert,
+    required this.hapticDevice,
     super.key,
   });
 
@@ -27,11 +29,13 @@ class JumpScareApp extends StatelessWidget {
   /// clock it owns, so a remounted app must hand it a fresh one.
   final PlaybackClock Function() createPlaybackClock;
   final JumpScareAlert jumpScareAlert;
+  final HapticDevice hapticDevice;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        Provider<HapticDevice>.value(value: hapticDevice),
         ChangeNotifierProvider(create: (_) => MovieSelection()),
         ChangeNotifierProvider(
           create: (context) => PlaybackController(
