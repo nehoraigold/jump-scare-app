@@ -1,7 +1,6 @@
+import 'package:jump_scare_app/ui/screens/about_screen.dart';
+import 'package:jump_scare_app/ui/screens/main_screen.dart';
 import 'package:material_ui/material_ui.dart';
-
-import "screens/main_screen.dart";
-import "screens/about_screen.dart";
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
@@ -11,14 +10,14 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  var selectedIndex = 0;
+  int selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     Widget screen;
     switch (selectedIndex) {
       case 0:
-        screen = MainScreen();
+        screen = const MainScreen();
         break;
       case 1:
         screen = const AboutScreen();

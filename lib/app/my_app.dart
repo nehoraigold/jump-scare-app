@@ -1,14 +1,15 @@
+import 'dart:async';
+
+import 'package:jump_scare_app/application/movie_list_controller.dart';
+import 'package:jump_scare_app/application/movie_selection.dart';
+import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/domain/jump_scare_alert.dart';
+import 'package:jump_scare_app/domain/movie_reader.dart';
+import 'package:jump_scare_app/domain/playback_clock.dart';
+import 'package:jump_scare_app/ui/home_page.dart';
+import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-
-import '../application/movie_list_controller.dart';
-import '../application/movie_selection.dart';
-import '../application/playback_controller.dart';
-import '../domain/jump_scare_alert.dart';
-import '../domain/movie_reader.dart';
-import '../domain/playback_clock.dart';
-import '../ui/home_page.dart';
-import '../ui/theme/app_theme.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({
@@ -38,7 +39,11 @@ class MyApp extends StatelessWidget {
           ),
         ),
         ChangeNotifierProvider(
-          create: (_) => MovieListController(movieReader)..load(),
+          create: (_) {
+            final controller = MovieListController(movieReader);
+            unawaited(controller.load());
+            return controller;
+          },
         ),
       ],
       child: MaterialApp(

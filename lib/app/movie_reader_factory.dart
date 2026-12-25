@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
-import '../data/backend_uri.dart';
-import '../data/bundled_movie_reader.dart';
-import '../data/http_movie_reader.dart';
-import '../domain/movie_reader.dart';
+import 'package:jump_scare_app/data/backend_uri.dart';
+import 'package:jump_scare_app/data/bundled_movie_reader.dart';
+import 'package:jump_scare_app/data/http_movie_reader.dart';
+import 'package:jump_scare_app/domain/movie_reader.dart';
 
 abstract final class MovieReaderFactory {
   /// A blank [backendUrl] means no backend is configured, so the bundled data

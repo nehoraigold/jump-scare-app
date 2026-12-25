@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import '../domain/movie.dart';
-import '../domain/movie_load_failure.dart';
-import 'movie_json_decoder.dart';
+import 'package:jump_scare_app/data/movie_json_decoder.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
 
 abstract final class MoviePayloadDecoder {
   /// Decodes UTF-8 JSON bytes in the `/movies` shape. Throws only

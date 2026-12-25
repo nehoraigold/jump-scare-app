@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:jump_scare_app/application/movie_selection.dart';
-import 'package:jump_scare_app/ui/components/movie_tile.dart';
 import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/ui/components/movie_tile.dart';
 import 'package:jump_scare_app/ui/screens/movies_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../fakes/sample_movies.dart';

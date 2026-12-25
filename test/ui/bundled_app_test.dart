@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/app/my_app.dart';
 import 'package:jump_scare_app/data/bundled_movie_reader.dart';
 import 'package:jump_scare_app/domain/movie_reader.dart';
-import 'package:jump_scare_app/app/my_app.dart';
+import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
 
 import '../fakes/fake_asset_bundle.dart';
 import '../fakes/fake_playback_clock.dart';

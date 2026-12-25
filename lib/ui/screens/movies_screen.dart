@@ -1,9 +1,8 @@
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movies_matching_title.dart';
+import 'package:jump_scare_app/ui/components/movie_tile.dart';
+import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
-
-import "package:jump_scare_app/ui/components/movie_tile.dart";
-import "package:jump_scare_app/domain/movie.dart";
-import "package:jump_scare_app/domain/movies_matching_title.dart";
-import "package:jump_scare_app/ui/theme/app_spacing.dart";
 
 class MoviesScreen extends StatefulWidget {
   final List<Movie> allMovies;
@@ -19,7 +18,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
 
   Widget _movieTitles(List<Movie> movies) {
     if (movies.isEmpty) {
-      return const Center(child: Text("No movies."));
+      return const Center(child: Text('No movies.'));
     }
     return Wrap(children: [for (final movie in movies) MovieTile(movie)]);
   }

@@ -13,9 +13,9 @@ class AboutScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("About", style: headlineStyle, selectionColor: textColor),
+          Text('About', style: headlineStyle, selectionColor: textColor),
           const Text(
-            "This app was created by Ori Gold after being dragged kicking and screaming to countless scary movies by his partner.",
+            'This app was created by Ori Gold after being dragged kicking and screaming to countless scary movies by his partner.',
           ),
         ],
       ),

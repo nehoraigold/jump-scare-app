@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../domain/movie.dart';
+import 'package:jump_scare_app/domain/movie.dart';
 
 /// Which movie the viewer has picked, if any.
 class MovieSelection extends ChangeNotifier implements ValueListenable<Movie?> {

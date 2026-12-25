@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import '../domain/playback_clock.dart';
+import 'package:jump_scare_app/domain/playback_clock.dart';
 
 const _defaultTickInterval = Duration(milliseconds: 250);
 

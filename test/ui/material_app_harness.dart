@@ -1,21 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:jump_scare_app/application/movie_selection.dart';
 import 'package:jump_scare_app/application/playback_controller.dart';
 import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:jump_scare_app/domain/movie.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 
-final testMovie = Movie(
+const testMovie = Movie(
   title: 'The Haunting',
   jumpScares: [
     JumpScare(
-      time: const Duration(seconds: 5),
+      time: Duration(seconds: 5),
       description: 'Door slams',
       type: JumpScareType.major,
     ),

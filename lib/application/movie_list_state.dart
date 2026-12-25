@@ -1,5 +1,5 @@
-import '../domain/movie.dart';
-import '../domain/movie_load_failure.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
 
 sealed class MovieListState {
   const MovieListState();

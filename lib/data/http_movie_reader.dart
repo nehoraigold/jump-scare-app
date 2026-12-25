@@ -1,9 +1,8 @@
 import 'package:http/http.dart' as http;
-
-import '../domain/movie.dart';
-import '../domain/movie_load_failure.dart';
-import '../domain/movie_reader.dart';
-import 'movie_payload_decoder.dart';
+import 'package:jump_scare_app/data/movie_payload_decoder.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:jump_scare_app/domain/movie_reader.dart';
 
 class HttpMovieReader implements MovieReader {
   HttpMovieReader({

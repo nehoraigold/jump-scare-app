@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,7 +17,7 @@ void _inFakeTime(
       tickInterval: _interval,
     );
     body(async, playbackClock);
-    playbackClock.dispose();
+    unawaited(playbackClock.dispose());
     async.flushMicrotasks();
   });
 }
@@ -94,7 +96,7 @@ void main() {
       playbackClock.ticks.listen(null, onDone: () => isClosed = true);
       playbackClock.start();
 
-      playbackClock.dispose();
+      unawaited(playbackClock.dispose());
       async.flushMicrotasks();
 
       expect(isClosed, isTrue);
