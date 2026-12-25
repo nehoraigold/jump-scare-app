@@ -2,16 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../fakes/scare_at.dart';
-import 'app_harness.dart';
-import 'small_test_text.dart';
+import '../../fakes/scare_at.dart';
+import '../app_harness.dart';
 
 const _surfaceSize = Size(360, 640);
 final _movie = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
 
 void main() {
-  useSmallTestText();
-
   testWidgets('E-10: the movie screen is one page on the theme background', (
     tester,
   ) async {
