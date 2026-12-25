@@ -33,6 +33,13 @@ Bugs: QA or the PM files them with `bug` and a priority. A small, obvious fix go
 
 GitHub doesn't run `pull_request` workflows on a PR that conflicts with `main`, so neither the reviewers nor `changes-requested` can reach it. Instead, after every merge, `agent-on-merge.yml` finds open agent PRs that now conflict and dispatches `agent-fix-conflicts.yml`. In that run, the developer merges `main` into the branch (see "Merge conflicts" in its role file). The owner can also run that workflow by hand, with a PR number.
 
+### Failed runs
+
+When an agent run fails (usually because the owner's Claude usage limit was reached), the pipeline sweep in `agent-pipeline.yml` recovers it. The sweep runs every 4 hours, after every merge, and when the owner answers a `needs-human`.
+- **Issue stages:** `agent.yml` removes `in-progress` when the run fails, so the sweep claims the issue again.
+- **PR work** (reviews, `/code-review`, addressing `changes-requested`, conflict fixes): the `retry-failed-runs` job re-runs the failed jobs. It skips a run if the PR is closed, if a newer run or commit replaced it, if the work is no longer needed (`changes-requested` is gone, `needs-human` was added, or the conflict is resolved), if it already had 3 retries, or if it's more than 7 days old. The job's log gives the reason for every failed run it skips.
+- **Scheduled runs** (`agent-schedule.yml`): the next scheduled run is the retry.
+
 ### Dependencies
 
 If an issue can't start until other issues are done, its **body** gets a line:
