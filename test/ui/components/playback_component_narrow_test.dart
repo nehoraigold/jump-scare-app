@@ -6,8 +6,7 @@ import 'playback_panel_harness.dart';
 
 const _narrow = 200.0;
 
-/// 200 px minus the 20 px screen padding on each side.
-const _narrowPanelMaxWidth = 160.0;
+final _narrowPanelMaxWidth = PlaybackPanelHarness.roomAt(_narrow);
 
 const _minTapTarget = 48.0;
 

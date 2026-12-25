@@ -59,6 +59,11 @@ class PlaybackPanelHarness {
     matching: find.text(shown),
   );
 
+  /// The width left for the panel in a [viewportWidth] viewport, after the
+  /// screen padding on each side.
+  static double roomAt(double viewportWidth) =>
+      viewportWidth - 2 * AppSpacing.screenEdge;
+
   /// Whether the countdown text was laid out as a single line.
   static bool isOneLine(WidgetTester tester, String shown) {
     final paragraph = tester.renderObject<RenderParagraph>(countdown(shown));

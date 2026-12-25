@@ -1,17 +1,26 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/theme/app_sizes.dart';
+import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:jump_scare_app/ui/theme/app_typography.dart';
 
 import 'playback_panel_harness.dart';
 
 const _phone = 390.0;
 const _wide = 800.0;
+const _narrow = 200.0;
 
-/// [AppSizes.timerPanelMaxWidth] plus the 20 px screen padding on each side.
-const _fullPanelBoundary = 340.0;
+/// [AppSizes.timerPanelMaxWidth] plus the screen padding on each side.
+const _fullPanelBoundary =
+    AppSizes.timerPanelMaxWidth + 2 * AppSpacing.screenEdge;
+
+double _expectedPanelWidth(double viewportWidth) => min(
+  AppSizes.timerPanelMaxWidth,
+  PlaybackPanelHarness.roomAt(viewportWidth),
+);
 
 /// The default test font is much wider than E1234, so these tests load the
 /// real font to measure the countdown as a viewer would see it.
@@ -54,12 +63,14 @@ void main() {
   ) async {
     final harness = PlaybackPanelHarness();
 
-    const steps = [(_phone, 300.0), (200.0, 160.0), (_phone, 300.0)];
-
-    for (final (width, expected) in steps) {
+    for (final width in const [_phone, _narrow, _phone]) {
       await harness.pump(tester, width: width);
       expect(tester.takeException(), isNull, reason: 'at $width px');
-      expect(_panelWidth(tester), expected, reason: 'at $width px');
+      expect(
+        _panelWidth(tester),
+        _expectedPanelWidth(width),
+        reason: 'at $width px',
+      );
     }
   });
 
