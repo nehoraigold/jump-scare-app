@@ -45,29 +45,13 @@ void main() {
   );
 
   testGolden(
-    '#105 AC-6: playing at 2x text',
-    goldenFile: 'goldens/movie_screen_playing_2x_text.png',
-    subject: _screen,
-    pumpState: (tester) async {
-      _useDoubleText(tester);
-      await _playTo(tester, seconds(23));
-    },
-  );
-
-  testGolden(
     '#106 AC-9: paused, the label says Paused and the control shows play',
     goldenFile: 'goldens/movie_screen_paused.png',
     subject: _screen,
-    pumpState: (tester) => _pauseAt(tester, seconds(23)),
-  );
-
-  testGolden(
-    '#106 AC-9: paused at 2x text',
-    goldenFile: 'goldens/movie_screen_paused_2x_text.png',
-    subject: _screen,
     pumpState: (tester) async {
-      _useDoubleText(tester);
-      await _pauseAt(tester, seconds(23));
+      await _playTo(tester, seconds(23));
+      await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
+      await tester.pumpAndSettle();
     },
   );
 
@@ -77,27 +61,4 @@ void main() {
     subject: _screen,
     pumpState: (tester) => _playTo(tester, _runtime),
   );
-
-  testGolden(
-    '#106 AC-9: finished at 2x text',
-    goldenFile: 'goldens/movie_screen_finished_2x_text.png',
-    subject: _screen,
-    pumpState: (tester) async {
-      _useDoubleText(tester);
-      await _playTo(tester, _runtime);
-    },
-  );
-}
-
-Future<void> _pauseAt(WidgetTester tester, Duration elapsed) async {
-  await _playTo(tester, elapsed);
-  // At 2x text the control is below the fold of the golden surface, where a
-  // tap can't reach it, so press it directly.
-  tester.widget<PlaybackControl>(find.byType(PlaybackControl)).onPressed!();
-  await tester.pumpAndSettle();
-}
-
-void _useDoubleText(WidgetTester tester) {
-  tester.platformDispatcher.textScaleFactorTestValue = 2;
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }

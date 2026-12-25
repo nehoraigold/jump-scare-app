@@ -29,6 +29,9 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
+  /// From this text scale, layouts switch to their compact large-text variant.
+  static const double largeTextScale = 1.5;
+
   /// Secondary body text: hints, labels and descriptions.
   static TextStyle muted(ThemeData theme) => theme.textTheme.bodyLarge!
       .copyWith(color: theme.colorScheme.onSurfaceVariant);
