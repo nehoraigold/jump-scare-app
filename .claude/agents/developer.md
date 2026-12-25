@@ -41,7 +41,6 @@ You can't make them: the GitHub App can't push workflows, and CI fails any agent
 When your PR conflicts with `main`, the automation starts a run for you after each merge.
 1. `gh pr checkout <N>`, then `git merge origin/main`. **Never rebase or force-push.**
 2. Resolve each conflict so that both sides' intent survives. Keep what `main` added.
-   - **ADR numbers:** renumber your PR's ADRs to the next free numbers on `main`, and update every reference to them (docs, comments, tests).
    - **`pubspec.lock`:** take `main`'s lockfile, then run `flutter pub get` so pub applies your `pubspec.yaml` changes.
    - If resolving it needs a product, design or architecture decision, stop and add `needs-human` with the options.
 3. If your PR touches `.github/` or `.claude/`, don't resolve it: add `needs-platform` instead.

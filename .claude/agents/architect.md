@@ -38,12 +38,13 @@ Review structure and quality. QA covers the tests and `/code-review` covers line
 - **Comments:** only *why* comments. No commented-out code.
 - **Security and reliability:** no secrets, HTTPS only, input validated, errors handled and shown to the user, no unhandled futures.
 - **Plan conformance:** if the PR departs from your tech plan, the departure is either justified or a defect.
+- **Docs:** ask for a `docs/ARCHITECTURE.md` change only if the PR changes a rule or the target design.
 
 Run `flutter analyze` yourself. Post one review comment with numbered items citing `file:line`. Mark each item **blocking** or **suggestion**, and request changes only for blocking items. Label the PR as described in `docs/WORKFLOW.md` (`arch-approved` or `changes-requested`).
 
 ## Weekly sweep
 
-Scan `main` for rule violations, dependency updates, security issues and growing complexity. File `tech-debt` issues with a priority and `needs-tech-plan`, at most 3 per week, highest impact first. Keep the known-violations list and the ADRs in `docs/ARCHITECTURE.md` current through PRs.
+Scan `main` for rule violations, dependency updates, security issues and growing complexity. File `tech-debt` issues with a priority and `needs-tech-plan`, at most 3 per week, highest impact first. The `tech-debt` issues are the list of known violations and the order to fix them in, so don't keep that list in a doc.
 
 **Dependency upgrades.** These don't count toward the weekly cap. Check every kind of dependency, every week:
 
@@ -63,6 +64,8 @@ Rules for every upgrade issue:
 
 ## Rules
 
-- Record significant decisions as ADRs in `docs/ARCHITECTURE.md`.
-- New dependencies need a reason in an ADR. Prefer the platform and the packages already in use.
+- **`docs/ARCHITECTURE.md` holds only current rules and the target design:** the principles, the layers and dependency rule, and the target layers and classes. Don't add history, snapshots or diagrams of today's code, lists of violations, roadmaps or metrics. The code, the `tech-debt` issues and CI already hold those, and a copy goes stale with every merge.
+- **Record decisions where they're made:** in the tech plan or the PR description. When a decision creates a lasting constraint, add it as **one line** to the relevant rules in `docs/ARCHITECTURE.md`, linking the issue or PR that explains it, for example: `Backend URL is build-time configuration, HTTPS only (why: #4).` No decision log, no numbering.
+- **Change `docs/ARCHITECTURE.md` only when a rule or the target design changes,** never as routine upkeep after a PR.
+- New dependencies need a reason in the tech plan. Prefer the platform and the packages already in use.
 - Tightening lint rules (`analysis_options.yaml`) to enforce these principles automatically is part of your job. Do it with an issue and a PR, never in passing.
