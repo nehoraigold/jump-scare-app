@@ -14,15 +14,15 @@ void main() {
   testWidgets('AC-5b: AboutScreen keeps its 100/20 padding', (tester) async {
     await pumpInMaterialApp(tester, const AboutScreen());
 
-    final container = tester.widget<Container>(
+    final scrollView = tester.widget<SingleChildScrollView>(
       find.descendant(
         of: find.byType(AboutScreen),
-        matching: find.byType(Container),
+        matching: find.byType(SingleChildScrollView),
       ),
     );
 
     expect(
-      container.padding,
+      scrollView.padding,
       const EdgeInsets.symmetric(vertical: 100, horizontal: 20),
     );
   });

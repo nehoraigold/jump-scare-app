@@ -1,4 +1,5 @@
 import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
 import 'package:jump_scare_app/ui/components/playback_component.dart';
@@ -28,8 +29,8 @@ class MovieScreen extends StatelessWidget {
       );
     }
 
-    for (final js in movie.jumpScares) {
-      widgets.add(JumpScareTile(js));
+    for (final jumpScare in JumpScareSchedule(movie.jumpScares).inTimeOrder) {
+      widgets.add(JumpScareTile(jumpScare));
     }
 
     return Scaffold(
@@ -41,7 +42,7 @@ class MovieScreen extends StatelessWidget {
               Row(
                 children: [
                   const BackButton(),
-                  Center(
+                  Flexible(
                     child: Text(
                       movie.title,
                       style: Theme.of(context).textTheme.headlineLarge,

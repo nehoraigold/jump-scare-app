@@ -1,0 +1,124 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/ui/components/playback_component.dart';
+
+import '../../fakes/scare_at.dart';
+import '../app_harness.dart';
+import '../small_test_text.dart';
+
+const _watchMovie = 'Watch Movie';
+const _at5s = '0:00:05 (minor)';
+const _at65s = '0:01:05 (minor)';
+
+final _outOfOrder = movieWithScaresAt('Out of Order', [
+  seconds(65),
+  seconds(5),
+]);
+
+Future<AppHarness> _open(WidgetTester tester, Movie movie) async {
+  final app = AppHarness([movie]);
+  await app.pump(tester);
+  await app.openMovie(tester, movie.title);
+  return app;
+}
+
+double _top(WidgetTester tester, String text) =>
+    tester.getTopLeft(find.text(text)).dy;
+
+void main() {
+  useSmallTestText();
+
+  testWidgets('AC-11: shows the movie title', (tester) async {
+    await _open(tester, _outOfOrder);
+
+    expect(find.text(_outOfOrder.title), findsOneWidget);
+  });
+
+  testWidgets('AC-12: lists scares top to bottom in time order', (
+    tester,
+  ) async {
+    await _open(tester, _outOfOrder);
+
+    expect(_top(tester, _at5s), lessThan(_top(tester, _at65s)));
+  });
+
+  testWidgets('AC-13: scares already in order are each shown once', (
+    tester,
+  ) async {
+    await _open(
+      tester,
+      movieWithScaresAt('In Order', [seconds(5), seconds(65)]),
+    );
+
+    expect(find.text(_at5s), findsOneWidget);
+    expect(find.text(_at65s), findsOneWidget);
+  });
+
+  testWidgets('AC-13: scares at the same time are both shown', (tester) async {
+    await _open(tester, movieWithScaresAt('Twins', [seconds(5), seconds(5)]));
+
+    expect(find.text(_at5s), findsNWidgets(2));
+  });
+
+  testWidgets(
+    'AC-14: before starting, Watch Movie shows and playback does not',
+    (tester) async {
+      await _open(tester, _outOfOrder);
+
+      expect(find.text(_watchMovie), findsOneWidget);
+      expect(find.byType(PlaybackComponent), findsNothing);
+      expect(find.text('0:00:00'), findsNothing);
+    },
+  );
+
+  // AC-35 in playback_flow_test.dart covers the toggle; this adds that the
+  // Watch Movie button goes away.
+  testWidgets('AC-15: Watch Movie is replaced by the playback component', (
+    tester,
+  ) async {
+    await _open(tester, _outOfOrder);
+
+    await tester.tap(find.text(_watchMovie));
+    await tester.pump();
+
+    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(find.text(_watchMovie), findsNothing);
+  });
+
+  testWidgets('AC-16: every tile starts collapsed', (tester) async {
+    await _open(tester, _outOfOrder);
+
+    for (final scare in _outOfOrder.jumpScares) {
+      expect(find.text(scare.description), findsNothing);
+    }
+  });
+
+  testWidgets('E-1: a movie with no scares can still be watched', (
+    tester,
+  ) async {
+    final quiet = movieWithScaresAt('Quiet Film', const []);
+    await _open(tester, quiet);
+    expect(find.text(quiet.title), findsOneWidget);
+
+    await tester.tap(find.text(_watchMovie));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(PlaybackComponent), findsOneWidget);
+  });
+
+  testWidgets('E-4: double-tapping Watch Movie starts one playback', (
+    tester,
+  ) async {
+    final app = await _open(tester, _outOfOrder);
+
+    await tester.tap(find.text(_watchMovie));
+    await tester.tap(find.text(_watchMovie));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(PlaybackComponent), findsOneWidget);
+    expect(app.createdClocks, hasLength(1));
+    expect(app.clock.isRunning, isTrue);
+  });
+}

@@ -8,7 +8,7 @@ class AboutScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final headlineStyle = Theme.of(context).textTheme.headlineLarge;
     final textColor = Theme.of(context).colorScheme.primary;
-    return Container(
+    return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
         vertical: AppSpacing.screenTop,
         horizontal: AppSpacing.screenEdge,
