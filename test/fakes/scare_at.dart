@@ -10,8 +10,15 @@ JumpScare scareAt(Duration time) => JumpScare(
 );
 
 /// A movie with one jump scare at each of [times].
-Movie movieWithScaresAt(String title, List<Duration> times) =>
-    Movie(title: title, jumpScares: times.map(scareAt).toList());
+Movie movieWithScaresAt(
+  String title,
+  List<Duration> times, {
+  Duration? runtime,
+}) => Movie(
+  title: title,
+  jumpScares: times.map(scareAt).toList(),
+  runtime: runtime,
+);
 
 /// Shorthand for a duration in whole seconds.
 Duration seconds(int value) => Duration(seconds: value);

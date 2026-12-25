@@ -5,8 +5,14 @@ import 'package:jump_scare_app/domain/jump_scare_alert.dart';
 class RecordingJumpScareAlert implements JumpScareAlert {
   final List<JumpScare> _warned = [];
 
+  /// Called on each warning, so a test can look at other state at that moment.
+  void Function(JumpScare jumpScare)? onWarn;
+
   List<JumpScare> get warned => List.unmodifiable(_warned);
 
   @override
-  void warn(JumpScare jumpScare) => _warned.add(jumpScare);
+  void warn(JumpScare jumpScare) {
+    _warned.add(jumpScare);
+    onWarn?.call(jumpScare);
+  }
 }

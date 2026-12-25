@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 
 import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/application/playback_status.dart';
 import 'package:jump_scare_app/domain/tap_feedback.dart';
 import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:jump_scare_app/ui/components/playback_progress.dart';
+import 'package:jump_scare_app/ui/components/primary_action_button.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
@@ -21,6 +23,8 @@ class MovieTimerLayout extends StatelessWidget {
   final String title;
   final PlaybackController playback;
 
+  static const backToMoviesLabel = 'Back to movies';
+
   // A minimum height instead of SliverFillRemaining, which measures intrinsic
   // heights that AdjustTimeRow's LayoutBuilder can't report.
   @override
@@ -34,7 +38,7 @@ class MovieTimerLayout extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [MovieTitleRow(title), _timer(), _controls(context)],
+          children: [MovieTitleRow(title), _timer(), _actions(context)],
         ),
       ),
     ),
@@ -43,11 +47,26 @@ class MovieTimerLayout extends StatelessWidget {
   Widget _timer() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      ScareCountdownHero(countdown: playback.countdown),
+      ScareCountdownHero(
+        status: playback.status,
+        countdown: playback.countdown,
+      ),
       const SizedBox(height: AppSpacing.xl),
       PlaybackProgress(progress: playback.progress, elapsed: playback.elapsed),
     ],
   );
+
+  /// "Back to movies" once the movie is over, otherwise the adjust row and
+  /// the play/pause control.
+  Widget _actions(BuildContext context) {
+    if (playback.status == PlaybackStatus.finished) {
+      return PrimaryActionButton(
+        label: backToMoviesLabel,
+        onPressed: () => _backToMovies(context),
+      );
+    }
+    return _controls(context);
+  }
 
   Widget _controls(BuildContext context) {
     final feedback = context.read<TapFeedback>();
@@ -86,5 +105,11 @@ class MovieTimerLayout extends StatelessWidget {
         Directionality.of(context),
       ),
     );
+  }
+
+  // Once this route has popped, a second tap in the same frame would
+  // otherwise pop the app shell too.
+  static void _backToMovies(BuildContext context) {
+    if (ModalRoute.isCurrentOf(context) ?? false) Navigator.of(context).pop();
   }
 }

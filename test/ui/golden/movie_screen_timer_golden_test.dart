@@ -8,7 +8,13 @@ import '../watch_movie.dart';
 import 'golden_test_case.dart';
 
 /// The second scare is past a third of the way, so the bar shows clearly.
-final _movie = movieWithScaresAt('The Haunting', [seconds(5), seconds(65)]);
+final _movie = movieWithScaresAt('The Haunting', [
+  seconds(5),
+  seconds(65),
+], runtime: _runtime);
+
+/// Past the last scare, so the finished state shows a full bar.
+final _runtime = seconds(90);
 
 final _screen = find.byType(MovieScreen);
 
@@ -43,20 +49,55 @@ void main() {
     goldenFile: 'goldens/movie_screen_playing_2x_text.png',
     subject: _screen,
     pumpState: (tester) async {
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      _useDoubleText(tester);
       await _playTo(tester, seconds(23));
     },
   );
 
   testGolden(
-    'AC-7, E-3: paused, the control shows a play icon',
+    '#106 AC-9: paused, the label says Paused and the control shows play',
     goldenFile: 'goldens/movie_screen_paused.png',
     subject: _screen,
+    pumpState: (tester) => _pauseAt(tester, seconds(23)),
+  );
+
+  testGolden(
+    '#106 AC-9: paused at 2x text',
+    goldenFile: 'goldens/movie_screen_paused_2x_text.png',
+    subject: _screen,
     pumpState: (tester) async {
-      await _playTo(tester, seconds(23));
-      await tester.tap(find.byTooltip(PlaybackControl.pauseLabel));
-      await tester.pumpAndSettle();
+      _useDoubleText(tester);
+      await _pauseAt(tester, seconds(23));
     },
   );
+
+  testGolden(
+    '#106 AC-9: finished, a check and Back to movies',
+    goldenFile: 'goldens/movie_screen_finished.png',
+    subject: _screen,
+    pumpState: (tester) => _playTo(tester, _runtime),
+  );
+
+  testGolden(
+    '#106 AC-9: finished at 2x text',
+    goldenFile: 'goldens/movie_screen_finished_2x_text.png',
+    subject: _screen,
+    pumpState: (tester) async {
+      _useDoubleText(tester);
+      await _playTo(tester, _runtime);
+    },
+  );
+}
+
+Future<void> _pauseAt(WidgetTester tester, Duration elapsed) async {
+  await _playTo(tester, elapsed);
+  // At 2x text the control is below the fold of the golden surface, where a
+  // tap can't reach it, so press it directly.
+  tester.widget<PlaybackControl>(find.byType(PlaybackControl)).onPressed!();
+  await tester.pumpAndSettle();
+}
+
+void _useDoubleText(WidgetTester tester) {
+  tester.platformDispatcher.textScaleFactorTestValue = 2;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }

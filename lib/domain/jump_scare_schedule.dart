@@ -31,8 +31,8 @@ final class JumpScareSchedule {
     return null;
   }
 
-  /// The last jump scare's time, or zero when there are none. Movies have no
-  /// runtime yet, so this is where playback ends.
+  /// The last jump scare's time, or zero when there are none. The progress
+  /// bar and adjusting time stop here; `MovieEnd` decides when a movie is over.
   Duration get end =>
       _jumpScares.isEmpty ? Duration.zero : _jumpScares.last.time;
 
