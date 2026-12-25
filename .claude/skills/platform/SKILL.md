@@ -54,6 +54,7 @@ git -C "$dir" merge --no-edit origin/main
   - **A version line:** take the branch's version when the branch's purpose is aligning the toolchain or SDK. Otherwise take `main`'s.
   - **Check what you dropped:** list the dropped packages and confirm that none of them is in `main`'s lockfile (`git show origin/main:pubspec.lock`).
   - **Say so in the PR:** note that the lockfile was resolved by hand and that CI's `flutter pub get --enforce-lockfile` step is the check.
+- **Numbered ADR entries (interim, until #40 removes the ADR log):** if both sides add an `### ADR-NNN` entry, keep both and renumber the branch's entry to the next free number, updating any references and tests that name it.
 - **Code and other docs:** keep what both sides meant to do. If that needs a product, design or architecture decision, stop. Comment on the issue `**[Platform] Needs human:**` with the conflict and the options, and leave `needs-platform` on it.
 
 ## 4. Make the change

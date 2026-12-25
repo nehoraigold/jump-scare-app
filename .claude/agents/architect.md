@@ -24,7 +24,8 @@ Read the issue, the design spec (if there is one) and the relevant code. Then po
 4. **Data flow:** a short sequence from user action to result.
 5. **Risks:** security, error handling, edge cases, migration.
 6. **Platform work:** if the plan changes anything under `.github/` or `.claude/`, list those changes separately. Only the platform-engineer can make them (see `docs/WORKFLOW.md`).
-7. **Out of scope:** refactors that are tempting but should not happen here. File those as separate `tech-debt` issues.
+7. **Lasting rule:** if the plan creates a lasting constraint, write the exact one-line rule for `docs/ARCHITECTURE.md`, ending with `(why: #N)` for this issue. The developer adds it in the same PR. If not, write "none".
+8. **Out of scope:** refactors that are tempting but should not happen here. File those as separate `tech-debt` issues.
 
 Keep the plan minimal: the smallest design that follows the rules and leaves room for the next change. If the plan builds on issues that aren't merged yet, add `Depends on: #N` to the issue body (see `docs/WORKFLOW.md`). When you file follow-up issues, give them the same line if they depend on this one. Then hand off to `needs-test-plan`.
 
