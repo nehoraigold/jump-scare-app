@@ -1,23 +1,42 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/theme/app_colors.dart';
 import 'package:jump_scare_app/ui/theme/app_radius.dart';
-import 'package:jump_scare_app/ui/theme/app_shadows.dart';
 import 'package:jump_scare_app/ui/theme/app_sizes.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
-import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  test('AC-1: AppTheme seeds its color scheme from AppColors.seed', () {
-    final theme = AppTheme.build();
+const _palette = {
+  'background': (AppColors.background, Color(0xFF0B0B0D)),
+  'surface': (AppColors.surface, Color(0xFF16161A)),
+  'surfaceHigh': (AppColors.surfaceHigh, Color(0xFF1F1F25)),
+  'outline': (AppColors.outline, Color(0xFF2E2E36)),
+  'signal': (AppColors.signal, Color(0xFFB3202A)),
+  'onSignal': (AppColors.onSignal, Color(0xFFF5F1EC)),
+  'textPrimary': (AppColors.textPrimary, Color(0xFFE8E4DE)),
+  'textMuted': (AppColors.textMuted, Color(0xFFA09A92)),
+  'error': (AppColors.error, Color(0xFFE5736F)),
+};
 
-    expect(AppColors.seed, Colors.greenAccent);
-    expect(theme.useMaterial3, isTrue);
-    expect(theme.colorScheme, ColorScheme.fromSeed(seedColor: AppColors.seed));
+void main() {
+  test('AC-1: AppColors holds the design spec palette', () {
+    _palette.forEach((name, pair) {
+      final (actual, expected) = pair;
+
+      expect(actual, expected, reason: name);
+    });
   });
 
-  test('AC-2: AppSpacing keeps the scale and today\'s role values', () {
+  test('E-4: every palette color is fully opaque', () {
+    _palette.forEach((name, pair) {
+      expect(pair.$1.a, 1.0, reason: '$name is translucent');
+    });
+  });
+
+  test('AC-5: radii are 12, spacing and sizes are unchanged', () {
+    expect(AppRadius.card, 12);
+    expect(AppRadius.button, 12);
     expect(AppSpacing.xs, 4);
     expect(AppSpacing.sm, 8);
     expect(AppSpacing.md, 16);
@@ -26,38 +45,17 @@ void main() {
     expect(AppSpacing.screenEdge, 20);
     expect(AppSpacing.stackGap, 16);
     expect(AppSpacing.screenTop, 100);
-  });
-
-  test('AC-2: radius, sizes and colors keep today\'s values', () {
-    expect(AppRadius.card, 20);
     expect(AppSizes.statusIcon, 48);
     expect(AppSizes.timerPanelWidth, 300);
     expect(AppSizes.timerPanelWidthFactor, 0.9);
-    expect(AppColors.playToggle, Colors.yellow);
   });
 
-  test('AC-2: the timer panel has today\'s single shadow', () {
-    final shadow = AppShadows.timerPanel.single;
+  test('AC-9: the shadow and seed-era color tokens are gone', () {
+    final colors = File('lib/ui/theme/app_colors.dart').readAsStringSync();
 
-    expect(shadow.spreadRadius, 2);
-    expect(shadow.blurRadius, 8);
-    expect(shadow.offset, const Offset(-3, 3));
-    expect(shadow.color, Colors.grey.withValues(alpha: 0.8));
-  });
-
-  test('AC-2: the timer style is displaySmall in E1234 on onPrimary', () {
-    final theme = AppTheme.build();
-
-    final style = AppTypography.timer(theme);
-
-    expect(style.fontFamily, 'E1234');
-    expect(style.color, theme.colorScheme.onPrimary);
-    expect(
-      style,
-      theme.textTheme.displaySmall!.copyWith(
-        fontFamily: 'E1234',
-        color: theme.colorScheme.onPrimary,
-      ),
-    );
+    expect(File('lib/ui/theme/app_shadows.dart').existsSync(), isFalse);
+    for (final removed in ['seed', 'playToggle', 'timerShadow']) {
+      expect(colors, isNot(contains(removed)), reason: removed);
+    }
   });
 }

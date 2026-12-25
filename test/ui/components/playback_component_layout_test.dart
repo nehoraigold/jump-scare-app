@@ -36,8 +36,22 @@ Color? _toggleColor(WidgetTester tester) {
   return (ink.decoration! as ShapeDecoration).color;
 }
 
+ColorScheme _scheme(WidgetTester tester) =>
+    Theme.of(tester.element(find.byType(PlaybackComponent))).colorScheme;
+
+BoxDecoration _panelDecoration(WidgetTester tester) {
+  final panel = tester.widget<Container>(
+    _inPlayback(
+      find.byWidgetPredicate(
+        (widget) => widget is Container && widget.decoration is BoxDecoration,
+      ),
+    ),
+  );
+  return panel.decoration! as BoxDecoration;
+}
+
 void main() {
-  testWidgets('AC-5b: the timer panel keeps today\'s layout values', (
+  testWidgets('AC-5b: the timer panel keeps its layout on the new radius', (
     tester,
   ) async {
     await _watch(tester);
@@ -52,8 +66,6 @@ void main() {
         ),
       ),
     );
-    final decoration = panel.decoration! as BoxDecoration;
-    final shadow = decoration.boxShadow!.single;
     final padding = tester.widget<Padding>(
       find
           .ancestor(of: find.text('0:00:00'), matching: find.byType(Padding))
@@ -62,13 +74,37 @@ void main() {
 
     expect(sized.widthFactor, 0.9);
     expect(panel.constraints, const BoxConstraints.tightFor(width: 300));
-    expect(decoration.borderRadius, BorderRadius.circular(20));
-    expect(shadow.spreadRadius, 2);
-    expect(shadow.blurRadius, 8);
-    expect(shadow.offset, const Offset(-3, 3));
-    expect(shadow.color, Colors.grey.withValues(alpha: 0.8));
+    expect(_panelDecoration(tester).borderRadius, BorderRadius.circular(12));
     expect(padding.padding, const EdgeInsets.all(20));
-    expect(_toggleColor(tester), Colors.yellow);
+  });
+
+  testWidgets('AC-10: the panel has no shadow and a bone toggle, red icon', (
+    tester,
+  ) async {
+    await _watch(tester);
+    final scheme = _scheme(tester);
+
+    final button = tester.widget<IconButton>(
+      _inPlayback(find.byType(IconButton)),
+    );
+
+    expect(_panelDecoration(tester).boxShadow, isNull);
+    expect(_toggleColor(tester), scheme.onPrimary);
+    expect(button.color, scheme.primary);
+  });
+
+  testWidgets('AC-10: tapping the toggle pauses and resumes as before', (
+    tester,
+  ) async {
+    final app = await _watch(tester);
+
+    await tester.tap(_inPlayback(find.byIcon(Icons.pause)));
+    await tester.pump();
+    expect(app.clock.isRunning, isFalse);
+
+    await tester.tap(_inPlayback(find.byIcon(Icons.play_arrow)));
+    await tester.pump();
+    expect(app.clock.isRunning, isTrue);
   });
 
   testWidgets('E-6: the countdown keeps its font at 0, a scare and the last', (
@@ -88,7 +124,7 @@ void main() {
     _expectTimerStyle(tester, '0:00:08');
   });
 
-  testWidgets('E-8: five rapid toggles leave a consistent, yellow toggle', (
+  testWidgets('E-8: five rapid toggles leave a consistent, bone toggle', (
     tester,
   ) async {
     final app = await _watch(tester);
@@ -100,6 +136,6 @@ void main() {
 
     expect(app.clock.isRunning, isFalse);
     expect(_inPlayback(find.byIcon(Icons.play_arrow)), findsOneWidget);
-    expect(_toggleColor(tester), Colors.yellow);
+    expect(_toggleColor(tester), _scheme(tester).onPrimary);
   });
 }
