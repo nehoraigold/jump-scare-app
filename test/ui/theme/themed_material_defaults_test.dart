@@ -2,6 +2,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/app/jump_scare_app.dart';
 import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
 import 'package:jump_scare_app/ui/theme/app_colors.dart';
 import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,8 +12,7 @@ import '../../fakes/fake_playback_clock.dart';
 import '../../fakes/recording_jump_scare_alert.dart';
 import 'contrast_ratio.dart';
 
-const _networkMessage =
-    "Can't reach the movie server. Check your connection and try again.";
+final _networkMessage = MovieLoadFailureMessage.of(const MovieNetworkFailure());
 
 Widget _themedWidgets() => MaterialApp(
   theme: AppTheme.build(),
@@ -75,14 +75,15 @@ void main() {
     );
     await tester.pump();
 
-    final paragraph = tester.renderObject<RenderParagraph>(
-      find.text(_networkMessage),
-    );
-    final textColor = paragraph.text.style!.color!;
+    for (final line in [_networkMessage.title, _networkMessage.detail]) {
+      final paragraph = tester.renderObject<RenderParagraph>(find.text(line));
+      final textColor = paragraph.text.style!.color!;
 
-    expect(
-      contrastRatio(textColor, AppColors.background),
-      greaterThanOrEqualTo(4.5),
-    );
+      expect(
+        contrastRatio(textColor, AppColors.background),
+        greaterThanOrEqualTo(4.5),
+        reason: line,
+      );
+    }
   });
 }

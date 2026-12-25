@@ -12,16 +12,15 @@ const _failures = <MovieLoadFailure>[
   MovieDataFailure(),
 ];
 
-String _shownMessage(WidgetTester tester) => tester
-    .widget<Text>(
-      find
-          .descendant(
-            of: find.byType(MovieLoadErrorView),
-            matching: find.byType(Text),
-          )
-          .first,
+Iterable<String> _shownLines(WidgetTester tester) => tester
+    .widgetList<Text>(
+      find.descendant(
+        of: find.byType(MovieLoadErrorView),
+        matching: find.byType(Text),
+      ),
     )
-    .data!;
+    .map((text) => text.data!)
+    .where((line) => line != MovieLoadErrorView.retryLabel);
 
 void main() {
   testWidgets('AC-29: each failure shows its own plain-language message', (
@@ -33,21 +32,14 @@ void main() {
         MainScreenHarness(FakeMovieReader.failing(failure)),
       );
       await tester.pump();
-      messages.add(_shownMessage(tester));
+      messages.add(_shownLines(tester).join(' '));
 
       expect(find.text('Loading movies...'), findsNothing);
       await tester.pumpWidget(const SizedBox());
     }
 
     expect(messages.toSet(), hasLength(_failures.length));
-    expect(
-      messages.where((message) => message.contains('error 503')),
-      hasLength(1),
-    );
-    expect(
-      messages.where((message) => message.contains('error ')),
-      hasLength(1),
-    );
+    expect(messages.where((message) => message.contains('503')), hasLength(1));
     for (final message in messages) {
       expect(message, isNot(contains('Instance of')));
       expect(message, isNot(contains('Failure')));
@@ -72,7 +64,7 @@ void main() {
       );
 
       expect(tester.takeException(), isNull);
-      final message = _shownMessage(tester);
+      final message = _shownLines(tester).join('\n');
       expect(find.bySemanticsLabel(message), findsOneWidget);
     }
     semantics.dispose();

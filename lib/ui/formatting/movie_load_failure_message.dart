@@ -1,0 +1,42 @@
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// What the user is told about each [MovieLoadFailure]: an icon, a title and
+/// a detail line. The only home of this copy (why: #107).
+final class MovieLoadFailureMessage {
+  const MovieLoadFailureMessage._({
+    required this.icon,
+    required this.title,
+    required this.detail,
+  });
+
+  factory MovieLoadFailureMessage.of(MovieLoadFailure failure) =>
+      switch (failure) {
+        MovieNetworkFailure() => _network,
+        MovieServerFailure(:final statusCode) => _server(statusCode),
+        MovieDataFailure() => _data,
+      };
+
+  static const _network = MovieLoadFailureMessage._(
+    icon: Icons.wifi_off_rounded,
+    title: "Can't reach the movie server",
+    detail: 'Check your connection and try again.',
+  );
+
+  static const _data = MovieLoadFailureMessage._(
+    icon: Icons.error_outline_rounded,
+    title: "We couldn't read the movie list",
+    detail: 'Please try again later.',
+  );
+
+  static MovieLoadFailureMessage _server(int statusCode) =>
+      MovieLoadFailureMessage._(
+        icon: Icons.error_outline_rounded,
+        title: 'The movie server had a problem',
+        detail: 'Error $statusCode. Please try again later.',
+      );
+
+  final IconData icon;
+  final String title;
+  final String detail;
+}
