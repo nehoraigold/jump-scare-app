@@ -1,0 +1,77 @@
+// Every library in lib/ is imported only so `flutter test --coverage` reports
+// untested files with 0 hits instead of leaving them out of the total.
+// ignore_for_file: unused_import
+
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jump_scare_app/app/movie_reader_factory.dart';
+import 'package:jump_scare_app/application/movie_list_controller.dart';
+import 'package:jump_scare_app/application/movie_list_state.dart';
+import 'package:jump_scare_app/application/movie_selection.dart';
+import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/components/jump_scare_tile.dart';
+import 'package:jump_scare_app/components/movie_list_loading_view.dart';
+import 'package:jump_scare_app/components/movie_load_error_view.dart';
+import 'package:jump_scare_app/components/movie_tile.dart';
+import 'package:jump_scare_app/components/playback_component.dart';
+import 'package:jump_scare_app/data/backend_uri.dart';
+import 'package:jump_scare_app/data/bundled_movie_reader.dart';
+import 'package:jump_scare_app/data/haptic_jump_scare_alert.dart';
+import 'package:jump_scare_app/data/http_movie_reader.dart';
+import 'package:jump_scare_app/data/json_field.dart';
+import 'package:jump_scare_app/data/jump_scare_json_decoder.dart';
+import 'package:jump_scare_app/data/movie_json_decoder.dart';
+import 'package:jump_scare_app/data/movie_payload_decoder.dart';
+import 'package:jump_scare_app/data/timer_playback_clock.dart';
+import 'package:jump_scare_app/domain/jump_scare.dart';
+import 'package:jump_scare_app/domain/jump_scare_alert.dart';
+import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
+import 'package:jump_scare_app/domain/jump_scare_type.dart';
+import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:jump_scare_app/domain/movie_reader.dart';
+import 'package:jump_scare_app/domain/movies_matching_title.dart';
+import 'package:jump_scare_app/domain/playback_clock.dart';
+import 'package:jump_scare_app/home_page.dart';
+import 'package:jump_scare_app/main.dart';
+import 'package:jump_scare_app/screens/about_screen.dart';
+import 'package:jump_scare_app/screens/main_screen.dart';
+import 'package:jump_scare_app/screens/movie_screen.dart';
+import 'package:jump_scare_app/screens/movies_screen.dart';
+import 'package:jump_scare_app/ui/formatting/format_duration.dart';
+import 'package:jump_scare_app/ui/theme/app_spacing.dart';
+import 'package:jump_scare_app/ui/theme/app_theme.dart';
+
+import '../../tool/coverage/coverage_config.dart';
+import '../../tool/coverage/coverage_import_drift.dart';
+
+const _thisFile = 'test/tooling/coverage_imports_test.dart';
+final _packageImport = RegExp(r"^import 'package:jump_scare_app/(.+)';$");
+
+Set<String> _libFiles() =>
+    Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.dart'))
+        .map((file) => file.path.replaceAll(r'\', '/').substring('lib/'.length))
+        .toSet();
+
+Set<String> _importedFiles() =>
+    File(_thisFile)
+        .readAsLinesSync()
+        .map((line) => _packageImport.firstMatch(line.trim())?.group(1))
+        .whereType<String>()
+        .toSet();
+
+void main() {
+  test('AC-7: this file imports every measured file in lib/', () {
+    final drift = CoverageImportDrift(
+      libFiles: _libFiles(),
+      importedFiles: _importedFiles(),
+      excluded: excludedFromCoverage,
+    );
+
+    expect(drift.problems, isEmpty, reason: drift.problems.join('\n'));
+  });
+}
