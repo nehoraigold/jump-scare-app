@@ -228,7 +228,10 @@ classDiagram
         class MovieScreen
         class AboutScreen
         class MovieLoadErrorView
-        class MovieTile
+        class MovieCard
+        class MovieSearchField
+        class SectionHeading
+        class CenteredMessage
         class JumpScareTile
         class PlaybackComponent
         class PrimaryActionButton
@@ -258,8 +261,12 @@ classDiagram
     MainScreen --> MovieListController : watches
     MainScreen --> MoviesScreen
     MainScreen --> MovieLoadErrorView
-    MoviesScreen --> MovieTile
-    MovieTile --> MovieRoute : opens
+    MoviesScreen --> AppHeader
+    MoviesScreen --> MovieSearchField
+    MoviesScreen --> SectionHeading
+    MoviesScreen --> MovieCard
+    MoviesScreen --> CenteredMessage
+    MoviesScreen --> MovieRoute : opens
     MovieRoute --> MovieSelection : select
     MovieRoute --> MovieScreen
     MovieScreen --> PlaybackController : watches
