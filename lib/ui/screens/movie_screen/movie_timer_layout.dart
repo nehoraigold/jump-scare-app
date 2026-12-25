@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 
 import 'package:jump_scare_app/application/playback_controller.dart';
+import 'package:jump_scare_app/domain/tap_feedback.dart';
 import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
 import 'package:jump_scare_app/ui/components/playback_control.dart';
 import 'package:jump_scare_app/ui/components/playback_progress.dart';
@@ -10,6 +11,7 @@ import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:jump_scare_app/ui/screens/movie_screen/movie_title_row.dart';
 import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// `MovieScreen` once the timer has started. Keeps the adjust row and the
 /// control in thumb reach, and scrolls rather than overflow.
@@ -47,23 +49,33 @@ class MovieTimerLayout extends StatelessWidget {
     ],
   );
 
-  Widget _controls(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      AdjustTimeRow(
-        canMoveBack: playback.canMoveBack,
-        canMoveForward: playback.canMoveForward,
-        onAdjust: (offset) => _adjust(context, offset),
-      ),
-      const SizedBox(height: AppSpacing.lg),
-      Center(
-        child: PlaybackControl(
-          isPlaying: playback.isPlaying,
-          onPressed: playback.toggle,
+  Widget _controls(BuildContext context) {
+    final feedback = context.read<TapFeedback>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AdjustTimeRow(
+          canMoveBack: playback.canMoveBack,
+          canMoveForward: playback.canMoveForward,
+          onAdjust: (offset) =>
+              _confirm(feedback, () => _adjust(context, offset)),
         ),
-      ),
-    ],
-  );
+        const SizedBox(height: AppSpacing.lg),
+        Center(
+          child: PlaybackControl(
+            isPlaying: playback.isPlaying,
+            onPressed: () => _confirm(feedback, playback.toggle),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// The one place a playback control pairs its action with the tap haptic.
+  static void _confirm(TapFeedback feedback, VoidCallback action) {
+    feedback.confirmTap();
+    action();
+  }
 
   void _adjust(BuildContext context, Duration offset) {
     playback.adjustBy(offset);
