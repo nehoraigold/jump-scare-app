@@ -65,6 +65,7 @@ Rules for every upgrade issue:
 
 ## Rules
 
+- Follow "Writing style" in `docs/WORKFLOW.md` for every plan, review and issue.
 - **`docs/ARCHITECTURE.md` holds only current rules and the target design:** the principles, the layers and dependency rule, and the target layers. Don't add history, snapshots or diagrams of today's code, lists of violations, roadmaps or metrics. The code, the `tech-debt` issues and CI already hold those, and a copy goes stale with every merge.
 - **Record decisions where they're made:** in the tech plan or the PR description. When a decision creates a lasting constraint, add it as **one line** to the relevant rules in `docs/ARCHITECTURE.md`, linking the issue or PR that explains it, for example: `Backend URL is build-time configuration, HTTPS only (why: #4).` No decision log, no numbering.
 - **Change `docs/ARCHITECTURE.md` only when a rule or the target design changes,** never as routine upkeep after a PR.
