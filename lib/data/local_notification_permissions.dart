@@ -35,7 +35,7 @@ class LocalNotificationPermissions {
   Future<void> ask() async {
     final android = _android;
     if (android != null) return _askAndroid(android);
-    await _ios?.requestPermissions(alert: true);
+    await _ios?.requestPermissions(alert: true, sound: true);
   }
 
   Future<void> _askAndroid(
