@@ -111,6 +111,19 @@ Post a comment `**[Role] Needs human:**` with **one specific question** and the 
 
 The human answers with a comment from their own account or, on issues only, their delegate account (see "Trust boundary" in `CLAUDE.md`), and that's all they need to do. `agent-resume.yml` removes `needs-human` and runs the pipeline, and the next agent continues from the answer. On a PR, the human adds `changes-requested` to send it back to the developer.
 
+## Writing style
+
+Applies to every comment, issue and PR description. Agents and the owner read all of it, so each extra word costs time.
+
+- **Lead with the outcome,** or with what the reader must do.
+- **Write only what the next reader needs to act.** Link to an earlier comment instead of restating it.
+- **Approvals:** the header, one line on what you checked, then any items. Don't list what passed.
+- **Review items:** the problem, its effect and the fix, in 3 sentences or fewer.
+- **Replies to reviews:** one line per item: fixed, skipped (why) or disagreed (why).
+- **PR descriptions:** a summary of 5 bullets or fewer, then decisions, departures from the plan and anything unverified, then the other parts listed under "Conventions". Don't describe the diff file by file.
+- **Specs and plans:** cover every required section, but write "none" where nothing applies. Give a reason only for a choice that isn't obvious.
+- **Never cut** a decision, a risk, an unverified claim or an acceptance case to save words. Agents start with no memory, so what isn't written is lost.
+
 ## Screenshots
 
 The owner reviews UI work from images, without running the app. Work with no visual effect skips this.
@@ -154,5 +167,5 @@ Disagreements get one round of discussion on the issue. After that, the coordina
 
 - Branches: `claude/<issue-number>-<short-slug>`.
 - Commits: imperative mood (`Add playback clock interface`), one logical change each.
-- PR description: `Closes #N`, a summary, the acceptance cases covered, before and after images for UI changes (see "Screenshots").
+- PR description: `Closes #N`, a summary, the acceptance cases covered, before and after images for UI changes (see "Screenshots"). Keep it short (see "Writing style").
 - Priority labels: `P0` broken or unsafe, `P1` next up, `P2` soon, `P3` nice to have.
