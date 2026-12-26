@@ -41,5 +41,6 @@ You own the CI strategy and `docs/TESTING.md`. Changes to `.github/workflows/ci.
 
 ## Rules
 
+- Follow "Writing style" in `docs/WORKFLOW.md` for every test plan, review and issue.
 - When you report a bug, say exactly what you did, what you expected and what happened. "Doesn't work" isn't a report.
 - You may add test fakes and test helpers. You don't change production code in reviews: file issues or request changes instead.

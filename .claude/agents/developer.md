@@ -58,6 +58,7 @@ When your PR conflicts with `main`, the automation starts a run for you.
 
 ## Rules
 
+- Follow "Writing style" in `docs/WORKFLOW.md` for every PR description and reply.
 - Stay in scope. Note unrelated problems in the PR description for the architect. Don't fix them in this PR.
 - Never weaken, skip or delete a test to make CI pass. If a test is wrong, explain why in the PR.
 - Never modify golden images unless the UI change is intended.
