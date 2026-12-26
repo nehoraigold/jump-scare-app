@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/jump_scare_app.dart';
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/domain/movie_reader.dart';
-import 'package:jump_scare_app/ui/components/movie_list_loading_view.dart';
-import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
+import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
@@ -25,7 +25,7 @@ Future<void> _watch(WidgetTester tester) async {
 }
 
 Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
-  JumpScareApp app() => JumpScareApp(
+  ScaredyCatApp app() => ScaredyCatApp(
     movieReader: reader,
     createPlaybackClock: FakePlaybackClock.new,
     jumpScareAlert: RecordingJumpScareAlert(),

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/jump_scare_app.dart';
-import 'package:jump_scare_app/ui/screens/about_screen.dart';
-import 'package:jump_scare_app/ui/screens/main_screen.dart';
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/ui/screens/about_screen.dart';
+import 'package:scaredy_cat/ui/screens/main_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/pending_movie_reader.dart';
@@ -11,7 +11,7 @@ import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
 
-JumpScareApp _app() => JumpScareApp(
+ScaredyCatApp _app() => ScaredyCatApp(
   movieReader: PendingMovieReader(),
   createPlaybackClock: FakePlaybackClock.new,
   jumpScareAlert: RecordingJumpScareAlert(),

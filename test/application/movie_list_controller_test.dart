@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/application/movie_list_controller.dart';
-import 'package:jump_scare_app/application/movie_list_state.dart';
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/application/movie_list_controller.dart';
+import 'package:scaredy_cat/application/movie_list_state.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/pending_movie_reader.dart';

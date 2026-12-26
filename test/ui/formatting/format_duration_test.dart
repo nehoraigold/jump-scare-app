@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/formatting/format_duration.dart';
+import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 
 void main() {
   group('formatDuration', () {

@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/application/movie_selection.dart';
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/domain/haptic_device.dart';
-import 'package:jump_scare_app/domain/jump_scare.dart';
-import 'package:jump_scare_app/domain/jump_scare_type.dart';
-import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/domain/tap_feedback.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/movie_selection.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/haptic_device.dart';
+import 'package:scaredy_cat/domain/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/tap_feedback.dart';
 
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_haptic_device.dart';

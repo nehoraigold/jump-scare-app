@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
-import 'package:jump_scare_app/data/report_haptic_failure.dart';
-import 'package:jump_scare_app/domain/tap_feedback.dart';
+import 'package:scaredy_cat/data/report_haptic_failure.dart';
+import 'package:scaredy_cat/domain/tap_feedback.dart';
 
 /// A light impact: the platform's standard "button confirmed" haptic, far
 /// lighter than the full vibration `PlatformHapticDevice` uses for scares.

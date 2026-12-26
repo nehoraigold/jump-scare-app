@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/ui/components/status_view.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/status_view.dart';
 
 class MovieListLoadingView extends StatelessWidget {
   const MovieListLoadingView({super.key});

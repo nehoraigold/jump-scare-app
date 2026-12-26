@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/ui/components/caps_text.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/caps_text.dart';
 
 /// A heading shown in upper case and read by screen readers as written.
 class CapsHeading extends StatelessWidget {

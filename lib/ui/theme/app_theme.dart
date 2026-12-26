@@ -1,7 +1,7 @@
-import 'package:jump_scare_app/ui/theme/app_color_scheme.dart';
-import 'package:jump_scare_app/ui/theme/app_navigation_bar_theme.dart';
-import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_navigation_bar_theme.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The app's [ThemeData], in one place so the app and golden tests share it.
 abstract final class AppTheme {

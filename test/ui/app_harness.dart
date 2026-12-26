@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/jump_scare_app.dart';
-import 'package:jump_scare_app/domain/movie.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/domain/movie.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
@@ -9,7 +9,7 @@ import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
 
-/// [JumpScareApp] built over fakes, so tests control time and observe alerts.
+/// [ScaredyCatApp] built over fakes, so tests control time and observe alerts.
 class AppHarness {
   AppHarness(List<Movie> movies) : reader = FakeMovieReader.returning(movies);
 
@@ -30,7 +30,7 @@ class AppHarness {
     return clock;
   }
 
-  JumpScareApp build() => JumpScareApp(
+  ScaredyCatApp build() => ScaredyCatApp(
     movieReader: reader,
     createPlaybackClock: createClock,
     jumpScareAlert: alert,

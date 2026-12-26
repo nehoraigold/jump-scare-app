@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/data/timer_playback_clock.dart';
+import 'package:scaredy_cat/data/timer_playback_clock.dart';
 
 const _interval = Duration(milliseconds: 250);
 

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:jump_scare_app/application/haptic_check_status.dart';
-import 'package:jump_scare_app/domain/haptic_device.dart';
+import 'package:scaredy_cat/application/haptic_check_status.dart';
+import 'package:scaredy_cat/domain/haptic_device.dart';
 
 /// Runs one visit's vibration check: a test buzz, then what the user felt.
 class HapticCheckController extends ChangeNotifier {

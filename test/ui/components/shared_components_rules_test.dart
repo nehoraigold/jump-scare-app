@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/theme/app_color_scheme.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../../architecture/source_file.dart';
 import '../theme/contrast_ratio.dart';
@@ -69,10 +69,10 @@ void main() {
 
   test('AC-18: the app title has no literal of its own', () {
     final app = _sources.singleWhere(
-      (file) => file.libPath == 'app/jump_scare_app.dart',
+      (file) => file.libPath == 'app/scaredy_cat_app.dart',
     );
 
-    expect(app.source, isNot(contains("'Jump Scare Alert'")));
+    expect(app.source, isNot(contains("'ScaredyCat'")));
     expect(app.source, contains('title: appName'));
   });
 }

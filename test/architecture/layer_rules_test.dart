@@ -1,9 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'architecture_check.dart';
+import 'layer.dart';
 import 'temp_project.dart';
 
-const _own = 'package:jump_scare_app';
+const _own = 'package:${Layer.package}';
 const _check = ArchitectureCheck();
 
 void main() {

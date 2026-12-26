@@ -1,8 +1,8 @@
-import 'package:jump_scare_app/ui/formatting/format_duration.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
-import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/formatting/format_duration.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// A bar showing how far playback is, with the elapsed time under it.
 class PlaybackProgress extends StatelessWidget {

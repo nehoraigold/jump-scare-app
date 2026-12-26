@@ -20,9 +20,9 @@ void main() {
   test('AC-1: one sorted package import per path, then an empty main', () {
     expect(
       _file.render({'ui/b.dart', 'a.dart', 'domain/c.dart'}),
-      "import 'package:jump_scare_app/a.dart';\n"
-      "import 'package:jump_scare_app/domain/c.dart';\n"
-      "import 'package:jump_scare_app/ui/b.dart';\n"
+      "import 'package:scaredy_cat/a.dart';\n"
+      "import 'package:scaredy_cat/domain/c.dart';\n"
+      "import 'package:scaredy_cat/ui/b.dart';\n"
       '\n'
       'void main() {}\n',
     );
@@ -56,15 +56,15 @@ void main() {
 
   test('AC-5: only imports of this package are read back', () {
     const source = '''
-// import 'package:jump_scare_app/commented.dart';
+// import 'package:scaredy_cat/commented.dart';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
-import 'package:jump_scare_app/kept.dart';
-import 'package:jump_scare_app_other/other.dart';
+import 'package:scaredy_cat/kept.dart';
+import 'package:scaredy_cat_other/other.dart';
 import '../relative.dart';
 
-/// import 'package:jump_scare_app/doc.dart';
+/// import 'package:scaredy_cat/doc.dart';
 void main() {}
 ''';
 

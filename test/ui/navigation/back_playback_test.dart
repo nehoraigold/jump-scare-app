@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';

@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 /// The round play/pause toggle. It draws what [isPlaying] says and keeps no
 /// state of its own, so the screen's state holder stays the only truth.

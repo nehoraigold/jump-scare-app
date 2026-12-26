@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/data/backend_uri.dart';
+import 'package:scaredy_cat/data/backend_uri.dart';
 
 void main() {
   test('AC-4: keeps an https host and ends the path in a slash', () {

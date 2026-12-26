@@ -1,14 +1,14 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/app_name.dart';
-import 'package:jump_scare_app/ui/components/app_header.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/app_name.dart';
+import 'package:scaredy_cat/ui/components/app_header.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 import 'component_harness.dart';
 
-const _visibleName = 'JUMP SCARE ALERT';
+const _visibleName = 'SCAREDYCAT';
 final _header = find.byType(AppHeader);
 
 void main() {
@@ -29,7 +29,7 @@ void main() {
 
     expect(
       tester.getSemantics(find.text(_visibleName)),
-      isSemantics(label: 'Jump Scare Alert', isHeader: true),
+      isSemantics(label: 'ScaredyCat', isHeader: true),
     );
     semantics.dispose();
   });
@@ -51,12 +51,29 @@ void main() {
     expect(tester.getRect(_header).right, lessThanOrEqualTo(phoneWidth));
   });
 
+  testWidgets('AC-20: keeps the one-word name on one line at 2x text', (
+    tester,
+  ) async {
+    await pumpComponent(tester, const AppHeader(), textScale: 2);
+
+    final text = find.descendant(of: _header, matching: find.byType(RichText));
+    final paragraph = tester.renderObject<RenderParagraph>(text);
+    final lineTops = paragraph
+        .getBoxesForSelection(
+          const TextSelection(baseOffset: 0, extentOffset: _visibleName.length),
+        )
+        .map((box) => box.top)
+        .toSet();
+    expect(lineTops, hasLength(1));
+    expect(tester.getRect(text).right, lessThanOrEqualTo(phoneWidth));
+  });
+
   testWidgets('AC-18: appName is the one home of the app title', (
     tester,
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    expect(appName, 'Jump Scare Alert');
+    expect(appName, 'ScaredyCat');
     expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).title, appName);
   });
 }

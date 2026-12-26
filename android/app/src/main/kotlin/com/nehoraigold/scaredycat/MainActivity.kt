@@ -1,4 +1,4 @@
-package com.example.jump_scare_app
+package com.nehoraigold.scaredycat
 
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity

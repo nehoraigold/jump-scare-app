@@ -1,7 +1,7 @@
-import 'package:jump_scare_app/ui/theme/app_radius.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// A button that moves playback by [offset]. Both its label (`-30 s`) and
 /// what screen readers say (`Back 30 seconds`) come from [offset].

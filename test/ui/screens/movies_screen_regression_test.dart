@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/movie_card.dart';
-import 'package:jump_scare_app/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../architecture/source_file.dart';
 import '../../fakes/sample_movies.dart';

@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 /// Hosts [child] in a [MaterialApp] with the real [AppTheme], no debug banner,
 /// inside a [Scaffold], at [textScale].

@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The one centered layout for full-screen loading, error and empty states.
 ///

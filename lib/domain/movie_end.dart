@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
-import 'package:jump_scare_app/domain/movie.dart';
+import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/movie.dart';
 
 /// When playback of a movie is over.
 final class MovieEnd {

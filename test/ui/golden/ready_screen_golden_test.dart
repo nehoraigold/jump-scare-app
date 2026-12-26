@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/application/haptic_check_controller.dart';
-import 'package:jump_scare_app/ui/components/haptic_status_card.dart';
-import 'package:jump_scare_app/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/application/haptic_check_controller.dart';
+import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
+import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../screens/ready_screen_harness.dart';
 import 'golden_test_case.dart';

@@ -1,6 +1,6 @@
-import 'package:jump_scare_app/ui/theme/app_radius.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 /// The one full-width call to action on a screen, such as Start.
 ///

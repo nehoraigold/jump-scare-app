@@ -1,11 +1,11 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/jump_scare_app.dart';
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
-import 'package:jump_scare_app/ui/theme/app_colors.dart';
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
+import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/fake_playback_clock.dart';
@@ -69,7 +69,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      JumpScareApp(
+      ScaredyCatApp(
         movieReader: FakeMovieReader.failing(const MovieNetworkFailure()),
         createPlaybackClock: FakePlaybackClock.new,
         jumpScareAlert: RecordingJumpScareAlert(),

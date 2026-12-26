@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:jump_scare_app/application/playback_status.dart';
-import 'package:jump_scare_app/domain/jump_scare.dart';
-import 'package:jump_scare_app/domain/jump_scare_alert.dart';
-import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
-import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/domain/movie_end.dart';
-import 'package:jump_scare_app/domain/playback_clock.dart';
-import 'package:jump_scare_app/domain/playback_range.dart';
-import 'package:jump_scare_app/domain/progress_span.dart';
-import 'package:jump_scare_app/domain/scare_countdown.dart';
+import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/domain/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scare_alert.dart';
+import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movie_end.dart';
+import 'package:scaredy_cat/domain/playback_clock.dart';
+import 'package:scaredy_cat/domain/playback_range.dart';
+import 'package:scaredy_cat/domain/progress_span.dart';
+import 'package:scaredy_cat/domain/scare_countdown.dart';
 
 /// Lets a jump scare at 0:00:00 fire on the very first tick.
 const _beforeStart = Duration(microseconds: -1);

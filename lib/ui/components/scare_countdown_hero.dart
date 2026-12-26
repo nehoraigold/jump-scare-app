@@ -1,13 +1,13 @@
-import 'package:jump_scare_app/application/playback_status.dart';
-import 'package:jump_scare_app/domain/scare_countdown.dart';
-import 'package:jump_scare_app/ui/components/caps_text.dart';
-import 'package:jump_scare_app/ui/formatting/describe_duration.dart';
-import 'package:jump_scare_app/ui/formatting/format_duration.dart';
-import 'package:jump_scare_app/ui/theme/app_motion.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
-import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/ui/components/caps_text.dart';
+import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
+import 'package:scaredy_cat/ui/formatting/format_duration.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// The timer's main visual: a label, and the time to the next jump scare or
 /// the finished check.

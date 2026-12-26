@@ -1,13 +1,13 @@
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/application/playback_status.dart';
-import 'package:jump_scare_app/ui/components/playback_progress.dart';
-import 'package:jump_scare_app/ui/components/primary_action_button.dart';
-import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen/movie_timer_controls.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen/movie_title_row.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
-import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/ui/components/playback_progress.dart';
+import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_controls.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// `MovieScreen` once the timer has started. The bottom block is pinned, in
 /// thumb reach at any text size; only the content above scrolls.

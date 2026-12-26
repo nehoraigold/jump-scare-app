@@ -1,4 +1,4 @@
-# Jump Scare Alert
+# ScaredyCat
 
 A Flutter app that warns people about jump scares in horror movies, so they can enjoy the film without being caught off guard.
 

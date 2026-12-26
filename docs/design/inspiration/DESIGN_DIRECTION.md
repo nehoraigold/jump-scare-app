@@ -6,8 +6,6 @@
 
 > **These are ideas, not requirements.** Nothing in this document or its mockups has to be implemented. The product manager and designer choose what to adopt, adapt or drop. Where the text sounds definite ("must", "required", "selected", "out of scope", "MVP"), read it as a suggestion. Decisions belong in issues (including their tech plans), `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/ARCHITECTURE.md`, which win wherever they differ from this document. That includes its technical guidance, such as data modeling and background timers.
 
-> **The app's name is undecided.** "ScaredyCat" is the current idea, not a final choice, even where the text (such as section 13) states it as fact. Don't rename the app or build branding around it until the owner decides.
-
 > **Important:** The included visuals are concept mockups generated to communicate layout, hierarchy, mood, and interaction intent. Text, film metadata, scare counts, timestamps, and example content shown in the images are illustrative—not verified movie data or implementation requirements.
 
 ---
