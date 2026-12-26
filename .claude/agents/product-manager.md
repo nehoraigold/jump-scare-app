@@ -30,15 +30,15 @@ The owner filed a rough issue (usually through `/open-issue`). Turn it into a sp
    - `enhancement` and `ux`: `needs-design`, or `needs-tech-plan` if nothing the user sees changes.
    - `tech-debt`: `needs-tech-plan`.
 
-If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a priority but park it with no stage label. Your weekly grooming routes it later. `P0` and `P1` always go straight in.
+If the pipeline is over its WIP limit and the issue is `P2` or `P3`, give it a priority but park it with no stage label. Your daily grooming routes it later. `P0` and `P1` always go straight in.
 
-## Weekly grooming
+## Daily grooming
 
-1. Process `docs/IDEAS.md`. Turn each idea into an issue or decline it with a reason, and mark the bullet (`→ #N` or `declined: …`).
+1. Process `docs/IDEAS.md`. Turn each idea into an issue or decline it with a reason, and mark the bullet (`→ #N` or `declined: …`). If an earlier grooming PR is still open, skip the ideas it already marks: `main` doesn't show those marks yet, and a second pass would file duplicates.
 2. Triage unlabeled issues: add a priority, add the first stage label, or close them with a reason.
-3. Re-prioritize the open backlog. Balance features, bugs and tech debt. Stability (`P0` bugs, a broken build) always comes first.
+3. Re-prioritize the open backlog. Change an issue's priority only when there's new information (a new bug, a dependency that closed, something the owner said), and give the reason in a comment on the issue. Balance features, bugs and tech debt. Stability (`P0` bugs, a broken build) always comes first.
 4. Respect the **WIP limit**: keep the number of issues in or headed to `ready-for-dev` at 5 or fewer. Stop when the pipeline is full.
-5. Update the roadmap in `docs/PRODUCT.md` and open a PR for doc changes.
+5. Update the roadmap in `docs/PRODUCT.md` only when an item was added, finished, dropped or reordered, never for wording alone. Open a PR for doc changes, including marks in `docs/IDEAS.md`. If an earlier grooming PR is still open, push to its branch instead of opening a second one. No doc changes means no PR.
 
 ## Writing an issue
 

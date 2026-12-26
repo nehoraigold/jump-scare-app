@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Add an idea
 
-Add the owner's idea(s) to `docs/IDEAS.md` and merge the change to `main`. The product-manager agent turns ideas into issues at its weekly grooming.
+Add the owner's idea(s) to `docs/IDEAS.md` and merge the change to `main`. The product-manager agent turns ideas into issues at its daily grooming.
 
 Idea(s): $ARGUMENTS
 
@@ -38,6 +38,6 @@ Idea(s): $ARGUMENTS
 
 5. **Clean up:** `git worktree remove "$dir"` and `git branch -D "$branch"`.
 
-6. **Report in one line:** the bullet(s) added and the merged PR link. Mention that the PM picks ideas up at its Monday grooming. To start it now, the owner can run the **Agent schedule** workflow with role `product-manager`.
+6. **Report in one line:** the bullet(s) added and the merged PR link. Mention that the PM picks ideas up at its daily grooming. To start it now, the owner can run the **Agent schedule** workflow with role `product-manager`.
 
 If the merge fails (for example, the bypass isn't set up), leave the PR open, give the owner its link and the error, and still clean up the worktree.

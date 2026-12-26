@@ -1,6 +1,6 @@
 # Ideas inbox
 
-Owner: **human**. Write rough ideas, feedback or annoyances here, one bullet each, in any format. The product-manager reads this weekly and turns ideas into issues. It marks each processed bullet with the issue number (`→ #12`) or a reason it was declined.
+Owner: **human**. Write rough ideas, feedback or annoyances here, one bullet each, in any format. The product-manager reads this daily and turns ideas into issues. It marks each processed bullet with the issue number (`→ #12`) or a reason it was declined.
 
 - icons for movies - show movie poster in search and when selecting the movie → #73
 - maintain existing movie state beyond the selected movie screen. Navigating away from the movie screen or elsewhere in the app (or even moving the app to the background) should not stop the timer. We can display it in a small bar on the bottom with the currently playing movie and the time to next jump scare or something. → #69, #70
