@@ -3,10 +3,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_elevation.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 const _palette = {
   'background': (AppColors.background, Color(0xFF08090D)),
@@ -48,6 +50,15 @@ void main() {
     expect(AppSizes.statusIcon, 48);
     expect(AppSizes.progressBar, 6);
     expect(AppMotion.fade, const Duration(milliseconds: 150));
+  });
+
+  test('AC-16: the floating shadow and the floating bar gap', () {
+    expect(AppElevation.floatingShadow, const [
+      BoxShadow(color: AppColors.shadow, blurRadius: 16, offset: Offset(0, 4)),
+    ]);
+    expect(AppColors.shadow, const Color(0x99000000));
+    expect(AppSpacing.floatingBarGap, 12);
+    expect(AppTheme.build().colorScheme.shadow.a, 0);
   });
 
   test('AC-9: the shadow and seed-era color tokens are gone', () {

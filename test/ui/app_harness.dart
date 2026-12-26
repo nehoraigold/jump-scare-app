@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/movie_card.dart';
 
 import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_background_warning_permission.dart';
@@ -60,11 +61,12 @@ class AppHarness {
     await tester.pump();
   }
 
-  /// Taps [title] in the list, which builds the playback controller and so
-  /// asks for its clock (providers are lazy), and waits for the movie route's
-  /// transition to finish.
+  /// Taps [title]'s card in the list, which builds the playback controller
+  /// and so asks for its clock (providers are lazy), and waits for the movie
+  /// route's transition to finish. The card, because the now-playing bar may
+  /// show the same title.
   Future<void> openMovie(WidgetTester tester, String title) async {
-    await tester.tap(find.text(title));
+    await tester.tap(find.widgetWithText(MovieCard, title));
     await tester.pumpAndSettle();
   }
 

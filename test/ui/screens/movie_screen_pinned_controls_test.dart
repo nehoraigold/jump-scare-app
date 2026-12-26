@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
 import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../../fakes/scare_at.dart';
 import 'movie_timer_harness.dart';
@@ -125,7 +125,7 @@ void main() {
     await startTimer(tester, _movie, elapsed: seconds(55));
 
     expect(
-      find.text(ScareCountdownHero.imminentLabel.toUpperCase()),
+      find.text(PlaybackPhaseLabel.imminent.toUpperCase()),
       findsOneWidget,
     );
     _expectControlsOnScreen(tester);

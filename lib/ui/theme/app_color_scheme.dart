@@ -4,8 +4,8 @@ import 'package:scaredy_cat/ui/theme/app_colors.dart';
 /// The app's only [ColorScheme], built role by role from [AppColors] and
 /// never seeded, so no Material default drifts to a seed-derived color.
 abstract final class AppColorScheme {
-  /// The design has no elevation tint and no shadows: depth comes from
-  /// surface steps.
+  /// No elevation tint and no Material shadows: depth comes from surface
+  /// steps, and the one floating surface uses `AppElevation`.
   static const Color _none = Color(0x00000000);
 
   static const ColorScheme dark = ColorScheme(

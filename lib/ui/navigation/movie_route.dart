@@ -20,4 +20,11 @@ class MovieRoute extends MaterialPageRoute<void> {
     context.read<PlaybackController>().dismissFinished();
     Navigator.of(context).push(MovieRoute._(movie));
   }
+
+  /// Pushes the screen of [movie], the one already playing, leaving its
+  /// timer as it is, so a finished movie still shows its finished screen.
+  static void resume(BuildContext context, Movie movie) {
+    if (ModalRoute.isCurrentOf(context) != true) return;
+    Navigator.of(context).push(MovieRoute._(movie));
+  }
 }

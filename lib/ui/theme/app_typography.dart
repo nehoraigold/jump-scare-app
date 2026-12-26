@@ -29,6 +29,12 @@ abstract final class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
+  /// The now-playing bar's time: `title` size and weight, with tabular
+  /// figures like [countdown].
+  static final TextStyle countdownCompact = textTheme.titleLarge!.copyWith(
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+
   /// From this text scale, layouts switch to their compact large-text variant.
   static const double largeTextScale = 1.5;
 
