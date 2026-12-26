@@ -1,1 +1,1 @@
-const appName = 'Jump Scare Alert';
+const appName = 'ScaredyCat';

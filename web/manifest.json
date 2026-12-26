@@ -1,11 +1,11 @@
 {
-    "name": "jump_scare_app",
-    "short_name": "jump_scare_app",
+    "name": "ScaredyCat",
+    "short_name": "ScaredyCat",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Feel a vibration before each jump scare in a horror movie.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

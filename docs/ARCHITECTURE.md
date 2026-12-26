@@ -123,7 +123,7 @@ The app is a client only. Movie data comes from `assets/movies.json`, bundled wi
 flowchart LR
     viewer([Viewer in a dark theater])
     subgraph device[Phone or browser]
-        app[Jump Scare Alert<br/>Flutter app]
+        app[ScaredyCat<br/>Flutter app]
         bundled[(assets/movies.json<br/>bundled in the app)]
         haptics[[Vibration motor]]
     end

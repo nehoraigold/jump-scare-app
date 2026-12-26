@@ -72,7 +72,7 @@ void main() {
       (file) => file.libPath == 'app/jump_scare_app.dart',
     );
 
-    expect(app.source, isNot(contains("'Jump Scare Alert'")));
+    expect(app.source, isNot(contains("'ScaredyCat'")));
     expect(app.source, contains('title: appName'));
   });
 }

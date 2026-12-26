@@ -8,7 +8,7 @@ import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';
 import 'component_harness.dart';
 
-const _visibleName = 'JUMP SCARE ALERT';
+const _visibleName = 'SCAREDYCAT';
 final _header = find.byType(AppHeader);
 
 void main() {
@@ -29,7 +29,7 @@ void main() {
 
     expect(
       tester.getSemantics(find.text(_visibleName)),
-      isSemantics(label: 'Jump Scare Alert', isHeader: true),
+      isSemantics(label: 'ScaredyCat', isHeader: true),
     );
     semantics.dispose();
   });
@@ -56,7 +56,7 @@ void main() {
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);
 
-    expect(appName, 'Jump Scare Alert');
+    expect(appName, 'ScaredyCat');
     expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).title, appName);
   });
 }

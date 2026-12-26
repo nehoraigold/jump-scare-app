@@ -5,18 +5,18 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "jump_scare_app",
+            "name": "scaredy_cat",
             "request": "launch",
             "type": "dart"
         },
         {
-            "name": "jump_scare_app (profile mode)",
+            "name": "scaredy_cat (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "jump_scare_app (release mode)",
+            "name": "scaredy_cat (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"
