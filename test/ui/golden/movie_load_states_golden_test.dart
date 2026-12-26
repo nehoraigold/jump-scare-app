@@ -7,7 +7,6 @@ import 'golden_frame.dart';
 import 'golden_test_case.dart';
 
 const _textScales = {'1x': 1.0, '2x': 2.0};
-const _spinnerSettle = Duration(milliseconds: 500);
 
 final _states = <String, Widget>{
   'loading': const MovieListLoadingView(),
@@ -37,9 +36,7 @@ void main() {
         goldenFile: 'goldens/${name}_$scaleName.png',
         pumpState: (tester) async {
           await tester.pumpWidget(GoldenFrame(state, textScale: scale));
-          // A fixed pump, not a settle: the indeterminate spinner never
-          // settles, and this lets it draw a visible arc.
-          await tester.pump(_spinnerSettle);
+          await tester.pumpAndSettle();
         },
       );
     }

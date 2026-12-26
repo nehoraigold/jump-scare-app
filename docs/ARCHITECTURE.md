@@ -101,6 +101,8 @@ Headings shown in upper case use CapsHeading, and other upper-case text uses Cap
 
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
 
+The logo is drawn only by ScaredyCatLogo, the only file that imports flutter_svg, from the bundled assets/logo/ SVG that LogoExpression names, and it is always decorative; app icons are generated from tool/app_icon/ with flutter_launcher_icons and never edited by hand (why: #159).
+
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.

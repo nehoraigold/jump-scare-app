@@ -1,15 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/pending_movie_reader.dart';
 import '../fakes/sample_movies.dart';
 import '../fakes/sequenced_movie_reader.dart';
+import 'find_logo.dart';
 import 'main_screen_harness.dart';
 
 final _retry = find.text(MovieLoadErrorView.retryLabel);
@@ -23,9 +25,10 @@ void _expectErrorFor(WidgetTester tester, MovieLoadFailure failure) {
   final message = MovieLoadFailureMessage.of(failure);
   expect(find.text(message.title), findsOneWidget);
   expect(find.text(message.detail), findsOneWidget);
-  final icon = tester.widget<Icon>(find.byIcon(message.icon));
-  final colors = Theme.of(tester.element(find.byIcon(message.icon)));
-  expect(icon.color, colors.colorScheme.error);
+  expect(
+    findLogo(LogoExpression.frustrated, size: AppSizes.logoHero),
+    findsOneWidget,
+  );
   expect(
     find.widgetWithText(PrimaryActionButton, MovieLoadErrorView.retryLabel),
     findsOneWidget,
@@ -39,13 +42,14 @@ void main() {
     'AC-3: a data failure': MovieDataFailure(),
   };
   for (final MapEntry(key: name, value: failure) in failures.entries) {
-    testWidgets('$name shows its icon, two lines and Try again', (
-      tester,
-    ) async {
-      await _pumpFailed(tester, failure);
+    testWidgets(
+      '$name, #159 AC-5: the frustrated cat, two lines and Try again',
+      (tester) async {
+        await _pumpFailed(tester, failure);
 
-      _expectErrorFor(tester, failure);
-    });
+        _expectErrorFor(tester, failure);
+      },
+    );
   }
 
   testWidgets('AC-2: the server detail names the status code', (tester) async {
@@ -73,6 +77,9 @@ void main() {
     pending.complete(SampleMovies.two);
     await tester.pump();
     expect(find.text(SampleMovies.haunting.title), findsOneWidget);
+    // #159 E-4: only the header's cat is left once the list loads.
+    expect(findLogo(LogoExpression.frustrated), findsNothing);
+    expect(findLogo(LogoExpression.normal), findsOneWidget);
   });
 
   testWidgets('AC-6: a second, different failure replaces the first copy', (
