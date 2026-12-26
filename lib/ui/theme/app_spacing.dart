@@ -1,6 +1,5 @@
-/// Spacing tokens: the scale from `docs/DESIGN.md`, plus the semantic roles
-/// widgets use. The roles keep today's values until the screen redesigns
-/// (#51 to #55) move each screen onto the scale.
+/// Spacing tokens: the spacing scale and the layout roles built on it. The
+/// values live only here: `docs/DESIGN.md` describes what each role is for.
 abstract final class AppSpacing {
   static const double xs = 4;
   static const double sm = 8;
@@ -11,6 +10,6 @@ abstract final class AppSpacing {
   /// Space between a screen's edge and its content.
   static const double screenEdge = 20;
 
-  /// Space between stacked elements inside one block.
+  /// Space between blocks stacked in a column or list.
   static const double stackGap = md;
 }
