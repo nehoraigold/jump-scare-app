@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 
 import '../../fakes/scare_at.dart';
 import 'component_harness.dart';
@@ -16,7 +18,10 @@ Future<void> _pumpHero(
   ScareCountdown? countdown,
 ) => pumpComponent(
   tester,
-  ScareCountdownHero(status: status, countdown: countdown),
+  ScareCountdownHero(
+    phase: PlaybackPhase.of(status, countdown),
+    countdown: countdown,
+  ),
 );
 
 void main() {
@@ -49,8 +54,8 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     for (final (status, label) in [
-      (PlaybackStatus.paused, ScareCountdownHero.pausedLabel),
-      (PlaybackStatus.finished, ScareCountdownHero.finishedLabel),
+      (PlaybackStatus.paused, PlaybackPhaseLabel.paused),
+      (PlaybackStatus.finished, PlaybackPhaseLabel.finished),
     ]) {
       await _pumpHero(tester, status, null);
       expect(
