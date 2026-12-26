@@ -82,6 +82,7 @@ lib/
     screens/             # one file per screen; a folder only when it has private widgets
     components/          # reusable widgets
     navigation/          # tabs (AppDestination) and pushed routes (MovieRoute)
+    settings/            # the Settings screen's sections, as data (settingsSections)
 ```
 
 **Dependency rule:** `ui → application → domain ← data`. Nothing imports from `ui`. `domain` imports nothing from the other layers. A violation is a blocking review comment.
@@ -94,6 +95,8 @@ Every bottom-navigation tab stays mounted in AppShell's IndexedStack with ticker
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens watch state holders (why: #51).
+
+Settings are entries in settingsSections (lib/ui/settings/), each row watching its own state holder; values persist only through the PreferenceStore port, a failed read means the default, and a failed write reverts the value and is reported only through SettingsSaveStatus (why: #71).
 
 Headings shown in upper case use CapsHeading, and other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115).
 
