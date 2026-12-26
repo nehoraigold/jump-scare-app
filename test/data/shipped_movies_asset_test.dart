@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/bundled_movie_reader.dart';
+import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
 void main() {
@@ -21,7 +22,7 @@ void main() {
   });
 
   test(
-    'AC-13: the sample has ordered jump scares and non-ASCII text',
+    'AC-13: the shipped data has ordered jump scares and non-ASCII text',
     () async {
       final movies = await readShippedMovies();
       final scared = movies.where((movie) => movie.jumpScares.isNotEmpty);
@@ -52,13 +53,46 @@ void main() {
           movie.title: movie.runtime,
       };
 
-      expect(runtimes, {
-        'Sample: The Hollow House': const Duration(hours: 1, minutes: 35),
-        'Sample: Whispering Pines': const Duration(hours: 1, minutes: 28),
-        'Sample: A Quiet Evening': null,
-      });
+      expect(
+        runtimes,
+        allOf(
+          containsPair(
+            'Sample: The Hollow House',
+            const Duration(hours: 1, minutes: 35),
+          ),
+          containsPair(
+            'Sample: Whispering Pines',
+            const Duration(hours: 1, minutes: 28),
+          ),
+          containsPair('Sample: A Quiet Evening', null),
+        ),
+      );
     },
   );
+
+  test('every shipped jump scare has a description and a known type', () async {
+    for (final movie in await readShippedMovies()) {
+      for (final scare in movie.jumpScares) {
+        final where = '${movie.title} at ${scare.time}';
+        expect(scare.description.trim(), isNotEmpty, reason: where);
+        expect(scare.type, isNot(JumpScareType.unknown), reason: where);
+      }
+    }
+  });
+
+  test('no movie ships twice', () async {
+    final movies = await readShippedMovies();
+
+    expect({
+      for (final movie in movies) (movie.title, movie.year),
+    }, hasLength(movies.length));
+  });
+
+  test("the shipped asset has none of the source site's text", () {
+    final source = File(BundledMovieReader.defaultAssetKey).readAsStringSync();
+
+    expect(source, isNot(contains('sourceDescription')));
+  });
 
   test('AC-14: pubspec.yaml declares the asset under flutter: assets:', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
