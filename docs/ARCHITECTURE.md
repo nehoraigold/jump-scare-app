@@ -148,7 +148,7 @@ flowchart LR
 
 Movie data source is chosen at build time in the composition root: a blank `BACKEND_URL` reads the bundled `assets/movies.json`, and a set but invalid value fails fast instead of falling back to bundled data (why: #37).
 
-`assets/movies.json` is edited only through `tool/draft_movie.dart` and `tool/add_movie.dart`, which check it with the app's own decoder and keep it sorted by title. Facts (title, director, year, runtime, scare times and types) may come from wheresthejump.com, but its descriptions are copyrighted, so the app ships its own.
+`assets/movies.json` is edited only through `tool/draft_movie.dart` and `tool/add_movie.dart`, which check it with the app's own decoder and keep it sorted by title. Facts (title, director, year, runtime, scare times and types) may come from wheresthejump.com, but its descriptions are copyrighted, so the app ships its own (why: #155).
 
 The backend URL is build-time configuration (`--dart-define=BACKEND_URL`), checked by `BackendUri.parse` at startup: HTTPS only, absolute, with a host, and no query or fragment. A set but invalid value fails fast (why: #4).
 

@@ -1,10 +1,12 @@
 import 'dart:convert';
 
 import 'package:scaredy_cat/data/movie_json_decoder.dart';
+import 'package:scaredy_cat/ui/formatting/format_duration.dart';
 
 import 'movie_listing.dart';
 import 'movie_page.dart';
 import 'page_jump_scare.dart';
+import 'title_text.dart';
 
 /// A movie in the app's JSON shape, plus the site's text for reference while
 /// someone writes the app's own descriptions.
@@ -15,14 +17,13 @@ class MovieDraft {
     'title': listing.title,
     'director': listing.director,
     'year': listing.year,
-    if (page.runtime case final runtime?) 'runtime': _clockTime(runtime),
+    if (page.runtime case final runtime?) 'runtime': formatDuration(runtime),
     'jumpScares': page.jumpScares.map(_scareDraft).toList(),
   });
 
   final Map<String, Object?> json;
 
   static const _sourceKey = 'sourceDescription';
-  static final _nonWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
 
   /// Why this draft can't be added yet, or an empty list when it's finished.
   List<String> get problems => [
@@ -57,8 +58,7 @@ class MovieDraft {
     return null;
   }
 
-  static String _words(Object? text) =>
-      '${text ?? ''}'.toLowerCase().replaceAll(_nonWord, ' ').trim();
+  static String _words(Object? text) => TitleText.words('${text ?? ''}');
 
   // Checked with the app's own decoder, so both always accept the same data.
   List<String> get _formatProblems {
@@ -68,16 +68,10 @@ class MovieDraft {
       return [
         for (var i = 1; i < times.length; i++)
           if (times[i] < times[i - 1])
-            '${_clockTime(times[i])}: earlier than the scare before it',
+            '${formatDuration(times[i])}: earlier than the scare before it',
       ];
     } on FormatException catch (error) {
       return [error.message];
     }
-  }
-
-  static String _clockTime(Duration time) {
-    String twoDigits(int value) => value.toString().padLeft(2, '0');
-    return '${time.inHours}:${twoDigits(time.inMinutes % 60)}'
-        ':${twoDigits(time.inSeconds % 60)}';
   }
 }

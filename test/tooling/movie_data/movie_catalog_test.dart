@@ -35,7 +35,8 @@ void main() {
 
   test('the shipped file is exactly what the tool writes', () {
     final source = File('assets/movies.json').readAsStringSync();
+    final shipped = MovieCatalog.parse(source);
 
-    expect(MovieCatalog.parse(source).render(), source);
+    expect(shipped.add(shipped.movies.first).render(), source);
   });
 }

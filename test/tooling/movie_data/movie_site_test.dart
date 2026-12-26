@@ -30,17 +30,14 @@ void main() {
     wait: (delay) async => waits.add(delay),
   );
 
-  test(
-    'waits the crawl delay between downloads, not before the first',
-    () async {
-      final pages = site();
-      await pages.read(_page('one'));
-      expect(waits, isEmpty);
+  test('waits out the crawl delay between downloads, across runs', () async {
+    await site().read(_page('one'));
+    expect(waits, isEmpty);
 
-      await pages.read(_page('two'));
-      expect(waits, [const Duration(seconds: 20)]);
-    },
-  );
+    await site().read(_page('two'));
+    expect(waits.single, greaterThan(const Duration(seconds: 10)));
+    expect(waits.single, lessThanOrEqualTo(MovieSite.crawlDelay));
+  });
 
   test('reads a page as UTF-8 and downloads it only once', () async {
     expect(await site().read(_page('one')), 'Balagueró');
@@ -53,14 +50,22 @@ void main() {
       site(status: 503).read(_page('one')),
       throwsA(isA<HttpException>()),
     );
-    expect(cache.listSync(), isEmpty);
+    expect(File('${cache.path}/one.html').existsSync(), isFalse);
   });
 
-  test('refuses other hosts', () async {
-    await expectLater(
-      site().read(Uri.https('example.com', '/one/')),
-      throwsArgumentError,
-    );
+  test('refuses other hosts, plain HTTP and links with no page', () async {
+    for (final url in [
+      Uri.https('example.com', '/one/'),
+      Uri.http('wheresthejump.com', '/one/'),
+      Uri.https('wheresthejump.com'),
+      Uri.https('wheresthejump.com', '/'),
+    ]) {
+      await expectLater(
+        site().read(url),
+        throwsFormatException,
+        reason: '$url',
+      );
+    }
     expect(requests, isEmpty);
   });
 }

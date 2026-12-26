@@ -1,5 +1,6 @@
 import 'html_text.dart';
 import 'movie_listing.dart';
+import 'title_text.dart';
 
 /// The site's full movie list, searchable by title.
 class MovieIndex {
@@ -13,18 +14,20 @@ class MovieIndex {
   static final _row = RegExp('<tr[^>]*>(.*?)</tr>', dotAll: true);
   static final _cell = RegExp('<td[^>]*>(.*?)</td>', dotAll: true);
   static final _link = RegExp('href="([^"]+)"');
-  static final _punctuation = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
-  static final _leadingArticle = RegExp('^(the|a|an) ');
 
   /// The movies called [title], ignoring case, punctuation and a leading
   /// article. Without any, the movies whose title contains [title].
   List<MovieListing> search(String title, {String? year}) {
-    final wanted = _normalize(title);
+    final wanted = TitleText.withoutArticle(title);
     if (wanted.isEmpty) return const [];
     final inYear = listings.where((it) => year == null || it.year == year);
-    final exact = inYear.where((it) => _normalize(it.title) == wanted).toList();
+    final exact = inYear
+        .where((it) => TitleText.withoutArticle(it.title) == wanted)
+        .toList();
     if (exact.isNotEmpty) return exact;
-    return inYear.where((it) => _normalize(it.title).contains(wanted)).toList();
+    return inYear
+        .where((it) => TitleText.withoutArticle(it.title).contains(wanted))
+        .toList();
   }
 
   // The header row has no `td` cells, so it yields no listing.
@@ -39,11 +42,4 @@ class MovieIndex {
       url: Uri.parse(url),
     );
   }
-
-  static String _normalize(String title) => title
-      .toLowerCase()
-      .replaceAll(RegExp("['’]"), '')
-      .replaceAll(_punctuation, ' ')
-      .trim()
-      .replaceFirst(_leadingArticle, '');
 }

@@ -1,68 +1,5 @@
 [
   {
-    "title": "[Rec]",
-    "director": "Jaume Balagueró, Paco Plaza",
-    "year": "2007",
-    "runtime": "1:19:00",
-    "jumpScares": [
-      {
-        "time": "0:18:00",
-        "description": "Body plunges down the stairwell",
-        "type": "minor"
-      },
-      {
-        "time": "0:19:54",
-        "description": "Figure sprints past a doorway",
-        "type": "minor"
-      },
-      {
-        "time": "0:43:40",
-        "description": "Infected person rams the glass door",
-        "type": "minor"
-      },
-      {
-        "time": "0:48:15",
-        "description": "Little girl lunges at the officer",
-        "type": "minor"
-      },
-      {
-        "time": "0:49:01",
-        "description": "Infected woman leaps into the hall",
-        "type": "minor"
-      },
-      {
-        "time": "0:53:33",
-        "description": "Arm smashes through a pane of glass",
-        "type": "minor"
-      },
-      {
-        "time": "0:56:48",
-        "description": "Camera light finds an infected face",
-        "type": "minor"
-      },
-      {
-        "time": "1:05:14",
-        "description": "Attic hatch drops open",
-        "type": "minor"
-      },
-      {
-        "time": "1:05:51",
-        "description": "Boy’s face lunges at the camera",
-        "type": "major"
-      },
-      {
-        "time": "1:08:49",
-        "description": "Infected figure whips around at a noise",
-        "type": "minor"
-      },
-      {
-        "time": "1:10:25",
-        "description": "Ángela is yanked into the dark",
-        "type": "minor"
-      }
-    ]
-  },
-  {
     "title": "Alien",
     "director": "Ridley Scott",
     "year": "1979",
@@ -929,6 +866,69 @@
       {
         "time": "1:13:57",
         "description": "Creature smashes into the car",
+        "type": "minor"
+      }
+    ]
+  },
+  {
+    "title": "[Rec]",
+    "director": "Jaume Balagueró, Paco Plaza",
+    "year": "2007",
+    "runtime": "1:19:00",
+    "jumpScares": [
+      {
+        "time": "0:18:00",
+        "description": "Body plunges down the stairwell",
+        "type": "minor"
+      },
+      {
+        "time": "0:19:54",
+        "description": "Figure sprints past a doorway",
+        "type": "minor"
+      },
+      {
+        "time": "0:43:40",
+        "description": "Infected person rams the glass door",
+        "type": "minor"
+      },
+      {
+        "time": "0:48:15",
+        "description": "Little girl lunges at the officer",
+        "type": "minor"
+      },
+      {
+        "time": "0:49:01",
+        "description": "Infected woman leaps into the hall",
+        "type": "minor"
+      },
+      {
+        "time": "0:53:33",
+        "description": "Arm smashes through a pane of glass",
+        "type": "minor"
+      },
+      {
+        "time": "0:56:48",
+        "description": "Camera light finds an infected face",
+        "type": "minor"
+      },
+      {
+        "time": "1:05:14",
+        "description": "Attic hatch drops open",
+        "type": "minor"
+      },
+      {
+        "time": "1:05:51",
+        "description": "Boy’s face lunges at the camera",
+        "type": "major"
+      },
+      {
+        "time": "1:08:49",
+        "description": "Infected figure whips around at a noise",
+        "type": "minor"
+      },
+      {
+        "time": "1:10:25",
+        "description": "Ángela is yanked into the dark",
         "type": "minor"
       }
     ]
