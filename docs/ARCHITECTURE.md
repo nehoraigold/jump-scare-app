@@ -172,7 +172,7 @@ Flutter is pinned to one exact version in `.github/actions/setup-flutter/action.
 
 CI fails when line coverage of all of `lib/` falls below the ratcheting gate in `tool/coverage/coverage_config.dart`. Every `lib/` file counts, untested ones as 0% through the generated coverage imports, and only generated code may be excluded (why: #17).
 
-Shared docs and tests never list every file, class, component, screen or token: tests scan folders, coverage imports are generated (test/generated/, gitignored) and checked by tool/check_coverage.dart, and docs hold purpose and rules while values stay in code (why: #126).
+Shared docs and tests never list every file, class, component, screen or token: tests scan folders, coverage imports are generated (`test/generated/`, gitignored) and checked by `tool/check_coverage.dart`, and docs hold purpose and rules while values stay in code (why: #126).
 
 The `pubspec.yaml` SDK lower bounds (Dart `^3.13.0`, Flutter `>=3.47.0`) match the oldest SDK the dependency graph needs, and they rise only in a dedicated PR because the language version drives formatting and lints (why: #11).
 
