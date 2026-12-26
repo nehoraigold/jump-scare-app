@@ -1,5 +1,6 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
 import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
 
@@ -26,12 +27,11 @@ void main() {
     expect(message.detail, contains('418'));
   });
 
-  test('AC-1, AC-2, AC-3: each kind has its icon', () {
-    IconData iconOf(MovieLoadFailure failure) =>
-        MovieLoadFailureMessage.of(failure).icon;
+  test('#159 E-8: the message has no icon, so the cat is the only image', () {
+    final source = File('lib/ui/formatting/movie_load_failure_message.dart')
+        .readAsStringSync();
 
-    expect(iconOf(const MovieNetworkFailure()), Icons.wifi_off_rounded);
-    expect(iconOf(const MovieServerFailure(503)), Icons.error_outline_rounded);
-    expect(iconOf(const MovieDataFailure()), Icons.error_outline_rounded);
+    expect(source, isNot(contains('icon')));
+    expect(source, isNot(contains('IconData')));
   });
 }

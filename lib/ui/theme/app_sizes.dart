@@ -6,6 +6,8 @@ abstract final class AppSizes {
   static const double playbackControlIcon = 40;
   static const double progressBar = 6;
   static const double statusCardIcon = 32;
+  static const double logoMark = 40;
+  static const double logoHero = 120;
 
   /// Below this width, scaled with the text, the adjust-time buttons wrap to
   /// two rows of two.

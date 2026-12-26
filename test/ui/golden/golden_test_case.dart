@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'golden_host.dart';
 import 'golden_surface.dart';
+import 'precache_logos.dart';
 
 /// The only place golden tests are declared (why: #24).
 ///
@@ -23,6 +24,7 @@ void testGolden(
   ) async {
     useGoldenSurface(tester, surface: surface);
     _hideDebugBanner();
+    await precacheLogos(tester);
     await pumpState(tester);
     await expectLater(
       subject ?? find.byType(MaterialApp),

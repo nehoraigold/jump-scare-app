@@ -30,7 +30,7 @@ If a font is missing, the config fails loudly instead of falling back to the pla
 
 Every golden is declared with `testGolden` (`test/ui/golden/golden_test_case.dart`):
 - It fixes the surface to 360×640 (or the `surface` it's given) at pixel ratio 1, and resets the view afterwards.
-- It hides the debug banner, drives the UI to its state with `pumpState`, and compares the whole app (or the given `subject`) with `goldenFile`, relative to `test/ui/golden/`.
+- It hides the debug banner, parses every logo SVG first (`precache_logos.dart`) so goldens show the cat instead of an empty box, drives the UI to its state with `pumpState`, and compares the whole app (or the given `subject`) with `goldenFile`, relative to `test/ui/golden/`.
 - Components are hosted in `GoldenFrame`, which gives them the real `AppTheme`, a `Scaffold` and an optional text scale. Screens are pumped through `AppHarness`, so they get the real app over fakes.
 - Golden files are named `goldens/<screen-or-component>_<state>.png`. Pump to a settled frame before capturing, except for an infinite spinner, which gets a fixed pump.
 
