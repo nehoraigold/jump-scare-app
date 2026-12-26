@@ -93,7 +93,7 @@ void main() {
       expect(await _warnings().check(), BackgroundWarningAccess.notRequested);
     });
 
-    test('allowed after the prompt, which asks for alerts only', () async {
+    test('allowed after the prompt, which asks for alerts and sound', () async {
       platform.grantAll(granted: false);
       final warnings = _warnings();
       platform.results['checkPermissions'] = {'isEnabled': true};
@@ -103,7 +103,7 @@ void main() {
           platform.callsTo('requestPermissions').single.arguments
               as Map<Object?, Object?>;
       expect(arguments['alert'], isTrue);
-      expect(arguments['sound'], isFalse);
+      expect(arguments['sound'], isTrue);
       expect(arguments['badge'], isFalse);
     });
 
