@@ -15,12 +15,13 @@ void main() {
 
     final header = find.descendant(
       of: find.byType(AppHeader),
-      matching: find.text('SCAREDYCAT'),
+      matching: find.text(appName, findRichText: true),
     );
     expect(
       tester.getSemantics(header),
       isSemantics(label: 'ScaredyCat', isHeader: true),
     );
+    expect(find.text(appName.toUpperCase(), findRichText: true), findsNothing);
     semantics.dispose();
   });
 
@@ -31,5 +32,11 @@ void main() {
 
     expect(appName, 'ScaredyCat');
     expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).title, appName);
+  });
+
+  test('#163 AC-7: appName is Scaredy then Cat', () {
+    expect(appNameLead, 'Scaredy');
+    expect(appNameAccent, 'Cat');
+    expect(appName, appNameLead + appNameAccent);
   });
 }
