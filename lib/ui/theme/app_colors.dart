@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The palette from `docs/DESIGN.md`. Widgets don't read it directly: they
+/// The palette. This file is the only home of its values: `docs/DESIGN.md`
+/// describes the token classes only. Widgets don't read it directly: they
 /// get colors through [ColorScheme], which `AppColorScheme` builds from it.
 abstract final class AppColors {
   static const Color background = Color(0xFF08090D);
