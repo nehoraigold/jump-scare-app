@@ -22,11 +22,13 @@ abstract final class JumpScareNotification {
     visibility: NotificationVisibility.public,
   );
 
+  // The default sound carries the vibration: a silent iOS notification
+  // doesn't vibrate, and in silent mode iOS turns the sound into a buzz.
   // A time-sensitive level would need a new entitlement.
   static const darwin = DarwinNotificationDetails(
     presentAlert: false,
     presentBadge: false,
-    presentSound: false,
+    presentSound: true,
     presentBanner: false,
     presentList: false,
     interruptionLevel: InterruptionLevel.active,
