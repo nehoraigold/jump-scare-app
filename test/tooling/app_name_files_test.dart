@@ -7,29 +7,36 @@ const _name = 'ScaredyCat';
 
 String _read(String path) => File(path).readAsStringSync();
 
-String? _match(String source, String pattern) =>
-    RegExp(pattern).firstMatch(source)?.group(1);
+Map<String, Object?> _manifest() =>
+    jsonDecode(_read('web/manifest.json')) as Map<String, Object?>;
+
+String _firstLine(String path) => _read(path).split('\n').first;
 
 void main() {
-  test('#127 AC-4: the web title and manifest name the app ScaredyCat', () {
+  test('AC-4: the web title and iOS web title are ScaredyCat', () {
     final html = _read('web/index.html');
-    final manifest =
-        jsonDecode(_read('web/manifest.json')) as Map<String, Object?>;
 
-    expect(_match(html, r'<title>([^<]*)</title>'), _name);
+    expect(html, contains('<title>$_name</title>'));
     expect(
-      _match(html, r'name="apple-mobile-web-app-title" content="([^"]*)"'),
-      _name,
+      html,
+      contains('<meta name="apple-mobile-web-app-title" content="$_name">'),
     );
+  });
+
+  test('AC-4: the web manifest names the app ScaredyCat', () {
+    final manifest = _manifest();
+
     expect(manifest['name'], _name);
     expect(manifest['short_name'], _name);
     expect(manifest['description'], isNot('A new Flutter project.'));
   });
 
-  test('#127 AC-5: README, CLAUDE.md and the architecture diagram say '
-      'ScaredyCat', () {
-    expect(_read('README.md').split('\n').first, '# $_name');
-    expect(_read('CLAUDE.md').split('\n').first, '# $_name');
+  test('AC-5: README and CLAUDE.md headings say ScaredyCat', () {
+    expect(_firstLine('README.md'), '# $_name');
+    expect(_firstLine('CLAUDE.md'), '# $_name');
+  });
+
+  test('AC-5: the architecture diagram labels the app ScaredyCat', () {
     expect(_read('docs/ARCHITECTURE.md'), contains('app[$_name<br/>'));
   });
 }

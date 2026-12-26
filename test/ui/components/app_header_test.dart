@@ -51,6 +51,23 @@ void main() {
     expect(tester.getRect(_header).right, lessThanOrEqualTo(phoneWidth));
   });
 
+  testWidgets('AC-20: keeps the one-word name on one line at 2x text', (
+    tester,
+  ) async {
+    await pumpComponent(tester, const AppHeader(), textScale: 2);
+
+    final text = find.descendant(of: _header, matching: find.byType(RichText));
+    final paragraph = tester.renderObject<RenderParagraph>(text);
+    final lineTops = paragraph
+        .getBoxesForSelection(
+          const TextSelection(baseOffset: 0, extentOffset: _visibleName.length),
+        )
+        .map((box) => box.top)
+        .toSet();
+    expect(lineTops, hasLength(1));
+    expect(tester.getRect(text).right, lessThanOrEqualTo(phoneWidth));
+  });
+
   testWidgets('AC-18: appName is the one home of the app title', (
     tester,
   ) async {

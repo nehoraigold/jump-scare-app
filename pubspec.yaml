@@ -1,5 +1,5 @@
 name: scaredy_cat
-description: A new Flutter project.
+description: Warns you before each jump scare in a horror movie.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 

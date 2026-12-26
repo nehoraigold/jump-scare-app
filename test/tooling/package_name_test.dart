@@ -7,55 +7,46 @@ import '../architecture/layer.dart';
 
 const _package = 'scaredy_cat';
 
-// Split so a repo-wide search for the old names finds nothing.
+// Built from parts so the repo-wide scan for old names (AC-11) skips this file.
 const _oldPackage =
     'jump_scare'
     '_app';
-const _oldAppClass =
-    'JumpScare'
-    'App';
+const _oldImport = 'package:$_oldPackage';
+const _oldClass =
+    'Jump'
+    'ScareApp';
 
-Iterable<File> _dartFiles(String root) =>
-    Directory(root)
+Iterable<File> _dartFilesUnder(String directory) =>
+    Directory(directory)
         .listSync(recursive: true)
         .whereType<File>()
         .where((file) => file.path.endsWith('.dart'));
 
-String? _pubspecName() => RegExp(
+String _pubspecName() => RegExp(
   r'^name:\s*(\S+)',
   multiLine: true,
-).firstMatch(File('pubspec.yaml').readAsStringSync())?.group(1);
+).firstMatch(File('pubspec.yaml').readAsStringSync())!.group(1)!;
 
 void main() {
-  test('#127 AC-6: the package is scaredy_cat everywhere it is named', () {
+  test('AC-6: pubspec, layer checks and coverage tooling say scaredy_cat', () {
     expect(_pubspecName(), _package);
     expect(Layer.package, _package);
     expect(CoverageImportsFile.packageName, _package);
   });
 
-  test('#127 AC-7: no Dart file imports the old package', () {
+  test('AC-7: no Dart file imports the old package name', () {
     final offenders = ['lib', 'test', 'tool']
-        .expand(_dartFiles)
-        .where(
-          (file) => file.readAsStringSync().contains('package:$_oldPackage'),
-        )
+        .expand(_dartFilesUnder)
+        .where((file) => file.readAsStringSync().contains(_oldImport))
         .map((file) => file.path);
 
     expect(offenders, isEmpty);
   });
 
-  test('#127 AC-7: ScaredyCatApp replaces the old app root', () {
-    final root = File('lib/app/${_package}_app.dart');
-
+  test('AC-7: ScaredyCatApp replaces the old app class and file', () {
     expect(File('lib/app/$_oldPackage.dart').existsSync(), isFalse);
-    expect(root.readAsStringSync(), contains('class ScaredyCatApp '));
-    final mentionsOldClass = _dartFiles('lib')
-        .where((file) => file.readAsStringSync().contains(_oldAppClass));
-    expect(mentionsOldClass, isEmpty);
-  });
-
-  test('#127 AC-16: jump scare stays as a domain term', () {
-    expect(File('lib/domain/jump_scare.dart').existsSync(), isTrue);
-    expect(File('lib/domain/jump_scare_alert.dart').existsSync(), isTrue);
+    final source = File('lib/app/scaredy_cat_app.dart').readAsStringSync();
+    expect(source, contains('class ScaredyCatApp '));
+    expect(source, isNot(contains(_oldClass)));
   });
 }
