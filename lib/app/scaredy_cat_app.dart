@@ -2,9 +2,13 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/background_warnings.dart';
 import 'package:scaredy_cat/application/movie_list_controller.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/app_visibility.dart';
+import 'package:scaredy_cat/domain/background_warning_permission.dart';
+import 'package:scaredy_cat/domain/background_warning_scheduler.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/movie_reader.dart';
@@ -22,6 +26,9 @@ class ScaredyCatApp extends StatelessWidget {
     required this.jumpScareAlert,
     required this.hapticDevice,
     required this.tapFeedback,
+    required this.backgroundWarningPermission,
+    required this.backgroundWarningScheduler,
+    required this.createAppVisibility,
     super.key,
   });
 
@@ -33,6 +40,11 @@ class ScaredyCatApp extends StatelessWidget {
   final JumpScareAlert jumpScareAlert;
   final HapticDevice hapticDevice;
   final TapFeedback tapFeedback;
+  final BackgroundWarningPermission backgroundWarningPermission;
+  final BackgroundWarningScheduler backgroundWarningScheduler;
+
+  /// A factory, like [createPlaybackClock]: [BackgroundWarnings] disposes it.
+  final AppVisibility Function() createAppVisibility;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +52,9 @@ class ScaredyCatApp extends StatelessWidget {
       providers: [
         Provider<HapticDevice>.value(value: hapticDevice),
         Provider<TapFeedback>.value(value: tapFeedback),
+        Provider<BackgroundWarningPermission>.value(
+          value: backgroundWarningPermission,
+        ),
         ChangeNotifierProvider(create: (_) => MovieSelection()),
         ChangeNotifierProvider(
           create: (context) => PlaybackController(
@@ -47,6 +62,16 @@ class ScaredyCatApp extends StatelessWidget {
             clock: createPlaybackClock(),
             alert: jumpScareAlert,
           ),
+        ),
+        // Read by nothing: it lives for its side effects and its lifetime.
+        Provider(
+          lazy: false,
+          create: (context) => BackgroundWarnings(
+            playback: context.read<PlaybackController>(),
+            scheduler: backgroundWarningScheduler,
+            visibility: createAppVisibility(),
+          ),
+          dispose: (_, BackgroundWarnings warnings) => warnings.dispose(),
         ),
         ChangeNotifierProvider(
           create: (_) {

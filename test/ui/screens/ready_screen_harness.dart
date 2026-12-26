@@ -2,11 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
+import 'package:scaredy_cat/ui/components/status_message.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../app_harness.dart';
@@ -24,14 +25,18 @@ const readyMovie = Movie(
 );
 
 /// Opens [movie] in the full app over fakes and taps Watch Movie, so the
-/// Ready screen is on top. [isUnavailable] sets the fake device first.
+/// Ready screen is on top. [isUnavailable] sets the fake device first, and
+/// [backgroundAccess] what the background warning check reports.
 Future<AppHarness> openReady(
   WidgetTester tester, {
   bool isUnavailable = false,
   Movie movie = readyMovie,
+  BackgroundWarningAccess backgroundAccess =
+      BackgroundWarningAccess.unsupported,
 }) async {
   final app = AppHarness([movie]);
   app.hapticDevice.isUnavailable = isUnavailable;
+  app.backgroundWarningPermission.access = backgroundAccess;
   await app.pump(tester);
   await app.openMovie(tester, movie.title);
   await openReadyScreen(tester);
@@ -50,7 +55,7 @@ PlaybackController playbackOf(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<PlaybackController>();
 
 /// Expects the status card to show [message]'s words and icon.
-void expectCardShows(HapticStatusMessage message) {
+void expectCardShows(StatusMessage message) {
   final card = find.byType(HapticStatusCard);
   expect(
     find.descendant(of: card, matching: find.text(message.text)),

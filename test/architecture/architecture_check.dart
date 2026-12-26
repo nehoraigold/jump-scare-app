@@ -41,10 +41,10 @@ final class ArchitectureCheck {
   Iterable<String> packageProblems(SourceFile file) {
     final layer = file.layer;
     if (layer == null) return const [];
-    final forbidden = LayerRule.of(layer).forbiddenPackages;
+    final rule = LayerRule.of(layer);
     return [
       for (final package in file.importedPackages)
-        if (forbidden.any(package.startsWith))
+        if (rule.forbids(package))
           '${file.libPath} (${layer.name}) imports $package',
     ];
   }

@@ -107,6 +107,26 @@ void main() {
     expect(rootBundleUsers, ['lib/main.dart']);
   });
 
+  test('AC-36 (#141): one adapter, its details and the factory use the '
+      'notification plugin', () {
+    final pluginUsers = SourceFile.allUnder('lib')
+        .where(
+          (file) => file.importedPackages.any(
+            (package) =>
+                package.startsWith('package:flutter_local_notifications/'),
+          ),
+        )
+        .map((file) => file.libPath)
+        .toSet();
+
+    expect(pluginUsers, {
+      'data/local_notification_background_warnings.dart',
+      'data/local_notification_permissions.dart',
+      'data/jump_scare_notification.dart',
+      'app/background_warnings_factory.dart',
+    });
+  });
+
   test('AC-1: lib/ holds only the layer folders and main.dart', () {
     final allowed = {
       for (final layer in Layer.values) layer.folder,

@@ -1,0 +1,50 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import '../fakes/scare_at.dart';
+import '../ui/app_harness.dart';
+import '../ui/watch_movie.dart';
+
+final _movie = movieWithScaresAt('The Haunting', [seconds(30), seconds(90)]);
+
+void main() {
+  testWidgets('the app clears leftovers at launch, before any movie', (
+    tester,
+  ) async {
+    final app = AppHarness([_movie]);
+    await app.pump(tester);
+
+    expect(app.backgroundWarningScheduler.calls, [null]);
+  });
+
+  testWidgets('a playing movie is scheduled when the app hides', (
+    tester,
+  ) async {
+    final app = AppHarness([_movie]);
+    await app.pump(tester);
+    await app.openMovie(tester, _movie.title);
+    await watchMovie(tester);
+
+    app.visibility.hide();
+    expect(app.backgroundWarningScheduler.pending, hasLength(2));
+
+    app.visibility.show();
+    expect(app.backgroundWarningScheduler.pending, isEmpty);
+  });
+
+  testWidgets('unmounting cancels and disposes; a remount starts fresh', (
+    tester,
+  ) async {
+    final app = AppHarness([_movie]);
+    await app.pump(tester);
+    await app.openMovie(tester, _movie.title);
+    await watchMovie(tester);
+    app.visibility.hide();
+
+    await app.remount(tester);
+
+    expect(app.createdVisibilities.first.isDisposed, isTrue);
+    expect(app.createdVisibilities, hasLength(2));
+    expect(app.visibility.isDisposed, isFalse);
+    expect(app.backgroundWarningScheduler.pending, isEmpty);
+  });
+}
