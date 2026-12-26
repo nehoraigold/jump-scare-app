@@ -11,6 +11,7 @@ import '../../fakes/fake_movie_reader.dart';
 import '../../fakes/fake_playback_clock.dart';
 import '../../fakes/recording_haptic_device.dart';
 import '../../fakes/recording_jump_scare_alert.dart';
+import '../../fakes/recording_tap_feedback.dart';
 import 'contrast_ratio.dart';
 
 final _networkMessage = MovieLoadFailureMessage.of(const MovieNetworkFailure());
@@ -73,6 +74,7 @@ void main() {
         createPlaybackClock: FakePlaybackClock.new,
         jumpScareAlert: RecordingJumpScareAlert(),
         hapticDevice: RecordingHapticDevice(),
+        tapFeedback: RecordingTapFeedback(),
       ),
     );
     await tester.pump();

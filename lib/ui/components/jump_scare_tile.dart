@@ -29,6 +29,8 @@ class _JumpScareTileState extends State<JumpScareTile> {
     final style = JumpScareTypeStyle.of(widget.jumpScare.type);
     final shape = _shape(theme.colorScheme);
     return ExpansionTile(
+      // Its constructor defaults this to true, which beats the silent theme.
+      enableFeedback: false,
       shape: shape,
       collapsedShape: shape,
       backgroundColor: theme.colorScheme.surfaceContainer,

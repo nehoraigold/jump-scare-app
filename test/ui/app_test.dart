@@ -9,12 +9,14 @@ import '../fakes/fake_playback_clock.dart';
 import '../fakes/pending_movie_reader.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
+import '../fakes/recording_tap_feedback.dart';
 
 JumpScareApp _app() => JumpScareApp(
   movieReader: PendingMovieReader(),
   createPlaybackClock: FakePlaybackClock.new,
   jumpScareAlert: RecordingJumpScareAlert(),
   hapticDevice: RecordingHapticDevice(),
+  tapFeedback: RecordingTapFeedback(),
 );
 
 void main() {

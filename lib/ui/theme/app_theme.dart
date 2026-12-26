@@ -13,5 +13,16 @@ abstract final class AppTheme {
       AppColorScheme.dark,
       AppTypography.textTheme,
     ),
+    filledButtonTheme: const FilledButtonThemeData(style: _silent),
+    elevatedButtonTheme: const ElevatedButtonThemeData(style: _silent),
+    outlinedButtonTheme: const OutlinedButtonThemeData(style: _silent),
+    textButtonTheme: const TextButtonThemeData(style: _silent),
+    iconButtonTheme: const IconButtonThemeData(style: _silent),
+    listTileTheme: const ListTileThemeData(enableFeedback: false),
+    tooltipTheme: const TooltipThemeData(enableFeedback: false),
   );
+
+  // Android's tap feedback is a click sound and its long-press feedback is
+  // the same buzz as a scare alert; the app must stay silent in a theater.
+  static const _silent = ButtonStyle(enableFeedback: false);
 }

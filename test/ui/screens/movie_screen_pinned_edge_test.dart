@@ -89,11 +89,13 @@ void main() {
     handle.dispose();
   });
 
+  // Since #111 neither control makes a system sound; both confirm through the
+  // tap haptic port instead.
   testWidgets('AC-13: adjust announces silently, play/pause gives feedback', (
     tester,
   ) async {
     useSurface(tester, phone);
-    await startTimer(tester, _movie, elapsed: seconds(42));
+    final app = await startTimer(tester, _movie, elapsed: seconds(42));
     final announced = recordAnnouncements(tester);
     final platformCalls = recordPlatformCalls(tester);
 
@@ -101,10 +103,12 @@ void main() {
     await tester.pump();
     expect(announced, [AdjustTimeRow.movedTo(seconds(57))]);
     expect(platformCalls, isEmpty);
+    expect(app.tapFeedback.tapCount, 1);
 
     await tester.tap(_pause);
     await tester.pump();
-    expect(platformCalls, isNotEmpty);
+    expect(app.tapFeedback.tapCount, 2);
+    expect(platformCalls, isEmpty);
     expect(announced, hasLength(1));
   });
 
