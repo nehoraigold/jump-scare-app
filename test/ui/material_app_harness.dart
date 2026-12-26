@@ -5,12 +5,14 @@ import 'package:jump_scare_app/domain/haptic_device.dart';
 import 'package:jump_scare_app/domain/jump_scare.dart';
 import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:jump_scare_app/domain/movie.dart';
+import 'package:jump_scare_app/domain/tap_feedback.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
+import '../fakes/recording_tap_feedback.dart';
 
 const testMovie = Movie(
   title: 'The Haunting',
@@ -48,6 +50,7 @@ Future<PlaybackController> pumpInMaterialApp(
         ChangeNotifierProvider.value(value: movieSelection),
         ChangeNotifierProvider.value(value: playback),
         Provider<HapticDevice>.value(value: RecordingHapticDevice()),
+        Provider<TapFeedback>.value(value: RecordingTapFeedback()),
       ],
       child: MaterialApp(home: Scaffold(body: child)),
     ),

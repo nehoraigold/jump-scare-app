@@ -78,11 +78,19 @@ void main() {
       await tester.tap(find.text(label));
     }
 
+    // Since #111 the app theme, not each button, turns feedback off.
     for (final button in tester.widgetList<FilledButton>(
       find.byType(FilledButton),
     )) {
-      expect(button.style?.enableFeedback, isFalse);
+      expect(button.style?.enableFeedback, isNull);
     }
+    expect(
+      appTheme(
+        tester,
+        find.byType(FilledButton).first,
+      ).filledButtonTheme.style?.enableFeedback,
+      isFalse,
+    );
     expect(
       calls.map((call) => call.method),
       isNot(contains('SystemSound.play')),

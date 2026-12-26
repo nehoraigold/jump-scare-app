@@ -11,6 +11,7 @@ import '../fakes/fake_playback_clock.dart';
 import '../fakes/pending_movie_reader.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
+import '../fakes/recording_tap_feedback.dart';
 import '../fakes/scare_at.dart';
 import '../ui/app_harness.dart';
 import '../ui/watch_movie.dart';
@@ -29,6 +30,7 @@ Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
     createPlaybackClock: FakePlaybackClock.new,
     jumpScareAlert: RecordingJumpScareAlert(),
     hapticDevice: RecordingHapticDevice(),
+    tapFeedback: RecordingTapFeedback(),
   );
   await tester.pumpWidget(app());
   await tester.pump();

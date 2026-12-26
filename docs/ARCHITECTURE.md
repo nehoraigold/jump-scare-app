@@ -101,7 +101,9 @@ The composition root injects a factory for each collaborator a state holder owns
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
 
-Every vibration goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
+Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause and adjust-time confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111).
+
+Every jump scare vibration (the alert and the haptic test) goes through the HapticDevice port, which alone knows the pattern and which platforms can't vibrate, so a haptic test feels exactly like a real alert (why: #110).
 
 Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
 
@@ -166,7 +168,7 @@ flowchart TB
 
 ### Target classes
 
-Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #106, #107, #109, #110, #115 and #132.
+Based on the approved tech plans for #4, #5 and #6, plus #18, #20, #21, #51, #104, #105, #106, #107, #109, #110, #111, #115 and #132.
 
 ```mermaid
 classDiagram
@@ -207,6 +209,10 @@ classDiagram
             +bool isUnavailable
             +vibrate()
         }
+        class TapFeedback {
+            <<interface>>
+            +confirmTap()
+        }
         class JumpScareSchedule {
             +Duration end
             +dueBetween(Duration after, Duration upTo) List
@@ -242,6 +248,7 @@ classDiagram
         class TimerPlaybackClock
         class HapticJumpScareAlert
         class PlatformHapticDevice
+        class HapticTapFeedback
     }
     namespace application {
         class MovieListController {
@@ -328,6 +335,7 @@ classDiagram
     TimerPlaybackClock ..|> PlaybackClock
     HapticJumpScareAlert ..|> JumpScareAlert
     PlatformHapticDevice ..|> HapticDevice
+    HapticTapFeedback ..|> TapFeedback
     HapticJumpScareAlert --> HapticDevice
     HapticCheckController --> HapticDevice
     MovieListController --> MovieReader
@@ -381,6 +389,7 @@ classDiagram
     MovieScreen --> PlaybackProgress
     MovieScreen --> PlaybackControl
     MovieScreen --> AdjustTimeRow
+    MovieScreen --> TapFeedback
     AdjustTimeRow --> AdjustTimeButton
     PlaybackController --> PlaybackRange
     ScareCountdownHero --> ScareCountdown

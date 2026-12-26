@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'package:jump_scare_app/data/report_haptic_failure.dart';
 import 'package:jump_scare_app/domain/haptic_device.dart';
 
 /// The vibration motor, reached through Flutter's platform haptics.
@@ -26,20 +26,7 @@ class PlatformHapticDevice implements HapticDevice {
   };
 
   @override
-  void vibrate() {
-    // Not awaited, and failures are reported instead of rethrown: a missed
-    // buzz must never interrupt playback.
-    unawaited(HapticFeedback.vibrate().catchError(_report));
-  }
-
-  static void _report(Object error, StackTrace stack) {
-    FlutterError.reportError(
-      FlutterErrorDetails(
-        exception: error,
-        stack: stack,
-        library: 'haptic device',
-        context: ErrorDescription('while vibrating'),
-      ),
-    );
-  }
+  void vibrate() => unawaited(
+    HapticFeedback.vibrate().catchError(reportHapticFailure('vibrating')),
+  );
 }
