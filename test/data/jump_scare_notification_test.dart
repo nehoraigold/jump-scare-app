@@ -38,10 +38,10 @@ void main() {
     expect(android.channelShowBadge, isFalse);
   });
 
-  test('AC-16: iOS plays no sound and shows no badge', () {
+  test('AC-16: iOS plays the default sound and shows no badge', () {
     const darwin = JumpScareNotification.darwin;
 
-    expect(darwin.presentSound, isFalse);
+    expect(darwin.presentSound, isTrue);
     expect(darwin.presentBadge, isFalse);
     expect(darwin.presentBanner, isFalse);
     expect(darwin.presentList, isFalse);
