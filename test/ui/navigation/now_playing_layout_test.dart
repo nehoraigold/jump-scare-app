@@ -1,0 +1,69 @@
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/floating_surface.dart';
+import 'package:scaredy_cat/ui/components/movie_card.dart';
+
+import '../../fakes/sample_movies.dart';
+import '../app_harness.dart';
+import 'now_playing_harness.dart';
+
+final _card = find.byType(FloatingSurface);
+final _navigationBar = find.byType(NavigationBar);
+
+Finder get _bottomSlot =>
+    find.ancestor(of: _navigationBar, matching: find.byType(Column)).first;
+
+/// Whether any render object between the card and the [Scaffold] clips.
+bool _clipsAboveCard(WidgetTester tester) {
+  var clips = false;
+  tester.element(_card).visitAncestorElements((element) {
+    if (element.widget is Scaffold) return false;
+    final render = element.renderObject;
+    clips |=
+        render is RenderClipRect ||
+        render is RenderClipRRect ||
+        render is RenderClipPath;
+    return true;
+  });
+  return clips;
+}
+
+void main() {
+  testWidgets('AC-17: the card has a 12 dp gap above it and to the nav bar', (
+    tester,
+  ) async {
+    await playThenLeave(tester);
+
+    final card = tester.getRect(_card);
+    expect(tester.getTopLeft(_navigationBar).dy - card.bottom, 12);
+    expect(card.top - tester.getTopLeft(nowPlayingBar).dy, 12);
+    expect(_clipsAboveCard(tester), isFalse);
+  });
+
+  testWidgets('AC-18: a hidden bar leaves no height above the nav bar', (
+    tester,
+  ) async {
+    await AppHarness(SampleMovies.two).pump(tester);
+
+    expect(nowPlayingBar, findsNothing);
+    expect(
+      tester.getSize(_bottomSlot).height,
+      tester.getSize(_navigationBar).height,
+    );
+  });
+
+  testWidgets('E-10: tab content ends above the bar, so nothing hides behind '
+      'it', (tester) async {
+    await playThenLeave(tester);
+    final barTop = tester.getTopLeft(nowPlayingBar).dy;
+
+    expect(tester.getBottomLeft(find.byType(IndexedStack)).dy, barTop);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getBottomLeft(find.byType(MovieCard).last).dy,
+      lessThanOrEqualTo(barTop),
+    );
+  });
+}

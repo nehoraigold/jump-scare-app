@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/ui/components/caps_text.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 
@@ -42,7 +42,10 @@ void main() {
   testWidgets('the countdown hero label uses CapsText', (tester) async {
     await pumpComponent(
       tester,
-      const ScareCountdownHero(status: PlaybackStatus.playing, countdown: null),
+      const ScareCountdownHero(
+        phase: PlaybackPhase.noMoreWarnings,
+        countdown: null,
+      ),
     );
 
     expect(

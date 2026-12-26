@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
@@ -17,10 +19,9 @@ class MovieLoadErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final message = MovieLoadFailureMessage.of(failure);
     return StatusView(
-      leading: Icon(
-        message.icon,
-        size: AppSizes.statusIcon,
-        color: Theme.of(context).colorScheme.error,
+      leading: const ScaredyCatLogo(
+        LogoExpression.frustrated,
+        size: AppSizes.logoHero,
       ),
       title: message.title,
       detail: message.detail,

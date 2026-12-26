@@ -30,7 +30,7 @@ If a font is missing, the config fails loudly instead of falling back to the pla
 
 Every golden is declared with `testGolden` (`test/ui/golden/golden_test_case.dart`):
 - It fixes the surface to 360×640 (or the `surface` it's given) at pixel ratio 1, and resets the view afterwards.
-- It hides the debug banner, drives the UI to its state with `pumpState`, and compares the whole app (or the given `subject`) with `goldenFile`, relative to `test/ui/golden/`.
+- It hides the debug banner, parses every logo SVG first (`precache_logos.dart`) so goldens show the cat instead of an empty box, drives the UI to its state with `pumpState`, and compares the whole app (or the given `subject`) with `goldenFile`, relative to `test/ui/golden/`.
 - Components are hosted in `GoldenFrame`, which gives them the real `AppTheme`, a `Scaffold` and an optional text scale. Screens are pumped through `AppHarness`, so they get the real app over fakes.
 - Golden files are named `goldens/<screen-or-component>_<state>.png`. Pump to a settled frame before capturing, except for an infinite spinner, which gets a fixed pump.
 
@@ -62,6 +62,8 @@ Every PR and every push to `main` runs:
 4. `flutter test --coverage`
 5. `dart run tool/check_coverage.dart` (the coverage gate, see below)
 6. Committed files are unchanged (`git status --porcelain` is empty). This fails if an earlier step rewrote or created a file, such as the lockfile's `sdks:` block or a Flutter migration of `analysis_options.yaml`.
+
+**Android build:** the `android-build` job runs on every PR, in parallel with `verify`, so a broken native Android build (Gradle, AGP, Kotlin, the manifest or a plugin's native code) fails the PR (why: #151, #153). It sets up JDK 17 and the shared `setup-flutter` action, runs `flutter pub get --enforce-lockfile`, then `flutter build apk --debug`. Nothing is signed or uploaded. It has no `paths:` filter, because a skipped required check would stay pending forever, and any plugin change touches `pubspec.lock` anyway. Run the same build locally with JDK 17: `flutter build apk --debug`. This job doesn't cover iOS. `test/tooling/android_build_job_test.dart` fails if the job disappears or drifts.
 
 **iOS build (`.github/workflows/ios-build.yml`):** a separate workflow on `macos-latest` that runs only when native iOS inputs change (`ios/**`, `pubspec.yaml`, `pubspec.lock`, `.github/actions/setup-flutter/**` or the workflow itself), on PRs and on `main`. It runs `flutter pub get --enforce-lockfile` and `flutter build ios --debug --no-codesign`, which runs `pod install`. It then fails if the build changed any committed file under `ios/`, such as a stale `ios/Podfile.lock` or an Xcode project migration. It prints the diff and uploads the changed files as the artifact `ios-regenerated`: get them with `gh run download <run> -n ios-regenerated`, commit them and push. Linux can't build iOS, so `test/tooling/ios_deployment_target_test.dart` also checks on every PR that the Xcode project and the Podfile use the pinned Flutter template's deployment target.
 

@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/theme/app_motion.dart';
 
 import '../../fakes/scare_at.dart';
@@ -20,7 +22,10 @@ ScareCountdown _left(int value) =>
 Future<void> _pumpHero(WidgetTester tester, ScareCountdown? countdown) =>
     pumpComponent(
       tester,
-      ScareCountdownHero(status: PlaybackStatus.playing, countdown: countdown),
+      ScareCountdownHero(
+        phase: PlaybackPhase.of(PlaybackStatus.playing, countdown),
+        countdown: countdown,
+      ),
     );
 
 Color? _colorOf(WidgetTester tester, String text) =>
@@ -110,8 +115,8 @@ void main() {
   testWidgets('AC-12: only the label line is a live region', (tester) async {
     final semantics = tester.ensureSemantics();
     for (final (countdown, label) in [
-      (_left(9), ScareCountdownHero.imminentLabel),
-      (null, ScareCountdownHero.noMoreLabel),
+      (_left(9), PlaybackPhaseLabel.imminent),
+      (null, PlaybackPhaseLabel.noMore),
     ]) {
       await _pumpHero(tester, countdown);
       expect(
@@ -125,8 +130,11 @@ void main() {
   testWidgets('AC-9: ScareCountdownHero', (tester) async {
     await expectRendersCleanly(
       tester,
-      const ScareCountdownHero(status: PlaybackStatus.playing, countdown: null),
-      find.text(ScareCountdownHero.noMoreLabel.toUpperCase()),
+      const ScareCountdownHero(
+        phase: PlaybackPhase.noMoreWarnings,
+        countdown: null,
+      ),
+      find.text(PlaybackPhaseLabel.noMore.toUpperCase()),
     );
   });
 }

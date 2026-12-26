@@ -1,13 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/screens/about_screen.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/fake_movie_reader.dart';
+import '../find_logo.dart';
 import '../main_screen_harness.dart';
 import '../material_app_harness.dart';
 
@@ -47,7 +50,7 @@ void main() {
     expect(padding.padding, const EdgeInsets.all(20));
   });
 
-  testWidgets('AC-5b and E-9: the load error shows a 48px icon', (
+  testWidgets('AC-5b and E-9: the load error shows a logoHero cat, no icon', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -55,15 +58,14 @@ void main() {
     );
     await tester.pump();
 
-    final icon = tester.widget<Icon>(
-      find.descendant(
-        of: find.byType(MovieLoadErrorView),
-        matching: find.byType(Icon),
-      ),
+    final inErrorView = find.descendant(
+      of: find.byType(MovieLoadErrorView),
+      matching: findLogo(LogoExpression.frustrated, size: AppSizes.logoHero),
     );
 
     expect(tester.takeException(), isNull);
-    expect(icon.size, 48);
+    expect(inErrorView, findsOneWidget);
+    expect(find.byType(Icon), findsNothing);
   });
 
   testWidgets('E-9: an empty movie list still renders', (tester) async {
@@ -73,5 +75,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(MoviesScreen), findsOneWidget);
     expect(find.text(MoviesScreen.emptyTitle), findsOneWidget);
+    // #159 E-6: an empty list from the backend shares the empty search view.
+    expect(findLogo(LogoExpression.confused), findsOneWidget);
   });
 }

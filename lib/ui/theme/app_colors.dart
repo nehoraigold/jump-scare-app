@@ -13,4 +13,7 @@ abstract final class AppColors {
   static const Color textPrimary = Color(0xFFFFFFFF);
   static const Color textMuted = Color(0xFFA1A1AA);
   static const Color error = Color(0xFFF87171);
+
+  /// Black, because a lighter shadow would glow on the dark background.
+  static const Color shadow = Color(0x99000000);
 }
