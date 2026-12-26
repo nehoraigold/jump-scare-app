@@ -5,15 +5,22 @@ import 'package:http/http.dart' as http;
 
 /// Downloads pages from wheresthejump.com at the pace its robots.txt asks for.
 class MovieSite {
-  MovieSite({required this._client, required this._cache, this._wait = _sleep});
+  MovieSite({
+    required this._client,
+    required this._cache,
+    this._wait = _sleep,
+    this._now = DateTime.now,
+  });
 
   final http.Client _client;
   final Directory _cache;
   final Future<void> Function(Duration) _wait;
+  final DateTime Function() _now;
 
   static final movieList = Uri.https('wheresthejump.com', '/full-movie-list/');
   static const crawlDelay = Duration(seconds: 20);
   static const _cacheLifetime = Duration(days: 1);
+  static final _pageName = RegExp(r'^[a-z0-9-]+$');
 
   /// The page at [url], from the cache when it was downloaded in the last day.
   Future<String> read(Uri url) async {
@@ -23,7 +30,8 @@ class MovieSite {
     final body = await _download(url);
     cached
       ..createSync(recursive: true)
-      ..writeAsStringSync(body);
+      ..writeAsStringSync(body)
+      ..setLastModifiedSync(_now());
     return body;
   }
 
@@ -45,25 +53,26 @@ class MovieSite {
     }
     marker
       ..createSync(recursive: true)
-      ..writeAsStringSync('');
+      ..writeAsStringSync('')
+      ..setLastModifiedSync(_now());
   }
 
-  // Page links come from a downloaded page, so they aren't trusted.
+  // Page links come from a downloaded page, so they aren't trusted. The page's
+  // name becomes a file name, so it must not reach outside the cache folder.
   static void _checkIsSitePage(Uri url) {
     final isSitePage =
         url.isScheme('https') &&
         url.host == movieList.host &&
-        url.pathSegments.any((segment) => segment.isNotEmpty);
+        url.pathSegments.isNotEmpty &&
+        _pageName.hasMatch(url.pathSegments.first);
     if (!isSitePage) {
       throw FormatException('Not an HTTPS page on ${movieList.host}', '$url');
     }
   }
 
-  static bool _isFresh(File file) =>
-      file.existsSync() && _age(file) < _cacheLifetime;
+  bool _isFresh(File file) => file.existsSync() && _age(file) < _cacheLifetime;
 
-  static Duration _age(File file) =>
-      DateTime.now().difference(file.lastModifiedSync());
+  Duration _age(File file) => _now().difference(file.lastModifiedSync());
 
   static Future<void> _sleep(Duration delay) => Future.delayed(delay);
 }
