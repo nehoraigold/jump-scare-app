@@ -1,6 +1,7 @@
 /// Measures how long a movie has been playing.
 abstract interface class PlaybackClock {
-  /// Total running time since the last reset. Excludes paused time.
+  /// Total running time since the last reset. Excludes paused time, and
+  /// includes time the device slept or the app was suspended while running.
   Duration get elapsed;
 
   bool get isRunning;

@@ -1,18 +1,20 @@
 import 'dart:async';
 
+import 'package:scaredy_cat/data/sleep_aware_stopwatch.dart';
 import 'package:scaredy_cat/domain/playback_clock.dart';
 
 const _defaultTickInterval = Duration(milliseconds: 250);
 
-/// Measures time with a monotonic [Stopwatch], so elapsed time never drifts.
-/// The periodic timer only announces the current value.
+/// Measures time with a [SleepAwareStopwatch], so elapsed time never drifts
+/// and includes time the device slept. The periodic timer only announces the
+/// current value.
 class TimerPlaybackClock implements PlaybackClock {
   TimerPlaybackClock({
-    Stopwatch? stopwatch,
+    SleepAwareStopwatch? stopwatch,
     this._tickInterval = _defaultTickInterval,
-  }) : _stopwatch = stopwatch ?? Stopwatch();
+  }) : _stopwatch = stopwatch ?? SleepAwareStopwatch();
 
-  final Stopwatch _stopwatch;
+  final SleepAwareStopwatch _stopwatch;
   final Duration _tickInterval;
   final _ticks = StreamController<Duration>.broadcast();
   Timer? _timer;
