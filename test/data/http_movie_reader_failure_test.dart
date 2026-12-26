@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/domain/movie_reader.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movie_reader.dart';
 
 import '../fakes/mock_backend.dart';
 

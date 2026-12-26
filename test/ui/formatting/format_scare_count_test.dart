@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/formatting/format_scare_count.dart';
+import 'package:scaredy_cat/ui/formatting/format_scare_count.dart';
 
 void main() {
   test('AC-7: the count is singular only for one scare', () {

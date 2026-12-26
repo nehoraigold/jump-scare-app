@@ -1,6 +1,6 @@
-import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
-import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/domain/movie_end.dart';
+import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/domain/movie_end.dart';
 
 /// How far playback is through the stretch the timer bar covers.
 final class ProgressSpan {

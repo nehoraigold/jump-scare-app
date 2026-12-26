@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 const phoneWidth = 360.0;
 const _phoneSurface = Size(phoneWidth, 640);

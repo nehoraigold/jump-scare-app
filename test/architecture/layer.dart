@@ -11,7 +11,7 @@ enum Layer {
   /// The one file outside every folder, and part of the composition root.
   static const entryPoint = 'main.dart';
 
-  static const package = 'jump_scare_app';
+  static const package = 'scaredy_cat';
 
   final String folder;
 

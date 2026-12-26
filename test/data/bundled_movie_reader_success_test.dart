@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/data/bundled_movie_reader.dart';
-import 'package:jump_scare_app/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/data/bundled_movie_reader.dart';
+import 'package:scaredy_cat/domain/jump_scare_type.dart';
 
 import '../fakes/fake_asset_bundle.dart';
 import '../fakes/movie_payloads.dart';

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/jump_scare_app.dart';
-import 'package:jump_scare_app/data/bundled_movie_reader.dart';
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/domain/movie_reader.dart';
-import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
-import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
-import 'package:jump_scare_app/ui/screens/movies_screen.dart';
+import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/data/bundled_movie_reader.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
+import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../fakes/fake_asset_bundle.dart';
 import '../fakes/fake_playback_clock.dart';
@@ -15,7 +15,7 @@ import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
 
-JumpScareApp _app(MovieReader movieReader) => JumpScareApp(
+ScaredyCatApp _app(MovieReader movieReader) => ScaredyCatApp(
   movieReader: movieReader,
   createPlaybackClock: FakePlaybackClock.new,
   jumpScareAlert: RecordingJumpScareAlert(),

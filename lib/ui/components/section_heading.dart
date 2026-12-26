@@ -1,6 +1,6 @@
-import 'package:jump_scare_app/ui/components/caps_heading.dart';
-import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/caps_heading.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 /// A `label` heading above a group of content.
 class SectionHeading extends StatelessWidget {

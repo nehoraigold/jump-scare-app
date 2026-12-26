@@ -1,7 +1,7 @@
-import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/ui/formatting/format_scare_count.dart';
-import 'package:jump_scare_app/ui/theme/app_radius.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/formatting/format_scare_count.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
 /// One movie in the list, as a card that opens the movie when tapped
 /// anywhere on it.

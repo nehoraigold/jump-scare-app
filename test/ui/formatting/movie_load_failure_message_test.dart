@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
 
 const _failures = <MovieLoadFailure>[
   MovieNetworkFailure(),

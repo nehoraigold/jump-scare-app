@@ -1,12 +1,12 @@
-import 'package:jump_scare_app/application/haptic_check_controller.dart';
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/ui/components/haptic_status_card.dart';
-import 'package:jump_scare_app/ui/components/primary_action_button.dart';
-import 'package:jump_scare_app/ui/components/secondary_action_button.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/haptic_check_controller.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
+import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// Confirms the movie, lets the user test vibration, and starts the timer
 /// when the movie itself begins. Shows no scares, so it can't spoil any.

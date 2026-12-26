@@ -1,6 +1,6 @@
-import 'package:jump_scare_app/ui/app_name.dart';
-import 'package:jump_scare_app/ui/components/caps_heading.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/app_name.dart';
+import 'package:scaredy_cat/ui/components/caps_heading.dart';
 
 /// The product name as a heading, in the display style.
 class AppHeader extends StatelessWidget {

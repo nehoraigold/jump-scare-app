@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/domain/movie.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/movie.dart';
 
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_jump_scare_alert.dart';

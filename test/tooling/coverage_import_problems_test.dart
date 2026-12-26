@@ -75,8 +75,8 @@ void main() {
     generate();
 
     expect(generated().readAsStringSync(), '''
-import 'package:jump_scare_app/a.dart';
-import 'package:jump_scare_app/ui/b.dart';
+import 'package:scaredy_cat/a.dart';
+import 'package:scaredy_cat/ui/b.dart';
 
 void main() {}
 ''');

@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
 
 /// What the user is told about each [MovieLoadFailure]: an icon, a title and
 /// a detail line. The only home of this copy (why: #107).

@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/ui/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_colors.dart';
 
 /// The app's only [ColorScheme], built role by role from [AppColors] and
 /// never seeded, so no Material default drifts to a seed-derived color.

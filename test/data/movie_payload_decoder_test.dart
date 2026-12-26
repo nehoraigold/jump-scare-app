@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/data/movie_payload_decoder.dart';
-import 'package:jump_scare_app/domain/jump_scare_type.dart';
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/data/movie_payload_decoder.dart';
+import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
 
 import '../fakes/movie_payloads.dart';
 

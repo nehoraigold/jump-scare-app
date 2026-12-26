@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen.dart';
-import 'package:jump_scare_app/ui/screens/ready_screen.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen.dart';
+import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 /// From an open Movie screen, taps Watch Movie and then Start on the Ready
 /// screen, and waits until the Movie screen shows the running timer.

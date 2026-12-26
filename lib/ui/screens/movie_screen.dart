@@ -1,18 +1,18 @@
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/domain/jump_scare_schedule.dart';
-import 'package:jump_scare_app/domain/jump_scare_tally.dart';
-import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/ui/components/jump_scare_tile.dart';
-import 'package:jump_scare_app/ui/components/primary_action_button.dart';
-import 'package:jump_scare_app/ui/components/scare_summary.dart';
-import 'package:jump_scare_app/ui/components/section_heading.dart';
-import 'package:jump_scare_app/ui/navigation/ready_route.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen/movie_timer_layout.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen/movie_title_row.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
-import 'package:jump_scare_app/ui/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
+import 'package:scaredy_cat/domain/jump_scare_tally.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
+import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/scare_summary.dart';
+import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/navigation/ready_route.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
+import 'package:scaredy_cat/ui/theme/app_typography.dart';
 
 class MovieScreen extends StatelessWidget {
   final Movie movie;

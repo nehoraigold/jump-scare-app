@@ -3,7 +3,7 @@
 class CoverageImportsFile {
   const CoverageImportsFile();
 
-  static const packageName = 'jump_scare_app';
+  static const packageName = 'scaredy_cat';
 
   static final _packageImport = RegExp(
     "^\\s*import 'package:$packageName/(.+)';\\s*\$",

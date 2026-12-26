@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/app/jump_scare_app.dart';
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 import '../fakes/sample_movies.dart';
 import '../ui/app_harness.dart';
@@ -23,7 +23,7 @@ Future<void> _mountAndOpen(WidgetTester tester, AppHarness app) async {
 
 void main() {
   testWidgets(
-    'AC-2: JumpScareApp renders the movie list from the injected reader',
+    'AC-2: ScaredyCatApp renders the movie list from the injected reader',
     (tester) async {
       final app = AppHarness(SampleMovies.two);
 
@@ -79,10 +79,12 @@ void main() {
   ) async {
     final app = AppHarness(SampleMovies.two);
     await app.pump(tester);
-    final firstMount = tester.widget<JumpScareApp>(find.byType(JumpScareApp));
+    final firstMount = tester.widget<ScaredyCatApp>(find.byType(ScaredyCatApp));
 
     await app.remount(tester);
-    final secondMount = tester.widget<JumpScareApp>(find.byType(JumpScareApp));
+    final secondMount = tester.widget<ScaredyCatApp>(
+      find.byType(ScaredyCatApp),
+    );
 
     expect(app.reader.callCount, 2);
     expect(secondMount.movieReader, same(firstMount.movieReader));
@@ -90,13 +92,13 @@ void main() {
     expect(find.text(SampleMovies.haunting.title), findsOneWidget);
   });
 
-  test('AC-26: main() hands JumpScareApp the real clock as a factory', () {
+  test('AC-26: main() hands ScaredyCatApp the real clock as a factory', () {
     final source = File('lib/main.dart').readAsStringSync();
 
     expect(source, contains('createPlaybackClock: TimerPlaybackClock.new'));
   });
 
-  testWidgets('AC-1b: JumpScareApp passes AppTheme.build() to MaterialApp', (
+  testWidgets('AC-1b: ScaredyCatApp passes AppTheme.build() to MaterialApp', (
     tester,
   ) async {
     await AppHarness(SampleMovies.two).pump(tester);

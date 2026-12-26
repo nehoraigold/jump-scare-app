@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/application/haptic_check_status.dart';
-import 'package:jump_scare_app/ui/components/haptic_status_message.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/haptic_check_status.dart';
+import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
 
 void main() {
   test('each status has the spec icon, words and warning flag', () {

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/data/movie_json_decoder.dart';
-import 'package:jump_scare_app/domain/movie.dart';
+import 'package:scaredy_cat/data/movie_json_decoder.dart';
+import 'package:scaredy_cat/domain/movie.dart';
 
 Movie _decodeWith(Map<String, Object?> extraFields) =>
     MovieJsonDecoder.decodeList(

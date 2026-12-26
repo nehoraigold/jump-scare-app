@@ -123,8 +123,8 @@ void main() {
   test('AC-3: lib/ui/ holds the screens, and the app root is in lib/app/', () {
     expect(Directory('lib/ui/screens').existsSync(), isTrue);
     expect(Directory('lib/ui/components').existsSync(), isTrue);
-    const root = 'JumpScareApp';
-    expect(_declaresClass('lib/app/jump_scare_app.dart', root), isTrue);
+    const root = 'ScaredyCatApp';
+    expect(_declaresClass('lib/app/scaredy_cat_app.dart', root), isTrue);
     expect(_declaresClass('lib/main.dart', root), isFalse);
     final main = File('lib/main.dart').readAsStringSync();
     expect(_topLevelDeclaration.allMatches(main), hasLength(1));

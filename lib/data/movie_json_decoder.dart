@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:jump_scare_app/data/clock_time.dart';
-import 'package:jump_scare_app/data/json_field.dart';
-import 'package:jump_scare_app/data/jump_scare_json_decoder.dart';
-import 'package:jump_scare_app/domain/jump_scare.dart';
-import 'package:jump_scare_app/domain/movie.dart';
+import 'package:scaredy_cat/data/clock_time.dart';
+import 'package:scaredy_cat/data/json_field.dart';
+import 'package:scaredy_cat/data/jump_scare_json_decoder.dart';
+import 'package:scaredy_cat/domain/jump_scare.dart';
+import 'package:scaredy_cat/domain/movie.dart';
 
 abstract final class MovieJsonDecoder {
   /// Throws only [FormatException], so callers can map every decoding

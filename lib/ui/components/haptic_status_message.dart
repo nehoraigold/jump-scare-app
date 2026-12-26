@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/application/haptic_check_status.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/haptic_check_status.dart';
 
 /// The icon and words for each vibration check status: the only place that
 /// knows this copy.

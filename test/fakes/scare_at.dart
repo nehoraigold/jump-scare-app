@@ -1,6 +1,6 @@
-import 'package:jump_scare_app/domain/jump_scare.dart';
-import 'package:jump_scare_app/domain/jump_scare_type.dart';
-import 'package:jump_scare_app/domain/movie.dart';
+import 'package:scaredy_cat/domain/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scare_type.dart';
+import 'package:scaredy_cat/domain/movie.dart';
 
 /// A minor jump scare at [time], described by its time.
 JumpScare scareAt(Duration time) => JumpScare(

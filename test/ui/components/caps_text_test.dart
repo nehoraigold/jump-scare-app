@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/application/playback_status.dart';
-import 'package:jump_scare_app/ui/components/caps_text.dart';
-import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/ui/components/caps_text.dart';
+import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 
 import 'component_harness.dart';
 
