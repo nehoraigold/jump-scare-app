@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: "0 3 * * *" # qa-engineer: nightly run
     - cron: "0 5 * * 4" # architect: weekly sweep (Thu)
-    - cron: "0 6 * * 1" # product-manager: weekly grooming (Mon)
+    - cron: "0 6 * * *" # product-manager: daily grooming
     - cron: "0 7 * * *" # coordinator: daily digest
   workflow_dispatch:
     inputs:
@@ -49,13 +49,13 @@ jobs:
       timeout_minutes: ${{ inputs.task && 120 || 30 }}
 
   pm-grooming:
-    if: github.event.schedule == '0 6 * * 1' || inputs.role == 'product-manager'
+    if: github.event.schedule == '0 6 * * *' || inputs.role == 'product-manager'
     uses: ./.github/workflows/agent.yml
     secrets: inherit
     with:
       role: product-manager
       setup_flutter: false
-      task: ${{ inputs.task || 'Do your weekly grooming.' }}
+      task: ${{ inputs.task || 'Do your daily grooming.' }}
       max_turns: ${{ inputs.task && 200 || 40 }}
       timeout_minutes: ${{ inputs.task && 120 || 30 }}
 
