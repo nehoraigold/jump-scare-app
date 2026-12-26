@@ -148,4 +148,12 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text(_doorSlam.description), findsOneWidget);
   });
+
+  testWidgets('AC-9: JumpScareTile', (tester) async {
+    await expectRendersCleanly(
+      tester,
+      JumpScareTile(testMovie.jumpScares.first),
+      find.text('0:00:05'),
+    );
+  });
 }

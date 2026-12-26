@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
+import 'package:jump_scare_app/ui/screens/movie_screen.dart';
 import 'package:jump_scare_app/ui/screens/ready_screen.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';
+import '../material_app_harness.dart';
 import '../watch_movie.dart';
 
 const _watchMovie = 'Watch Movie';
@@ -123,4 +125,12 @@ void main() {
       expect(app.clock.isRunning, isTrue);
     },
   );
+
+  testWidgets('AC-9: MovieScreen', (tester) async {
+    await expectRendersCleanly(
+      tester,
+      const MovieScreen(testMovie),
+      find.text('Watch Movie'),
+    );
+  });
 }

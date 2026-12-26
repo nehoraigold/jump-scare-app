@@ -53,4 +53,8 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('AC-9: AboutScreen', (tester) async {
+    await expectRendersCleanly(tester, const AboutScreen(), find.text('About'));
+  });
 }

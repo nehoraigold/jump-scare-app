@@ -8,6 +8,7 @@ import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/sample_movies.dart';
+import '../material_app_harness.dart';
 import 'movies_screen_harness.dart';
 
 const _alien = Movie(title: 'Alien', jumpScares: []);
@@ -83,5 +84,21 @@ void main() {
     await pumpMoviesScreen(tester, [_alien, _hauntedHill]);
 
     expect(shownTitles(tester), [_hauntedHill.title]);
+  });
+
+  testWidgets('AC-9: MoviesScreen', (tester) async {
+    await expectRendersCleanly(
+      tester,
+      const MoviesScreen([testMovie]),
+      find.text(testMovie.title),
+    );
+  });
+
+  testWidgets('AC-9: MoviesScreen with no movies', (tester) async {
+    await expectRendersCleanly(
+      tester,
+      const MoviesScreen([]),
+      find.text(MoviesScreen.emptyTitle),
+    );
   });
 }
