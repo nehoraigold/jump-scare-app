@@ -1,0 +1,129 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/background_warning_access.dart';
+import 'package:scaredy_cat/ui/components/notification_status_card.dart';
+import 'package:scaredy_cat/ui/components/notification_status_message.dart';
+import 'package:scaredy_cat/ui/components/status_card.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+
+import 'component_harness.dart';
+
+final _turnOn = find.text(NotificationStatusMessage.turnOnLabel);
+
+Future<void> _pumpCard(
+  WidgetTester tester,
+  BackgroundWarningAccess access, {
+  VoidCallback? onTurnOn,
+}) => pumpComponent(
+  tester,
+  NotificationStatusCard(access: access, onTurnOn: onTurnOn ?? () {}),
+);
+
+Finder get _liveRegion => find.descendant(
+  of: find.byType(NotificationStatusCard),
+  matching: find.byWidgetPredicate(
+    (widget) => widget is Semantics && (widget.properties.liveRegion ?? false),
+  ),
+);
+
+const _shown = [
+  BackgroundWarningAccess.notRequested,
+  BackgroundWarningAccess.allowed,
+  BackgroundWarningAccess.denied,
+];
+
+void main() {
+  for (final access in _shown) {
+    testWidgets('AC-24: ${access.name} is a live region with icon and words', (
+      tester,
+    ) async {
+      await _pumpCard(tester, access);
+      final message = NotificationStatusMessage.of(access)!;
+
+      expect(_liveRegion, findsOneWidget);
+      expect(find.text(message.text), findsOneWidget);
+      expect(find.byIcon(message.icon), findsOneWidget);
+    });
+
+    testWidgets(
+      'AC-24: the button shows only when not asked (${access.name})',
+      (tester) async {
+        await _pumpCard(tester, access);
+
+        expect(
+          _turnOn,
+          access == BackgroundWarningAccess.notRequested
+              ? findsOneWidget
+              : findsNothing,
+        );
+      },
+    );
+  }
+
+  testWidgets('AC-23: the button calls onTurnOn once per tap', (tester) async {
+    var taps = 0;
+    await _pumpCard(
+      tester,
+      BackgroundWarningAccess.notRequested,
+      onTurnOn: () => taps++,
+    );
+
+    await tester.tap(_turnOn);
+
+    expect(taps, 1);
+  });
+
+  testWidgets('AC-24: denied is said in words, colored as a warning', (
+    tester,
+  ) async {
+    await _pumpCard(tester, BackgroundWarningAccess.denied);
+    const message = NotificationStatusMessage.denied;
+    final scheme = appTheme(tester, find.byType(StatusCard)).colorScheme;
+
+    expect(message.text, contains('off'));
+    expect(tester.widget<Icon>(find.byIcon(message.icon)).color, scheme.error);
+    expect(
+      tester.widget<Text>(find.text(message.text)).style?.color,
+      scheme.error,
+    );
+  });
+
+  testWidgets('AC-25: unsupported shows no card', (tester) async {
+    await _pumpCard(tester, BackgroundWarningAccess.unsupported);
+
+    expect(find.byType(StatusCard), findsNothing);
+  });
+
+  testWidgets('AC-30: at 200% text it wraps and the button is 56 dp+', (
+    tester,
+  ) async {
+    // The Ready screen scrolls, so the card may grow past one screen.
+    await pumpComponent(
+      tester,
+      SingleChildScrollView(
+        child: NotificationStatusCard(
+          access: BackgroundWarningAccess.notRequested,
+          onTurnOn: () {},
+        ),
+      ),
+      textScale: 2,
+    );
+
+    expect(tester.takeException(), isNull);
+    final button = tester.getSize(find.byType(OutlinedButton));
+    expect(button.height, greaterThanOrEqualTo(AppSizes.primaryActionHeight));
+    expect(button.height, greaterThanOrEqualTo(56));
+  });
+
+  testWidgets('AC-31: with reduce-motion the swap is instant', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await _pumpCard(tester, BackgroundWarningAccess.notRequested);
+
+    final switcher = tester.widget<AnimatedSwitcher>(
+      find.byType(AnimatedSwitcher),
+    );
+    expect(switcher.duration, Duration.zero);
+  });
+}
