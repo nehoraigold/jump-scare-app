@@ -39,6 +39,7 @@ class PlaybackController extends ChangeNotifier {
   bool _hasStarted = false;
   bool _isFinished = false;
 
+  /// Whole seconds, for display. Timing uses [exactElapsed].
   Duration get elapsed => Duration(seconds: _clock.elapsed.inSeconds);
   Duration get exactElapsed => _clock.elapsed;
   bool get isPlaying => _clock.isRunning;

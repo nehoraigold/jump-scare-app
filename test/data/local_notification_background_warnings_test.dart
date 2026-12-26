@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/jump_scare_notification.dart';
@@ -137,5 +138,26 @@ void main() {
         expect(platform.calls, hasLength(callsAfterFailure));
       });
     }
+
+    test('when the plugin fails with a non-platform error', () async {
+      final reported = _recordReportedErrors();
+      // A malformed answer makes the plugin throw a TypeError, not a
+      // PlatformException.
+      platform.results['areNotificationsEnabled'] = 'not a bool';
+      final warnings = _warnings();
+
+      expect(await warnings.check(), BackgroundWarningAccess.denied);
+      expect(reported, hasLength(1));
+      expect(reported.single.exception, isNot(isA<PlatformException>()));
+
+      final callsAfterFailure = platform.calls.length;
+      warnings
+        ..scheduleAt([DateTime.now().add(const Duration(hours: 1))])
+        ..cancelAll();
+      expect(await warnings.request(), BackgroundWarningAccess.denied);
+      expect(await warnings.check(), BackgroundWarningAccess.denied);
+      expect(platform.calls, hasLength(callsAfterFailure));
+      expect(reported, hasLength(1));
+    });
   });
 }

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:scaredy_cat/data/jump_scare_notification.dart';
 import 'package:scaredy_cat/data/local_notification_permissions.dart';
@@ -85,18 +84,18 @@ class LocalNotificationBackgroundWarnings
 
   Future<T> _run<T>(Future<T> Function() action, {required T onFailure}) {
     final result = _queue.then((_) => _guarded(action, onFailure));
-    _queue = result.then((_) {});
+    _queue = result.then<void>((_) {}, onError: (Object _) {});
     return result;
   }
 
   Future<T> _guarded<T>(Future<T> Function() action, T onFailure) async {
     if (_hasFailed) return onFailure;
+    // The ports promise never to throw, so any failure, not only a platform
+    // one, is reported and turns background warnings off.
     try {
       await _initialize();
       return await action();
-    } on PlatformException catch (error, stack) {
-      return _fail(error, stack, onFailure);
-    } on MissingPluginException catch (error, stack) {
+    } on Object catch (error, stack) {
       return _fail(error, stack, onFailure);
     }
   }
