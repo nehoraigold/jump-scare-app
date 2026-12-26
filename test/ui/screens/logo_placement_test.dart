@@ -29,7 +29,7 @@ void main() {
     expect(inHeader, findsOneWidget);
     expect(
       tester.getTopRight(inHeader).dx,
-      lessThan(tester.getTopLeft(find.text('SCAREDYCAT')).dx),
+      lessThan(tester.getTopLeft(find.text(appName, findRichText: true)).dx),
     );
   });
 

@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scaredy_cat/ui/components/app_header.dart';
 import 'package:scaredy_cat/ui/components/caps_heading.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 
@@ -47,19 +46,6 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(tester.widget<Text>(find.text('X')).style, isNull);
-  });
-
-  testWidgets('AC-6: AppHeader delegates to CapsHeading', (tester) async {
-    await pumpComponent(tester, const AppHeader());
-
-    expect(
-      find.descendant(
-        of: find.byType(AppHeader),
-        matching: find.byType(CapsHeading),
-      ),
-      findsOneWidget,
-    );
-    await _expectHeading(tester, visible: 'SCAREDYCAT', spoken: 'ScaredyCat');
   });
 
   testWidgets('AC-6: SectionHeading delegates to CapsHeading', (tester) async {
