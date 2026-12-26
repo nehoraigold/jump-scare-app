@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'package:scaredy_cat/application/playback_status.dart';
+import 'package:scaredy_cat/domain/due_jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
@@ -42,7 +43,6 @@ class PlaybackController extends ChangeNotifier {
   bool _isFinished = false;
 
   Duration get elapsed => Duration(seconds: _clock.elapsed.inSeconds);
-
   bool get isPlaying => _clock.isRunning;
   bool get hasStarted => _hasStarted;
 
@@ -129,15 +129,15 @@ class PlaybackController extends ChangeNotifier {
   void _onTick(Duration _) {
     if (_isFinished) return;
     final now = _clock.elapsed;
-    final due = _schedule.dueBetween(after: _checkedUntil, upTo: now);
+    final due = DueJumpScare.find(_schedule, after: _checkedUntil, upTo: now);
     final secondChanged = now.inSeconds != _checkedUntil.inSeconds;
     _checkedUntil = now;
-    if (due.isNotEmpty) _alert.warn(due.last);
+    if (due != null) _alert.warn(due);
     if (_end.hasPassed(now)) {
       _clock.pause();
       _isFinished = true;
     }
-    if (due.isNotEmpty || secondChanged || _isFinished) notifyListeners();
+    if (due != null || secondChanged || _isFinished) notifyListeners();
   }
 
   @override
