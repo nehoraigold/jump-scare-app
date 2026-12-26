@@ -2,11 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/movies_matching_title.dart';
 import 'package:scaredy_cat/ui/components/app_header.dart';
+import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_card.dart';
 import 'package:scaredy_cat/ui/components/movie_search_field.dart';
+import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
 import 'package:scaredy_cat/ui/components/status_view.dart';
 import 'package:scaredy_cat/ui/navigation/movie_route.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 class MoviesScreen extends StatefulWidget {
@@ -73,6 +76,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
   Widget _empty() => const SliverFillRemaining(
     hasScrollBody: false,
     child: StatusView(
+      leading: ScaredyCatLogo(LogoExpression.confused, size: AppSizes.logoHero),
       title: MoviesScreen.emptyTitle,
       detail: MoviesScreen.emptyDetail,
     ),
