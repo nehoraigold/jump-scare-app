@@ -1,0 +1,51 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+
+import '../screens/movies_screen_harness.dart';
+
+/// Enough movies that the Movies list scrolls, half of them matching "night",
+/// so a query still leaves a list that scrolls.
+final scrollableMovies = [
+  for (var i = 1; i <= 20; i++) ...[
+    Movie(title: 'Night $i', jumpScares: const []),
+    Movie(title: 'Day $i', jumpScares: const []),
+  ],
+];
+
+/// Taps the bottom-navigation tab labeled [label] and waits for it to settle.
+Future<void> tapTab(WidgetTester tester, String label) async {
+  await tester.tap(find.text(label));
+  await tester.pumpAndSettle();
+}
+
+/// Leaves Movies for About and comes back.
+Future<void> roundTripThroughAbout(WidgetTester tester) async {
+  await tapTab(tester, 'About');
+  await tapTab(tester, 'Movies');
+}
+
+/// The text currently in the Movies search field.
+String searchFieldText(WidgetTester tester) => tester
+    .widget<EditableText>(
+      find.descendant(
+        of: find.byType(SearchBar),
+        matching: find.byType(EditableText),
+      ),
+    )
+    .controller
+    .text;
+
+/// How far the Movies list is scrolled, in logical pixels.
+double moviesScrollOffset(WidgetTester tester) =>
+    tester.state<ScrollableState>(moviesScrollable).position.pixels;
+
+/// Drags the Movies list up by [distance] and waits for it to settle.
+Future<void> scrollMovies(WidgetTester tester, double distance) async {
+  await tester.drag(moviesScrollable, Offset(0, -distance));
+  await tester.pumpAndSettle();
+}
+
+/// The selected index of the bottom navigation bar.
+int selectedTab(WidgetTester tester) =>
+    tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
