@@ -27,6 +27,10 @@ When you escalate a UI question with `needs-human`, show an image of each option
 
 Then hand off to `needs-tech-plan` as described in `docs/WORKFLOW.md`.
 
+## Writing
+
+Follow "Writing style" in `docs/WORKFLOW.md` for every spec and review.
+
 ## Owning the design system
 
 - You maintain `docs/DESIGN.md` and the token code in `lib/ui/theme/`. That is the only app code you commit. Mockup code is throwaway.
