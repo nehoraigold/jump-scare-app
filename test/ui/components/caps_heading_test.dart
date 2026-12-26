@@ -59,11 +59,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    await _expectHeading(
-      tester,
-      visible: 'JUMP SCARE ALERT',
-      spoken: 'Jump Scare Alert',
-    );
+    await _expectHeading(tester, visible: 'SCAREDYCAT', spoken: 'ScaredyCat');
   });
 
   testWidgets('AC-6: SectionHeading delegates to CapsHeading', (tester) async {

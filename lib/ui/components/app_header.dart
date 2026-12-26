@@ -6,7 +6,15 @@ import 'package:material_ui/material_ui.dart';
 class AppHeader extends StatelessWidget {
   const AppHeader({super.key});
 
+  // The name is one word, so at large text it shrinks instead of breaking
+  // mid-word.
   @override
-  Widget build(BuildContext context) =>
-      CapsHeading(appName, style: Theme.of(context).textTheme.displaySmall);
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: CapsHeading(
+      appName,
+      style: Theme.of(context).textTheme.displaySmall,
+    ),
+  );
 }

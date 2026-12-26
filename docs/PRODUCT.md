@@ -36,7 +36,7 @@ People who are scared of horror movies can still watch them with friends, becaus
 
 Maintained by the PM. The order reflects priority.
 
-1. **Foundation:** a working build, CI, tests, and a clean architecture (see the open [tech-debt](https://github.com/nehoraigold/jump-scare-app/issues?q=is%3Aissue+is%3Aopen+label%3Atech-debt) issues).
+1. **Foundation:** a working build, CI, tests, and a clean architecture (see the open [tech-debt](https://github.com/nehoraigold/scaredy-cat/issues?q=is%3Aissue+is%3Aopen+label%3Atech-debt) issues).
 2. **Visual revamp:** horror theme and redesigned screens (#49 and its sub-issues).
 3. **Timer that persists:** keep playback alive across navigation and backgrounding (#69), then a now-playing bar (#70).
 4. **Settings:** an extensible screen (#71), then alert lead time and style (#72).
