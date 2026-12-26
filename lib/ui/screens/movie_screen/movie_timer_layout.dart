@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/ui/components/playback_progress.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
@@ -69,7 +72,7 @@ class MovieTimerLayout extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       ScareCountdownHero(
-        status: playback.status,
+        phase: PlaybackPhase.of(playback.status, playback.countdown),
         countdown: playback.countdown,
       ),
       const SizedBox(height: AppSpacing.xl),
@@ -90,8 +93,13 @@ class MovieTimerLayout extends StatelessWidget {
   }
 
   // Once this route has popped, a second tap in the same frame would
-  // otherwise pop the app shell too.
-  static void _backToMovies(BuildContext context) {
-    if (ModalRoute.isCurrentOf(context) ?? false) Navigator.of(context).pop();
+  // otherwise pop the app shell too. The session is cleared only after the
+  // exit transition, so the screen doesn't flip to its idle layout while it
+  // slides out, and the now-playing bar hides on the list.
+  void _backToMovies(BuildContext context) {
+    final route = ModalRoute.of(context);
+    if (route == null || !route.isCurrent) return;
+    Navigator.of(context).pop();
+    unawaited(route.completed.then((_) => playback.dismissFinished()));
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/movie_payload_decoder.dart';
 import 'package:scaredy_cat/ui/components/playback_control.dart';
-import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
+import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 
 import '../../fakes/movie_payloads.dart';
@@ -24,17 +24,12 @@ void main() {
     );
 
     await tapPlaybackControl(tester);
-    expect(
-      find.bySemanticsLabel(ScareCountdownHero.pausedLabel),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel(PlaybackPhaseLabel.paused), findsOneWidget);
 
     await tapPlaybackControl(tester);
     await tickTo(tester, app, _runtime);
     expect(
-      tester.getSemantics(
-        find.bySemanticsLabel(ScareCountdownHero.finishedLabel),
-      ),
+      tester.getSemantics(find.bySemanticsLabel(PlaybackPhaseLabel.finished)),
       isSemantics(isLiveRegion: true),
     );
     expect(

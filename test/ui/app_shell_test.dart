@@ -58,6 +58,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('E-7: nothing shows above the bar unless given, and the bar '
+      'keeps the bottom inset', (tester) async {
+    tester.view.padding = const FakeViewPadding(bottom: 34);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(home: AppShell(destinations: _two)));
+    final plainBar = tester.getRect(find.byType(NavigationBar));
+    expect(tester.getSize(find.byType(Scaffold)).height, plainBar.bottom);
+    final bottomSlot = find
+        .ancestor(of: find.byType(NavigationBar), matching: find.byType(Column))
+        .first;
+    expect(tester.getRect(bottomSlot), plainBar);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: AppShell(
+          destinations: _two,
+          aboveNavigationBar: const SizedBox(height: 10, child: Text('Above')),
+        ),
+      ),
+    );
+
+    expect(tester.getRect(find.byType(NavigationBar)), plainBar);
+    expect(tester.getBottomLeft(find.text('Above')).dy, plainBar.top);
+  });
+
   testWidgets('AC-6: three destinations render three entries', (tester) async {
     final three = [..._two, _fake('Three', Icons.looks_3)];
     await pumpInMaterialApp(tester, AppShell(destinations: three));
