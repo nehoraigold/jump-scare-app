@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.nehoraigold.scaredycat"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications needs at least 37, above Flutter's default.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
