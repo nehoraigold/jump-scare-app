@@ -10,15 +10,16 @@ abstract final class MovieDetailLines {
   static const directedByPrefix = 'Directed by ';
 
   static List<MovieDetailLine> of(Movie movie) {
-    final director = _present(movie.director);
     return [
       ?_yearAndRuntime(_present(movie.year), _wholeMinutes(movie.runtime)),
-      if (director != null)
-        MovieDetailLine(
-          visible: '$directedByPrefix$director',
-          spoken: '$directedByPrefix$director',
-        ),
+      ?_directedBy(_present(movie.director)),
     ];
+  }
+
+  static MovieDetailLine? _directedBy(String? director) {
+    if (director == null) return null;
+    final text = '$directedByPrefix$director';
+    return MovieDetailLine(visible: text, spoken: text);
   }
 
   static MovieDetailLine? _yearAndRuntime(String? year, Duration? runtime) {
