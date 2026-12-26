@@ -12,4 +12,7 @@ abstract final class AppSpacing {
 
   /// Space between blocks stacked in a column or list.
   static const double stackGap = md;
+
+  /// Space above and below a floating bar, such as its gap to the nav bar.
+  static const double floatingBarGap = 12;
 }
