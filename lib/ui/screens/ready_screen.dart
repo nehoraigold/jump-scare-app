@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/background_warning_check.dart';
 import 'package:scaredy_cat/application/haptic_check_controller.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/background_warning_access.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
+import 'package:scaredy_cat/ui/components/notification_status_card.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
@@ -82,19 +85,39 @@ class _HapticCheck extends StatelessWidget {
     final check = context.watch<HapticCheckController>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.stackGap,
       children: [
         HapticStatusCard(
           status: check.status,
           onFelt: check.confirmFelt,
           onNotFelt: check.reportNotFelt,
         ),
+        const SizedBox(height: AppSpacing.stackGap),
+        const _NotificationCheck(),
         SecondaryActionButton(
           label: ReadyScreen.testLabel,
           icon: Icons.vibration,
           onPressed: check.canTest ? check.testVibration : null,
         ),
       ],
+    );
+  }
+}
+
+class _NotificationCheck extends StatelessWidget {
+  const _NotificationCheck();
+
+  // Hidden, gap included, until the first check answers, so the card never
+  // flickers, and on platforms without background warnings.
+  @override
+  Widget build(BuildContext context) {
+    final check = context.watch<BackgroundWarningCheck>();
+    final access = check.access;
+    if (access == null || access == BackgroundWarningAccess.unsupported) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.stackGap),
+      child: NotificationStatusCard(access: access, onTurnOn: check.request),
     );
   }
 }

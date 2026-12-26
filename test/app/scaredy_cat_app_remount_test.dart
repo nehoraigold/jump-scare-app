@@ -6,9 +6,12 @@ import 'package:scaredy_cat/domain/movie_reader.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 
+import '../fakes/fake_app_visibility.dart';
+import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/pending_movie_reader.dart';
+import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
@@ -31,6 +34,9 @@ Future<void> _remountReading(WidgetTester tester, MovieReader reader) async {
     jumpScareAlert: RecordingJumpScareAlert(),
     hapticDevice: RecordingHapticDevice(),
     tapFeedback: RecordingTapFeedback(),
+    backgroundWarningPermission: FakeBackgroundWarningPermission(),
+    backgroundWarningScheduler: RecordingBackgroundWarningScheduler(),
+    createAppVisibility: FakeAppVisibility.new,
   );
   await tester.pumpWidget(app());
   await tester.pump();

@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/app/scaredy_cat_app.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 
+import '../fakes/fake_app_visibility.dart';
+import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/fake_playback_clock.dart';
+import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
@@ -17,6 +20,13 @@ class AppHarness {
   final alert = RecordingJumpScareAlert();
   final hapticDevice = RecordingHapticDevice();
   final tapFeedback = RecordingTapFeedback();
+  final backgroundWarningPermission = FakeBackgroundWarningPermission();
+  final backgroundWarningScheduler = RecordingBackgroundWarningScheduler();
+
+  /// Every visibility the app has asked for, oldest first.
+  final createdVisibilities = <FakeAppVisibility>[];
+
+  FakeAppVisibility get visibility => createdVisibilities.last;
 
   /// Every clock the app has asked for, oldest first.
   final createdClocks = <FakePlaybackClock>[];
@@ -36,6 +46,13 @@ class AppHarness {
     jumpScareAlert: alert,
     hapticDevice: hapticDevice,
     tapFeedback: tapFeedback,
+    backgroundWarningPermission: backgroundWarningPermission,
+    backgroundWarningScheduler: backgroundWarningScheduler,
+    createAppVisibility: () {
+      final visibility = FakeAppVisibility();
+      createdVisibilities.add(visibility);
+      return visibility;
+    },
   );
 
   Future<void> pump(WidgetTester tester) async {

@@ -6,7 +6,7 @@ import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/haptic_status_card.dart';
-import 'package:scaredy_cat/ui/components/haptic_status_message.dart';
+import 'package:scaredy_cat/ui/components/status_message.dart';
 import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 import '../app_harness.dart';
@@ -50,7 +50,7 @@ PlaybackController playbackOf(WidgetTester tester) =>
     tester.element(find.byType(MaterialApp)).read<PlaybackController>();
 
 /// Expects the status card to show [message]'s words and icon.
-void expectCardShows(HapticStatusMessage message) {
+void expectCardShows(StatusMessage message) {
   final card = find.byType(HapticStatusCard);
   expect(
     find.descendant(of: card, matching: find.text(message.text)),
