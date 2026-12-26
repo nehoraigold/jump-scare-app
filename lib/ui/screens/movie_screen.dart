@@ -5,9 +5,11 @@ import 'package:scaredy_cat/domain/jump_scare_schedule.dart';
 import 'package:scaredy_cat/domain/jump_scare_tally.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/ui/components/jump_scare_tile.dart';
+import 'package:scaredy_cat/ui/components/movie_details.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/components/scare_summary.dart';
 import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/formatting/movie_detail_lines.dart';
 import 'package:scaredy_cat/ui/navigation/ready_route.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_timer_layout.dart';
 import 'package:scaredy_cat/ui/screens/movie_screen/movie_title_row.dart';
@@ -38,8 +40,10 @@ class MovieScreen extends StatelessWidget {
 
   Widget _idleLayout(BuildContext context) {
     final jumpScares = JumpScareSchedule(movie.jumpScares).inTimeOrder;
+    final details = MovieDetailLines.of(movie);
     final blocks = <Widget>[
       MovieTitleRow(movie.title),
+      if (details.isNotEmpty) MovieDetails(details),
       ..._idleBlocks(context),
       if (jumpScares.isNotEmpty) const SectionHeading(jumpScaresHeading),
       for (final jumpScare in jumpScares) JumpScareTile(jumpScare),

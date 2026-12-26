@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/formatting/detail_separator.dart';
 import 'package:scaredy_cat/ui/formatting/format_scare_count.dart';
 import 'package:scaredy_cat/ui/theme/app_radius.dart';
 
@@ -7,9 +8,6 @@ import 'package:scaredy_cat/ui/theme/app_radius.dart';
 /// anywhere on it.
 class MovieCard extends StatelessWidget {
   const MovieCard({required this.movie, required this.onTap, super.key});
-
-  static const _visibleSeparator = ' · ';
-  static const _spokenSeparator = ', ';
 
   final Movie movie;
   final VoidCallback onTap;
@@ -24,7 +22,7 @@ class MovieCard extends StatelessWidget {
     // One node with one label, so the visible separator is never read out.
     return Semantics(
       button: true,
-      label: [movie.title, ..._details].join(_spokenSeparator),
+      label: [movie.title, ..._details].join(DetailSeparator.spoken),
       onTap: onTap,
       excludeSemantics: true,
       child: _tile(Theme.of(context)),
@@ -40,7 +38,7 @@ class MovieCard extends StatelessWidget {
     ),
     title: Text(movie.title, style: theme.textTheme.titleLarge),
     subtitle: Text(
-      _details.join(_visibleSeparator),
+      _details.join(DetailSeparator.visible),
       style: theme.textTheme.bodyMedium?.copyWith(
         color: theme.colorScheme.onSurfaceVariant,
       ),
