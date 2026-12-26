@@ -111,7 +111,7 @@ Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks
 
 Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`JumpScareSchedule.end`; it sets the alert boundary to the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109).
 
-The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `JumpScareSchedule.progressAt`; widgets never subtract scare times or compare against the threshold (why: #105).
+The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `ProgressSpan`, which runs to `MovieEnd.time` when known and otherwise to the last jump scare; widgets never subtract scare times or compare against the threshold (why: #105, #132).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 

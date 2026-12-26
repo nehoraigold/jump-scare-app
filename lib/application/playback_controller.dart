@@ -10,6 +10,7 @@ import 'package:jump_scare_app/domain/movie.dart';
 import 'package:jump_scare_app/domain/movie_end.dart';
 import 'package:jump_scare_app/domain/playback_clock.dart';
 import 'package:jump_scare_app/domain/playback_range.dart';
+import 'package:jump_scare_app/domain/progress_span.dart';
 import 'package:jump_scare_app/domain/scare_countdown.dart';
 
 /// Lets a jump scare at 0:00:00 fire on the very first tick.
@@ -35,6 +36,7 @@ class PlaybackController extends ChangeNotifier {
   Movie? _movie;
   JumpScareSchedule _schedule = JumpScareSchedule.empty;
   MovieEnd _end = MovieEnd.unknown;
+  ProgressSpan _progressSpan = ProgressSpan.empty;
   Duration _checkedUntil = _beforeStart;
   bool _hasStarted = false;
   bool _isFinished = false;
@@ -42,7 +44,6 @@ class PlaybackController extends ChangeNotifier {
   Duration get elapsed => Duration(seconds: _clock.elapsed.inSeconds);
 
   bool get isPlaying => _clock.isRunning;
-
   bool get hasStarted => _hasStarted;
 
   PlaybackStatus get status {
@@ -61,7 +62,7 @@ class PlaybackController extends ChangeNotifier {
   }
 
   /// Whole seconds, like [elapsed], so the bar moves with the elapsed display.
-  double get progress => _schedule.progressAt(elapsed);
+  double get progress => _progressSpan.at(elapsed);
 
   void start() {
     if (_movie == null || _clock.isRunning || _isFinished) return;
@@ -87,9 +88,7 @@ class PlaybackController extends ChangeNotifier {
 
   // Whole seconds, so a button's state matches the time on screen.
   bool get canMoveBack => _canAdjust && _range.canMoveBack(elapsed);
-
   bool get canMoveForward => _canAdjust && _range.canMoveForward(elapsed);
-
   bool get _canAdjust => _hasStarted && !_isFinished;
 
   PlaybackRange get _range => PlaybackRange(end: _schedule.end);
@@ -114,6 +113,7 @@ class PlaybackController extends ChangeNotifier {
     _movie = movie;
     _schedule = JumpScareSchedule(movie.jumpScares);
     _end = MovieEnd(movie);
+    _progressSpan = ProgressSpan.of(movie);
     _resetSession();
     notifyListeners();
   }
