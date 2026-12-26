@@ -34,7 +34,7 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('AC-17: is text only and fits a phone at 2x text', (
+  testWidgets('AC-17: has no bitmap image and fits a phone at 2x text', (
     tester,
   ) async {
     await pumpComponent(tester, const AppHeader(), textScale: 2);

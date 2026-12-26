@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/logo_expression.dart';
+import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -24,6 +27,11 @@ class AboutScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const ScaredyCatLogo(
+              LogoExpression.normal,
+              size: AppSizes.logoHero,
+            ),
+            const SizedBox(height: AppSpacing.stackGap),
             Semantics(
               header: true,
               child: Text(heading, style: textTheme.headlineSmall),

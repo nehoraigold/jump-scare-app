@@ -1,0 +1,75 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/logo_expression.dart';
+import 'package:scaredy_cat/ui/components/scaredy_cat_logo.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+
+import '../../fakes/fake_asset_bundle.dart';
+import 'component_harness.dart';
+
+const _logo = ScaredyCatLogo(LogoExpression.normal, size: AppSizes.logoHero);
+
+void main() {
+  test('#159 AC-8: four expressions, each a bundled fur-chin asset', () async {
+    expect(LogoExpression.values, hasLength(4));
+    for (final expression in LogoExpression.values) {
+      expect(
+        expression.assetPath,
+        'assets/logo/scaredycat_${expression.name}_fur_chin.svg',
+      );
+      final svg = await rootBundle.loadString(expression.assetPath);
+      expect(svg, contains('<svg'));
+    }
+  });
+
+  test('#159 AC-15: the logo sizes are 40 and 120', () {
+    expect(AppSizes.logoMark, 40);
+    expect(AppSizes.logoHero, 120);
+  });
+
+  testWidgets('#159 AC-12: the box is size by size before the SVG loads', (
+    tester,
+  ) async {
+    await pumpComponent(tester, _logo);
+
+    expect(tester.getSize(find.byType(ScaredyCatLogo)), const Size(120, 120));
+  });
+
+  testWidgets('#159 AC-11: the logo adds no semantics node', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpComponent(tester, _logo);
+
+    expect(
+      find.descendant(
+        of: find.byType(ScaredyCatLogo),
+        matching: find.byWidgetPredicate(
+          (widget) => widget is ExcludeSemantics && widget.excluding,
+        ),
+      ),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel(RegExp('.')), findsNothing);
+    semantics.dispose();
+  });
+
+  testWidgets('#159 E-3: an unreadable SVG leaves an empty box, no error', (
+    tester,
+  ) async {
+    final garbage = FakeAssetBundle({
+      LogoExpression.normal.assetPath: utf8.encode('not an svg'),
+    });
+    await pumpComponent(
+      tester,
+      DefaultAssetBundle(bundle: garbage, child: _logo),
+    );
+    await tester.runAsync(() => Future<void>.delayed(Durations.long2));
+    await tester.pump();
+
+    expect(garbage.loadedKeys, contains(LogoExpression.normal.assetPath));
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(ScaredyCatLogo)), const Size(120, 120));
+  });
+}
