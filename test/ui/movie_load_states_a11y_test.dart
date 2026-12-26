@@ -1,12 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/components/logo_expression.dart';
 import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
 import 'package:scaredy_cat/ui/components/primary_action_button.dart';
 import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../fakes/fake_movie_reader.dart';
 import '../fakes/pending_movie_reader.dart';
+import 'find_logo.dart';
 import 'main_screen_harness.dart';
 
 final _network = MovieLoadFailureMessage.of(const MovieNetworkFailure());
@@ -25,7 +28,7 @@ bool _isExcludedFromSemantics(WidgetTester tester, Finder finder) => tester
     .any((widget) => widget.excluding);
 
 void main() {
-  testWidgets('AC-7: title and detail are one live region; icon is hidden', (
+  testWidgets('AC-7: title and detail are one live region; the cat is hidden', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -38,7 +41,8 @@ void main() {
         isLiveRegion: true,
       ),
     );
-    expect(_isExcludedFromSemantics(tester, find.byIcon(_network.icon)), true);
+    final cat = findLogo(LogoExpression.frustrated);
+    expect(_isExcludedFromSemantics(tester, cat), true);
     semantics.dispose();
   });
 
@@ -53,17 +57,15 @@ void main() {
     expect(size.height, greaterThanOrEqualTo(48));
   });
 
-  testWidgets('AC-9: loading shows a primary spinner and one muted line', (
+  testWidgets('AC-9, #159 AC-3: loading shows the peeking cat and one line', (
     tester,
   ) async {
     await tester.pumpWidget(MainScreenHarness(PendingMovieReader()));
-    final spinner = find.byType(CircularProgressIndicator);
-    final colors = Theme.of(tester.element(spinner)).colorScheme;
+    final cat = findLogo(LogoExpression.peeking, size: AppSizes.logoHero);
+    final colors = Theme.of(tester.element(cat)).colorScheme;
 
-    expect(
-      tester.widget<CircularProgressIndicator>(spinner).color,
-      colors.primary,
-    );
+    expect(cat, findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
     final texts = tester.widgetList<Text>(find.byType(Text)).toList();
     expect(texts, hasLength(1));
     expect(texts.single.data, MovieListLoadingView.message);
@@ -71,7 +73,7 @@ void main() {
     expect(find.byType(PrimaryActionButton), findsNothing);
   });
 
-  testWidgets('AC-10: the loading message is a live region, spinner hidden', (
+  testWidgets('AC-10: the loading message is a live region, the cat hidden', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -81,8 +83,8 @@ void main() {
       tester.getSemantics(find.text(MovieListLoadingView.message)),
       isSemantics(label: MovieListLoadingView.message, isLiveRegion: true),
     );
-    final spinner = find.byType(CircularProgressIndicator);
-    expect(_isExcludedFromSemantics(tester, spinner), true);
+    final cat = findLogo(LogoExpression.peeking);
+    expect(_isExcludedFromSemantics(tester, cat), true);
     semantics.dispose();
   });
 }
