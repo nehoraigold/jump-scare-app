@@ -42,6 +42,7 @@ class StatusCard extends StatelessWidget {
 
   Widget _content() => Column(
     key: ValueKey(stateKey),
+    mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [_MessageRow(message), ?action],
   );

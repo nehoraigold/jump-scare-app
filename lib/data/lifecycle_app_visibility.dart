@@ -8,7 +8,7 @@ import 'package:scaredy_cat/domain/app_visibility.dart';
 /// visible, so only hidden and later states count as off screen.
 class LifecycleAppVisibility implements AppVisibility {
   LifecycleAppVisibility({WidgetsBinding? binding})
-    : _isVisible = _isShown(
+    : _isVisible = isShown(
         (binding ?? WidgetsBinding.instance).lifecycleState,
       ) {
     _listener = AppLifecycleListener(
@@ -43,8 +43,8 @@ class LifecycleAppVisibility implements AppVisibility {
     _onChanged();
   }
 
-  // Null means the platform hasn't reported a state yet, as at launch.
-  static bool _isShown(AppLifecycleState? state) => switch (state) {
+  /// Null means the platform hasn't reported a state yet, as at launch.
+  static bool isShown(AppLifecycleState? state) => switch (state) {
     null || AppLifecycleState.resumed || AppLifecycleState.inactive => true,
     AppLifecycleState.hidden ||
     AppLifecycleState.paused ||
