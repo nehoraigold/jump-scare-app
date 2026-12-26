@@ -58,6 +58,19 @@ Future<PlaybackController> pumpInMaterialApp(
   return playback;
 }
 
+/// Pumps [widget] through [pumpInMaterialApp] and checks that it throws
+/// nothing, such as a layout overflow, and shows [visible].
+Future<void> expectRendersCleanly(
+  WidgetTester tester,
+  Widget widget,
+  Finder visible,
+) async {
+  await pumpInMaterialApp(tester, widget);
+
+  expect(tester.takeException(), isNull);
+  expect(visible, findsWidgets);
+}
+
 MovieSelection _ownedSelection() {
   final selection = MovieSelection();
   addTearDown(selection.dispose);

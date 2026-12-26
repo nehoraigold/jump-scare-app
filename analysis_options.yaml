@@ -10,6 +10,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # Written by tool/generate_coverage_imports.dart; its imports are unused
+    # on purpose.
+    - test/generated/**
   # Explicit errors, no silent failures: no implicit dynamic anywhere.
   language:
     strict-casts: true

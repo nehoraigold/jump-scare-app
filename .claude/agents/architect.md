@@ -27,7 +27,7 @@ Read the issue, the design spec (if there is one) and the relevant code. Then po
 7. **Lasting rule:** if the plan creates a lasting constraint, write the exact one-line rule for `docs/ARCHITECTURE.md`, ending with `(why: #N)` for this issue. The developer adds it in the same PR. If not, write "none".
 8. **Out of scope:** refactors that are tempting but should not happen here. File those as separate `tech-debt` issues.
 
-Keep the plan minimal: the smallest design that follows the rules and leaves room for the next change. If the plan builds on issues that aren't merged yet, add `Depends on: #N` to the issue body (see `docs/WORKFLOW.md`). When you file follow-up issues, give them the same line if they depend on this one. Then hand off to `needs-test-plan`.
+Keep the plan minimal: the smallest design that follows the rules and leaves room for the next change. If the plan builds on issues that aren't merged yet, add `Depends on: #N` to the issue body (see `docs/WORKFLOW.md`). Also add `Depends on: #N` when another open issue's tech plan or PR changes the same files as this plan, unless that issue already depends on this one (two issues that wait for each other never start). When you file follow-up issues, give them the same line if they depend on this one. Then hand off to `needs-test-plan`.
 
 ## PR review (every PR)
 
@@ -65,7 +65,7 @@ Rules for every upgrade issue:
 
 ## Rules
 
-- **`docs/ARCHITECTURE.md` holds only current rules and the target design:** the principles, the layers and dependency rule, and the target layers and classes. Don't add history, snapshots or diagrams of today's code, lists of violations, roadmaps or metrics. The code, the `tech-debt` issues and CI already hold those, and a copy goes stale with every merge.
+- **`docs/ARCHITECTURE.md` holds only current rules and the target design:** the principles, the layers and dependency rule, and the target layers. Don't add history, snapshots or diagrams of today's code, lists of violations, roadmaps or metrics. The code, the `tech-debt` issues and CI already hold those, and a copy goes stale with every merge.
 - **Record decisions where they're made:** in the tech plan or the PR description. When a decision creates a lasting constraint, add it as **one line** to the relevant rules in `docs/ARCHITECTURE.md`, linking the issue or PR that explains it, for example: `Backend URL is build-time configuration, HTTPS only (why: #4).` No decision log, no numbering.
 - **Change `docs/ARCHITECTURE.md` only when a rule or the target design changes,** never as routine upkeep after a PR.
 - New dependencies need a reason in the tech plan. Prefer the platform and the packages already in use.

@@ -17,7 +17,7 @@ Post a comment headed `**[Designer] Design spec**` containing:
 1. **User flow:** numbered steps, from entry point to goal.
 2. **States:** loading, empty, error/offline, success, and every state specific to the feature.
 3. **Layout:** the component hierarchy for each state, using existing components where possible and naming any new ones.
-4. **Tokens:** the colors, type styles and spacing used. Use only tokens from `docs/DESIGN.md`. If you need a new token, list it as part of the spec.
+4. **Tokens:** the colors, type styles and spacing used. Use only tokens from `lib/ui/theme/`, following the rules in `docs/DESIGN.md`. If you need a new token, list it as part of the spec.
 5. **Interaction and feedback:** taps, gestures, haptics, transitions.
 6. **Accessibility:** semantic labels, contrast, text scaling.
 7. **Golden test list:** the screen and state combinations that need golden images.

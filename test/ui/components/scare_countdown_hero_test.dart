@@ -6,6 +6,7 @@ import 'package:jump_scare_app/ui/theme/app_motion.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
+import '../material_app_harness.dart';
 import 'component_harness.dart';
 
 const _next = 'NEXT WARNING IN';
@@ -119,5 +120,13 @@ void main() {
       );
     }
     semantics.dispose();
+  });
+
+  testWidgets('AC-9: ScareCountdownHero', (tester) async {
+    await expectRendersCleanly(
+      tester,
+      const ScareCountdownHero(status: PlaybackStatus.playing, countdown: null),
+      find.text(ScareCountdownHero.noMoreLabel.toUpperCase()),
+    );
   });
 }

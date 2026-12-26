@@ -4,6 +4,7 @@ import 'package:jump_scare_app/ui/components/movie_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/scare_at.dart';
+import '../material_app_harness.dart';
 import 'component_harness.dart';
 
 final _threeScares = [for (var i = 1; i <= 3; i++) scareAt(seconds(i))];
@@ -109,5 +110,13 @@ void main() {
     expect(titleHeight, greaterThan(subtitleHeight * 1.5));
     final chevron = tester.getRect(find.byIcon(Icons.chevron_right_rounded));
     expect(chevron.right, lessThanOrEqualTo(phoneWidth));
+  });
+
+  testWidgets('AC-9: MovieCard', (tester) async {
+    await expectRendersCleanly(
+      tester,
+      MovieCard(movie: testMovie, onTap: () {}),
+      find.text(testMovie.title),
+    );
   });
 }

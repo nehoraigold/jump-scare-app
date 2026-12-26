@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jump_scare_app/ui/components/playback_progress.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../material_app_harness.dart';
 import 'component_harness.dart';
 
 const _elapsed = Duration(hours: 1, minutes: 2, seconds: 3);
@@ -42,5 +43,13 @@ void main() {
     final time = tester.getRect(find.text('1:02:03'));
     expect(time.top, greaterThanOrEqualTo(label.bottom));
     expect(time.right, lessThanOrEqualTo(200));
+  });
+
+  testWidgets('AC-9: PlaybackProgress', (tester) async {
+    await expectRendersCleanly(
+      tester,
+      const PlaybackProgress(progress: 0, elapsed: Duration.zero),
+      find.text('0:00:00'),
+    );
   });
 }

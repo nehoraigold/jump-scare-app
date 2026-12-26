@@ -48,6 +48,37 @@ void main() {
     expect(output.toString(), contains('no lines'));
   });
 
+  test('AC-9: import problems fail before a passing report is read', () {
+    final report = writeReport('SF:lib/a.dart\nDA:1,1\n');
+
+    final code = checkCoverageReport(
+      report,
+      output,
+      gate: _gate,
+      importProblems: ['No coverage imports at test/generated/x.dart'],
+    );
+
+    expect(code, 1);
+    expect(output.toString(), contains('No coverage imports at'));
+    expect(output.toString(), contains(regenerateHint));
+    expect(output.toString(), isNot(contains('Line coverage')));
+    expect(
+      regenerateHint,
+      'Run dart run tool/generate_coverage_imports.dart '
+      'before flutter test --coverage',
+    );
+  });
+
+  test('AC-12: an imported but untested file counts as 0% of the total', () {
+    final report = writeReport(
+      'SF:lib/tested.dart\nDA:1,1\nend_of_record\n'
+      'SF:lib/untested.dart\nDA:1,0\nDA:2,0\nend_of_record\n',
+    );
+
+    expect(check(report), 1);
+    expect(output.toString(), contains('33.3% (1/3)'));
+  });
+
   test('E-3: a report whose every file is excluded exits 1', () {
     final report = writeReport('SF:lib/a.g.dart\nDA:1,1\n');
 

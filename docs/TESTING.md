@@ -58,19 +58,20 @@ Every PR and every push to `main` runs:
 0. `flutter pub get --enforce-lockfile` (fails if `pubspec.lock` can't satisfy `pubspec.yaml` with the pinned SDK. It doesn't check the lockfile's `sdks:` section: step 5 does.)
 1. `dart format --set-exit-if-changed lib test tool`. Every top-level directory with committed Dart code must be in that list, and `test/tooling/format_scope_test.dart` enforces it.
 2. `flutter analyze` (no warnings)
-3. `flutter test --coverage`
-4. `dart run tool/check_coverage.dart` (the coverage gate, see below)
-5. Committed files are unchanged (`git status --porcelain` is empty). This fails if an earlier step rewrote or created a file, such as the lockfile's `sdks:` block or a Flutter migration of `analysis_options.yaml`.
+3. `dart run tool/generate_coverage_imports.dart` (writes the gitignored coverage imports test, see below)
+4. `flutter test --coverage`
+5. `dart run tool/check_coverage.dart` (the coverage gate, see below)
+6. Committed files are unchanged (`git status --porcelain` is empty). This fails if an earlier step rewrote or created a file, such as the lockfile's `sdks:` block or a Flutter migration of `analysis_options.yaml`.
 
 **Toolchain:** every workflow installs Flutter **3.50.4**, pinned in `.github/actions/setup-flutter/action.yml` (why: #13). To bump it, open one dedicated PR that changes the version in that action, runs `flutter pub get`, `flutter analyze` and `flutter test` locally on the new version (for example with `fvm spawn <version>`), commits every file the tools rewrite (`pubspec.lock`, and any migration such as `analysis_options.yaml`), and updates the version named here and in `CLAUDE.md`. `test/tooling/toolchain_pin_test.dart` fails if the docs and the action disagree.
 
-**Coverage gate:** after `flutter test --coverage`, CI runs `dart run tool/check_coverage.dart`, which fails when total line coverage of `lib/` is below `minimumLineCoveragePercent` in `tool/coverage/coverage_config.dart`, the only place it's defined. Run the same check locally:
+**Coverage gate:** after `dart run tool/generate_coverage_imports.dart` and `flutter test --coverage`, CI runs `dart run tool/check_coverage.dart`, which fails when total line coverage of `lib/` is below `minimumLineCoveragePercent` in `tool/coverage/coverage_config.dart`, the only place it's defined. Run the same check locally:
 
 ```bash
-flutter test --coverage && dart run tool/check_coverage.dart
+dart run tool/generate_coverage_imports.dart && flutter test --coverage && dart run tool/check_coverage.dart
 ```
 
-- **Every file counts.** `test/tooling/coverage_imports_test.dart` imports every library in `lib/`, so a file no test touches counts as 0% instead of dropping out of the total. That test fails, naming the line to add or remove, when a `lib/` file is added, moved or deleted without updating its imports. Files with no executable lines (interfaces, enums, constants) don't appear in the report and don't affect the total.
+- **Every file counts.** `dart run tool/generate_coverage_imports.dart` writes `test/generated/coverage_imports_test.dart`, which imports every measured library in `lib/`, so a file no test touches counts as 0% instead of dropping out of the total. The file is gitignored and excluded from analysis, so no PR edits a shared list. Before it reads the report, `tool/check_coverage.dart` checks that file against `lib/` and fails, naming each file and saying to regenerate, when it's missing or stale. Rerun the generator after adding, moving or deleting a `lib/` file; a stale copy that imports a deleted file also stops `flutter test` from compiling it. Files with no executable lines (interfaces, enums, constants) don't appear in the report and don't affect the total.
 - **Ratchet rule:** a PR that raises coverage raises the gate to the new floor (whole percent, rounded down) in the same PR. No PR lowers it. Lowering it needs the owner's approval through `needs-human`.
 - **Exclusions:** only generated code may be listed in `excludedFromCoverage` (paths relative to `lib/`), with the reason in the PR that adds it.
 

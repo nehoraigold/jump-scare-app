@@ -17,25 +17,32 @@ void main() {
     expect(_problems(imported: {'a.dart', 'b.dart'}), isEmpty);
   });
 
-  test('AC-7: a forgotten import names the line to add', () {
+  test('AC-13: a missing import names the file and says to regenerate', () {
     expect(_problems(imported: {'a.dart'}), [
-      "add import 'package:jump_scare_app/b.dart'; to the coverage test",
+      "the coverage imports lack 'b.dart': regenerate the coverage imports",
     ]);
   });
 
-  test('AC-7: a stale import of a deleted file fails', () {
+  test('AC-13: a stale import of a deleted file says to regenerate', () {
     expect(_problems(imported: {'a.dart', 'b.dart', 'gone.dart'}), [
-      "remove import 'package:jump_scare_app/gone.dart'; "
-          'from the coverage test',
+      "the coverage imports load unmeasured 'gone.dart': "
+          'regenerate the coverage imports',
     ]);
   });
 
   test('AC-7: an excluded file needs no import and must not have one', () {
     expect(_problems(imported: {'a.dart'}, excluded: ['b.dart']), isEmpty);
     expect(_problems(imported: {'a.dart', 'b.dart'}, excluded: ['b.dart']), [
-      "remove import 'package:jump_scare_app/b.dart'; "
-          'from the coverage test',
+      "the coverage imports load unmeasured 'b.dart': "
+          'regenerate the coverage imports',
     ]);
+  });
+
+  test('AC-13: no message asks for a hand edit of the coverage test', () {
+    final messages = _problems(imported: {'a.dart', 'gone.dart'}).join('\n');
+
+    expect(messages, contains('regenerate the coverage imports'));
+    expect(messages, isNot(contains('the coverage test')));
   });
 
   test('E-8: an exclusion that matches no lib file fails', () {

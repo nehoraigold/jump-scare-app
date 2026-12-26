@@ -11,7 +11,9 @@ flutter pub get
 dart format lib test tool            # CI fails on unformatted code
 flutter analyze                      # CI fails on any warning
 flutter test                         # all tests
+dart run tool/generate_coverage_imports.dart   # before flutter test --coverage: imports every lib/ file
 flutter test --coverage              # writes coverage/lcov.info
+dart run tool/check_coverage.dart    # the coverage gate CI runs
 flutter test --update-goldens        # only when a UI change is intended and approved
 flutter run -d chrome                # run the web build locally with the bundled movie data (no backend)
 flutter run -d chrome --dart-define=BACKEND_URL=https://<host>/   # run the web build against a backend (HTTPS required)
