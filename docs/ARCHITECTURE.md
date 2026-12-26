@@ -95,6 +95,8 @@ State holders in `application/` are `ChangeNotifier`s exposed with `provider`, a
 
 Widgets in lib/ui/components/ take data and callbacks through their constructors and never read providers; only screens watch state holders (why: #51).
 
+The now-playing bar appears only through NowPlayingSlot, the one widget outside screens/ that watches state holders, which AppShell shows above the navigation bar; the playing movie's screen never shows it (why: #70).
+
 Headings shown in upper case use CapsHeading, and other upper-case text uses CapsText, the one place that upper-cases visible text and keeps the written text as the semantics label (why: #115).
 
 Full-screen loading, error and empty states are built with StatusView, and movie-load failure copy lives only in MovieLoadFailureMessage (why: #107).
@@ -116,6 +118,8 @@ Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wa
 Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`JumpScareSchedule.end`; it sets the alert boundary to the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109).
 
 The time to the next jump scare and whether it is imminent come only from `ScareCountdown`, and timer progress only from `ProgressSpan`, which runs to `MovieEnd.time` when known and otherwise to the last jump scare; widgets never subtract scare times or compare against the threshold (why: #105, #132).
+
+The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 

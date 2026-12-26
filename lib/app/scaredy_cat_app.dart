@@ -17,6 +17,7 @@ import 'package:scaredy_cat/domain/tap_feedback.dart';
 import 'package:scaredy_cat/ui/app_name.dart';
 import 'package:scaredy_cat/ui/app_shell.dart';
 import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
+import 'package:scaredy_cat/ui/navigation/now_playing_slot.dart';
 import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 class ScaredyCatApp extends StatelessWidget {
@@ -84,7 +85,10 @@ class ScaredyCatApp extends StatelessWidget {
       child: MaterialApp(
         title: appName,
         theme: AppTheme.build(),
-        home: AppShell(destinations: appDestinations),
+        home: AppShell(
+          destinations: appDestinations,
+          aboveNavigationBar: const NowPlayingSlot(),
+        ),
       ),
     );
   }

@@ -1,0 +1,67 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/application/playback_phase.dart';
+import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
+
+import '../../fakes/scare_at.dart';
+import '../navigation/now_playing_harness.dart';
+import 'golden_frame.dart';
+import 'golden_test_case.dart';
+
+// Tall enough for the bar at 2x text, where the label wraps.
+const _surfaceSize = Size(360, 200);
+const _title = 'The Conjuring';
+
+ScareCountdown _left(int value) =>
+    ScareCountdown.until(seconds(value), elapsed: Duration.zero);
+
+final _cases = <String, (PlaybackPhase, ScareCountdown?, String, double)>{
+  'playing': (PlaybackPhase.counting, _left(125), _title, 1),
+  'imminent': (PlaybackPhase.imminent, _left(7), _title, 1),
+  'paused': (PlaybackPhase.paused, _left(125), _title, 1),
+  'no_more_warnings': (PlaybackPhase.noMoreWarnings, null, _title, 1),
+  'finished': (PlaybackPhase.finished, null, _title, 1),
+  'long_title': (
+    PlaybackPhase.counting,
+    _left(3725),
+    'The Texas Chainsaw Massacre: The Beginning of the End',
+    1,
+  ),
+  'playing_2x': (PlaybackPhase.counting, _left(125), _title, 2),
+};
+
+Widget _atBottom(Widget bar) =>
+    Align(alignment: Alignment.bottomCenter, child: bar);
+
+void main() {
+  for (final MapEntry(key: name, value: (phase, countdown, title, scale))
+      in _cases.entries) {
+    testGolden(
+      'G-1, G-2: the now-playing bar, $name',
+      goldenFile: 'goldens/components/now_playing_bar_$name.png',
+      surface: _surfaceSize,
+      pumpState: (tester) => tester.pumpWidget(
+        GoldenFrame(
+          _atBottom(
+            NowPlayingBar(
+              title: title,
+              phase: phase,
+              countdown: countdown,
+              onTap: () {},
+            ),
+          ),
+          textScale: scale,
+        ),
+      ),
+    );
+  }
+
+  testGolden(
+    'G-3: the movie list with the bar above the nav bar',
+    goldenFile: 'goldens/movies_list_now_playing.png',
+    pumpState: (tester) async {
+      await playThenLeave(tester);
+      await tester.pumpAndSettle();
+    },
+  );
+}
