@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/components/caps_text.dart';
+import 'package:scaredy_cat/ui/components/floating_surface.dart';
 import 'package:scaredy_cat/ui/components/now_playing_value.dart';
 import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
 import 'package:scaredy_cat/ui/formatting/playback_phase_label.dart';
@@ -69,35 +70,35 @@ class _NowPlayingBarState extends State<NowPlayingBar> {
     return 'Now playing: ${widget.title}. $state. Opens the movie.';
   }
 
+  // The bar owns its margin, so a hidden bar leaves no gap behind.
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: _semanticsLabel,
-    onTap: widget.onTap,
-    excludeSemantics: true,
-    child: _surface(Theme.of(context).colorScheme),
-  );
-
-  Widget _surface(ColorScheme scheme) => Material(
-    color: scheme.surfaceContainer,
-    shape: Border(top: BorderSide(color: scheme.outline)),
-    child: InkWell(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.screenEdge,
+      AppSpacing.floatingBarGap,
+      AppSpacing.screenEdge,
+      AppSpacing.floatingBarGap,
+    ),
+    child: Semantics(
+      button: true,
+      label: _semanticsLabel,
       onTap: widget.onTap,
-      enableFeedback: false,
-      splashFactory: NoSplash.splashFactory,
-      highlightColor: scheme.surfaceContainerHighest,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          minHeight: AppSizes.nowPlayingBarHeight,
+      excludeSemantics: true,
+      child: FloatingSurface(
+        onTap: widget.onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppSizes.nowPlayingBarHeight,
+          ),
+          child: _content(Theme.of(context).colorScheme),
         ),
-        child: _content(scheme),
       ),
     ),
   );
 
   Widget _content(ColorScheme scheme) => Padding(
     padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.screenEdge,
+      horizontal: AppSpacing.md,
       vertical: AppSpacing.xs,
     ),
     child: Row(

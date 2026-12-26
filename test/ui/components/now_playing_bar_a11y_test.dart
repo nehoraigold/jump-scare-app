@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_status.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
+import 'package:scaredy_cat/ui/components/floating_surface.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
 import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
@@ -21,6 +22,19 @@ final _states = <String, (PlaybackStatus, ScareCountdown?)>{
   'no more warnings': (PlaybackStatus.playing, null),
   'finished': (PlaybackStatus.finished, null),
 };
+
+final _card = find.byType(FloatingSurface);
+
+EdgeInsets _margins(WidgetTester tester) {
+  final bar = tester.getRect(find.byType(NowPlayingBar));
+  final card = tester.getRect(_card);
+  return EdgeInsets.fromLTRB(
+    card.left - bar.left,
+    card.top - bar.top,
+    bar.right - card.right,
+    bar.bottom - card.bottom,
+  );
+}
 
 void main() {
   testWidgets('AC-12: the bar is one button node with the full label', (
@@ -63,19 +77,48 @@ void main() {
     expect(announced, ['Jump scare now']);
   });
 
-  testWidgets('AC-13: the whole bar is a full-width target of 56 dp+', (
+  testWidgets('AC-13: the card is a 320 x 56 dp+ target inside its margins', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpBar(tester, PlaybackStatus.playing, secondsLeft(125));
+
+    final card = tester.getRect(_card);
+    expect(card.width, greaterThanOrEqualTo(phoneWidth - 2 * 20));
+    expect(card.height, greaterThanOrEqualTo(AppSizes.nowPlayingBarHeight));
+    expect(_margins(tester), const EdgeInsets.fromLTRB(20, 12, 20, 12));
+    final node = tester.getSemantics(find.bySemanticsLabel(_playingLabel));
+    expect(node.rect.size, card.size);
+    semantics.dispose();
+  });
+
+  testWidgets('AC-13: tapping in a margin does nothing', (tester) async {
+    var taps = 0;
+    await pumpBar(
+      tester,
+      PlaybackStatus.playing,
+      secondsLeft(125),
+      onTap: () => taps++,
+    );
+    final bar = tester.getRect(find.byType(NowPlayingBar));
+
+    for (final point in [
+      bar.topLeft + const Offset(10, 30),
+      bar.topCenter + const Offset(0, 6),
+      bar.bottomCenter - const Offset(0, 6),
+      bar.topRight + const Offset(-10, 30),
+    ]) {
+      await tester.tapAt(point);
+    }
+
+    expect(taps, 0);
+  });
+
+  testWidgets('AC-13: at 2x text the card grows, margins stay, no overflow', (
     tester,
   ) async {
     await pumpBar(tester, PlaybackStatus.playing, secondsLeft(125));
-
-    final size = tester.getSize(find.byType(NowPlayingBar));
-    expect(size.width, phoneWidth);
-    expect(size.height, greaterThanOrEqualTo(AppSizes.nowPlayingBarHeight));
-  });
-
-  testWidgets('AC-13: at 2x text it grows without overflow', (tester) async {
-    await pumpBar(tester, PlaybackStatus.playing, secondsLeft(125));
-    final normalHeight = tester.getSize(find.byType(NowPlayingBar)).height;
+    final normalHeight = tester.getSize(_card).height;
 
     await pumpBar(
       tester,
@@ -85,10 +128,8 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
-    expect(
-      tester.getSize(find.byType(NowPlayingBar)).height,
-      greaterThan(normalHeight),
-    );
+    expect(tester.getSize(_card).height, greaterThan(normalHeight));
+    expect(_margins(tester), const EdgeInsets.fromLTRB(20, 12, 20, 12));
     expect(tester.widget<Text>(find.text(barTitle)).maxLines, 1);
   });
 

@@ -123,6 +123,8 @@ The time to the next jump scare and whether it is imminent come only from `Scare
 
 The timer's phase comes only from PlaybackPhase.of and its label only from PlaybackPhaseLabel, so the countdown hero and the now-playing bar always agree (why: #70).
 
+Shadows come only from AppElevation, used only by FloatingSurface; ColorScheme.shadow stays transparent so Material widgets never cast default shadows (why: #70).
+
 Whether a movie is over comes only from `MovieEnd`: its optional runtime, never earlier than the last jump scare, and a movie with no runtime never finishes on its own (why: #106).
 
 ## System

@@ -2,14 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scaredy_cat/application/playback_phase.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 import 'package:scaredy_cat/ui/components/now_playing_bar.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import '../../fakes/scare_at.dart';
 import '../navigation/now_playing_harness.dart';
 import 'golden_frame.dart';
 import 'golden_test_case.dart';
 
-// Tall enough for the bar at 2x text, where the label wraps.
-const _surfaceSize = Size(360, 200);
+// Tall enough for the bar and its margins at 2x text, where the label wraps.
+const _surfaceSize = Size(360, 240);
 const _title = 'The Conjuring';
 
 ScareCountdown _left(int value) =>
@@ -30,8 +31,11 @@ final _cases = <String, (PlaybackPhase, ScareCountdown?, String, double)>{
   'playing_2x': (PlaybackPhase.counting, _left(125), _title, 2),
 };
 
-Widget _atBottom(Widget bar) =>
-    Align(alignment: Alignment.bottomCenter, child: bar);
+// Padded below the bar's own margin, so the shadow isn't cut off.
+Widget _atBottom(Widget bar) => Padding(
+  padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+  child: Align(alignment: Alignment.bottomCenter, child: bar),
+);
 
 void main() {
   for (final MapEntry(key: name, value: (phase, countdown, title, scale))
