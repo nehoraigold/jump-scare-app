@@ -179,6 +179,8 @@ flowchart TB
 
 Flutter is pinned to one exact version in `.github/actions/setup-flutter/action.yml`, which every workflow uses. CI runs `flutter pub get --enforce-lockfile`, and bumps follow "Toolchain" in `docs/TESTING.md` (why: #13).
 
+Android build tooling (Gradle, AGP, Kotlin, the Java target) follows the pinned Flutter's app template, each version set in one Gradle file, and moves with every Flutter bump (why: #151).
+
 CI fails when line coverage of all of `lib/` falls below the ratcheting gate in `tool/coverage/coverage_config.dart`. Every `lib/` file counts, untested ones as 0% through the generated coverage imports, and only generated code may be excluded (why: #17).
 
 Shared docs and tests never list every file, class, component, screen or token: tests scan folders, coverage imports are generated (`test/generated/`, gitignored) and checked by `tool/check_coverage.dart`, and docs hold purpose and rules while values stay in code (why: #126).
