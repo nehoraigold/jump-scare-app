@@ -38,19 +38,24 @@ void main() {
     expect(rig.controller.status, PlaybackStatus.finished);
   });
 
-  test('AC-15: a jump past a scare and the runtime alerts, then finishes', () {
-    final rig = PlaybackRig(
-      movieWithScaresAt('A', [seconds(30)], runtime: seconds(60)),
-    )..playThrough([seconds(10), seconds(90)]);
+  // Since #69 a scare more than DueJumpScare.lateLimit in the past gets no
+  // alert, so a jump past the runtime only finishes the movie.
+  test(
+    'AC-15: a jump past a scare and the runtime finishes, no late alert',
+    () {
+      final rig = PlaybackRig(
+        movieWithScaresAt('A', [seconds(30)], runtime: seconds(60)),
+      )..playThrough([seconds(10), seconds(90)]);
 
-    expect(rig.warnedTimes, [seconds(30)]);
-    expect(rig.controller.status, PlaybackStatus.finished);
+      expect(rig.alert.warned, isEmpty);
+      expect(rig.controller.status, PlaybackStatus.finished);
 
-    rig.clock
-      ..tickAt(seconds(120))
-      ..emitTick();
-    expect(rig.warnedTimes, [seconds(30)]);
-  });
+      rig.clock
+        ..tickAt(seconds(120))
+        ..emitTick();
+      expect(rig.alert.warned, isEmpty);
+    },
+  );
 
   test('AC-16: finishing notifies listeners once', () {
     final rig = PlaybackRig(movieWithScaresAt('A', [], runtime: seconds(2)))

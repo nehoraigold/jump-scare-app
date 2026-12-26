@@ -108,7 +108,7 @@ Every jump scare vibration (the alert and the haptic test) goes through the Hapt
 
 Jump scare order is known only to JumpScareSchedule; UI lists scares through JumpScareSchedule.inTimeOrder, never in payload order (why: #23).
 
-Elapsed playback time comes from a monotonic clock behind `PlaybackClock`. Ticks only trigger re-evaluation, and `PlaybackController` alerts for every jump scare crossed since its last check (why: #5).
+Elapsed playback time comes from a monotonic clock behind PlaybackClock, plus wall-clock time the device slept or the app was suspended while running. Ticks only trigger re-evaluation, and PlaybackController warns once for the scares crossed since its last check, but never for one more than DueJumpScare.lateLimit in the past (why: #5, #69).
 
 Moving playback goes only through `PlaybackController.adjustBy`, clamped by `PlaybackRange` to 0..`JumpScareSchedule.end`; it sets the alert boundary to the new position, so scares at or before it never alert and scares after it alert once when reached (why: #109).
 

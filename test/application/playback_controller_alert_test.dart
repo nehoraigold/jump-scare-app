@@ -38,10 +38,12 @@ void main() {
     expect(rig.warnedTimes, [seconds(5)]);
   });
 
-  test('AC-15: a late tick that jumps past a scare still fires it', () {
+  // #69 limits this to DueJumpScare.lateLimit: a warning further past the
+  // scare is a false cue (playback_controller_sleep_test.dart, AC-7).
+  test('AC-15: a late tick within lateLimit of a scare still fires it', () {
     final rig = PlaybackRig(movieWithScaresAt('A', [seconds(5)]));
 
-    rig.playThrough([seconds(3), seconds(8)]);
+    rig.playThrough([seconds(3), seconds(6)]);
 
     expect(rig.warnedTimes, [seconds(5)]);
   });

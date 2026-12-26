@@ -1,9 +1,10 @@
 import 'dart:async';
 
-import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaredy_cat/data/timer_playback_clock.dart';
+
+import '../fakes/fake_device_time.dart';
 
 const _interval = Duration(milliseconds: 250);
 
@@ -12,7 +13,7 @@ void _inFakeTime(
 ) {
   fakeAsync((async) {
     final playbackClock = TimerPlaybackClock(
-      stopwatch: clock.stopwatch(),
+      stopwatch: FakeDeviceTime().stopwatch(),
       tickInterval: _interval,
     );
     body(async, playbackClock);

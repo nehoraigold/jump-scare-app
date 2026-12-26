@@ -79,6 +79,7 @@ void main() {
     ).single;
     final app = await startWatching(tester, decoded);
 
+    await tickTo(tester, app, const Duration(seconds: 5));
     await tickTo(tester, app, const Duration(hours: 10));
 
     expect(app.alert.warned, hasLength(1));
