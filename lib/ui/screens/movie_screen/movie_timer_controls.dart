@@ -1,14 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/semantics.dart';
-
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/domain/tap_feedback.dart';
-import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
-import 'package:jump_scare_app/ui/components/playback_control.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
+import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The timer's pinned bottom block: the adjust row above the play/pause
 /// control. Each tap gets the light tap haptic, and moving the time also

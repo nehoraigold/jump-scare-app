@@ -1,9 +1,9 @@
-import 'package:jump_scare_app/ui/components/app_header.dart';
-import 'package:jump_scare_app/ui/components/playback_control.dart';
-import 'package:jump_scare_app/ui/components/primary_action_button.dart';
-import 'package:jump_scare_app/ui/components/secondary_action_button.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_header.dart';
+import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/secondary_action_button.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 import 'golden_frame.dart';
 import 'golden_test_case.dart';

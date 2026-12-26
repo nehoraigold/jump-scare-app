@@ -1,7 +1,7 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/application/haptic_check_controller.dart';
-import 'package:jump_scare_app/application/haptic_check_status.dart';
+import 'package:scaredy_cat/application/haptic_check_controller.dart';
+import 'package:scaredy_cat/application/haptic_check_status.dart';
 
 import '../fakes/recording_haptic_device.dart';
 

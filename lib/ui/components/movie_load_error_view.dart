@@ -1,9 +1,9 @@
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/ui/components/primary_action_button.dart';
-import 'package:jump_scare_app/ui/components/status_view.dart';
-import 'package:jump_scare_app/ui/formatting/movie_load_failure_message.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/components/primary_action_button.dart';
+import 'package:scaredy_cat/ui/components/status_view.dart';
+import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 class MovieLoadErrorView extends StatelessWidget {
   const MovieLoadErrorView(this.failure, {required this.onRetry, super.key});

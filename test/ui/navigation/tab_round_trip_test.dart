@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/ui/app_shell.dart';
-import 'package:jump_scare_app/ui/components/movie_card.dart';
-import 'package:jump_scare_app/ui/components/movie_load_error_view.dart';
-import 'package:jump_scare_app/ui/navigation/app_destination.dart';
-import 'package:jump_scare_app/ui/navigation/movie_route.dart';
-import 'package:jump_scare_app/ui/screens/movie_screen.dart';
-import 'package:jump_scare_app/ui/screens/movies_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/ui/app_shell.dart';
+import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+import 'package:scaredy_cat/ui/navigation/app_destination.dart';
+import 'package:scaredy_cat/ui/navigation/movie_route.dart';
+import 'package:scaredy_cat/ui/screens/movie_screen.dart';
+import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
 import '../../fakes/sample_movies.dart';
 import '../app_harness.dart';

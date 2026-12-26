@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/adjust_time_button.dart';
-import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
+import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
 
 import 'component_harness.dart';
 

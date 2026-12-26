@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/domain/tap_feedback.dart';
-import 'package:jump_scare_app/ui/app_shell.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/ui/app_shell.dart';
 
 import '../fakes/recording_tap_feedback.dart';
 import '../fakes/sample_movies.dart';

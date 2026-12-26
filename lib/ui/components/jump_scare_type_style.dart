@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/domain/jump_scare_type.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/domain/jump_scare_type.dart';
 
 /// How a jump scare type looks: always a label and an icon, never color alone.
 final class JumpScareTypeStyle {

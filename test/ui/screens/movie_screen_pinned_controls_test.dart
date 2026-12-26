@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/adjust_time_button.dart';
-import 'package:jump_scare_app/ui/components/adjust_time_row.dart';
-import 'package:jump_scare_app/ui/components/playback_control.dart';
-import 'package:jump_scare_app/ui/components/scare_countdown_hero.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
+import 'package:scaredy_cat/ui/components/adjust_time_row.dart';
+import 'package:scaredy_cat/ui/components/playback_control.dart';
+import 'package:scaredy_cat/ui/components/scare_countdown_hero.dart';
 
 import '../../fakes/scare_at.dart';
 import 'movie_timer_harness.dart';

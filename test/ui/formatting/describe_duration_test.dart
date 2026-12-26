@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/formatting/describe_duration.dart';
+import 'package:scaredy_cat/ui/formatting/describe_duration.dart';
 
 void main() {
   test('AC-8: says the time in words, singular and plural', () {

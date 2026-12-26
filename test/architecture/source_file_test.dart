@@ -68,7 +68,7 @@ void main() {
       'dart:async',
       'package:provider/provider.dart',
       '../domain/x.dart',
-      'package:jump_scare_app/application/y.dart',
+      'package:scaredy_cat/application/y.dart',
     ]);
 
     expect(file.importedLayers, [Layer.domain, Layer.application]);

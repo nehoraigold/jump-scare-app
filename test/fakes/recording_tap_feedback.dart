@@ -1,4 +1,4 @@
-import 'package:jump_scare_app/domain/tap_feedback.dart';
+import 'package:scaredy_cat/domain/tap_feedback.dart';
 
 /// Counts confirmed taps.
 class RecordingTapFeedback implements TapFeedback {

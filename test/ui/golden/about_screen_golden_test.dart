@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/screens/about_screen.dart';
+import 'package:scaredy_cat/ui/screens/about_screen.dart';
 
 import '../app_harness.dart';
 import 'golden_test_case.dart';

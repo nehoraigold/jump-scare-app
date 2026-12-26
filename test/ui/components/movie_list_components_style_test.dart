@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/movie_card.dart';
-import 'package:jump_scare_app/ui/components/movie_search_field.dart';
-import 'package:jump_scare_app/ui/components/section_heading.dart';
-import 'package:jump_scare_app/ui/theme/app_radius.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/movie_card.dart';
+import 'package:scaredy_cat/ui/components/movie_search_field.dart';
+import 'package:scaredy_cat/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
 
 import '../../fakes/sample_movies.dart';
 import 'component_harness.dart';

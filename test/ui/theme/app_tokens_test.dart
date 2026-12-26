@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/theme/app_colors.dart';
-import 'package:jump_scare_app/ui/theme/app_motion.dart';
-import 'package:jump_scare_app/ui/theme/app_radius.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_colors.dart';
+import 'package:scaredy_cat/ui/theme/app_motion.dart';
+import 'package:scaredy_cat/ui/theme/app_radius.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 const _palette = {
   'background': (AppColors.background, Color(0xFF08090D)),

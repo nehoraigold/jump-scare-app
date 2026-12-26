@@ -1,6 +1,6 @@
-import 'package:jump_scare_app/domain/haptic_device.dart';
-import 'package:jump_scare_app/domain/jump_scare.dart';
-import 'package:jump_scare_app/domain/jump_scare_alert.dart';
+import 'package:scaredy_cat/domain/haptic_device.dart';
+import 'package:scaredy_cat/domain/jump_scare.dart';
+import 'package:scaredy_cat/domain/jump_scare_alert.dart';
 
 /// Vibrates the device at each jump scare.
 class HapticJumpScareAlert implements JumpScareAlert {

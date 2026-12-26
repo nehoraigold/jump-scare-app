@@ -1,8 +1,8 @@
-import 'package:jump_scare_app/ui/components/adjust_time_button.dart';
-import 'package:jump_scare_app/ui/formatting/format_duration.dart';
-import 'package:jump_scare_app/ui/theme/app_sizes.dart';
-import 'package:jump_scare_app/ui/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/adjust_time_button.dart';
+import 'package:scaredy_cat/ui/formatting/format_duration.dart';
+import 'package:scaredy_cat/ui/theme/app_sizes.dart';
+import 'package:scaredy_cat/ui/theme/app_spacing.dart';
 
 /// The adjust-time buttons, minus on the left and plus on the right like a
 /// timeline. They wrap to two rows of two when large text no longer fits.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/theme/app_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/theme/app_color_scheme.dart';
 
 import 'contrast_ratio.dart';
 

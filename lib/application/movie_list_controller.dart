@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:jump_scare_app/application/movie_list_state.dart';
-import 'package:jump_scare_app/domain/movie_load_failure.dart';
-import 'package:jump_scare_app/domain/movie_reader.dart';
+import 'package:scaredy_cat/application/movie_list_state.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movie_reader.dart';
 
 class MovieListController extends ChangeNotifier {
   MovieListController(this._reader);

@@ -1,22 +1,22 @@
 import 'dart:async';
 
-import 'package:jump_scare_app/application/movie_list_controller.dart';
-import 'package:jump_scare_app/application/movie_selection.dart';
-import 'package:jump_scare_app/application/playback_controller.dart';
-import 'package:jump_scare_app/domain/haptic_device.dart';
-import 'package:jump_scare_app/domain/jump_scare_alert.dart';
-import 'package:jump_scare_app/domain/movie_reader.dart';
-import 'package:jump_scare_app/domain/playback_clock.dart';
-import 'package:jump_scare_app/domain/tap_feedback.dart';
-import 'package:jump_scare_app/ui/app_name.dart';
-import 'package:jump_scare_app/ui/app_shell.dart';
-import 'package:jump_scare_app/ui/navigation/app_destinations.dart';
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/movie_list_controller.dart';
+import 'package:scaredy_cat/application/movie_selection.dart';
+import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/haptic_device.dart';
+import 'package:scaredy_cat/domain/jump_scare_alert.dart';
+import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/domain/playback_clock.dart';
+import 'package:scaredy_cat/domain/tap_feedback.dart';
+import 'package:scaredy_cat/ui/app_name.dart';
+import 'package:scaredy_cat/ui/app_shell.dart';
+import 'package:scaredy_cat/ui/navigation/app_destinations.dart';
+import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
-class JumpScareApp extends StatelessWidget {
-  const JumpScareApp({
+class ScaredyCatApp extends StatelessWidget {
+  const ScaredyCatApp({
     required this.movieReader,
     required this.createPlaybackClock,
     required this.jumpScareAlert,

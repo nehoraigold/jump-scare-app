@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:jump_scare_app/data/http_movie_reader.dart';
+import 'package:scaredy_cat/data/http_movie_reader.dart';
 
 /// Builds [HttpMovieReader]s over a [MockClient], so no test touches the
 /// network.

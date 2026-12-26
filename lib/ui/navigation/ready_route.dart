@@ -1,9 +1,9 @@
-import 'package:jump_scare_app/application/haptic_check_controller.dart';
-import 'package:jump_scare_app/domain/haptic_device.dart';
-import 'package:jump_scare_app/domain/movie.dart';
-import 'package:jump_scare_app/ui/screens/ready_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:scaredy_cat/application/haptic_check_controller.dart';
+import 'package:scaredy_cat/domain/haptic_device.dart';
+import 'package:scaredy_cat/domain/movie.dart';
+import 'package:scaredy_cat/ui/screens/ready_screen.dart';
 
 /// The page between a movie and its timer, pushed over the Movie screen.
 ///

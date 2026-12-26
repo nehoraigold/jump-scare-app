@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/app_header.dart';
-import 'package:jump_scare_app/ui/components/caps_heading.dart';
-import 'package:jump_scare_app/ui/components/section_heading.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/components/app_header.dart';
+import 'package:scaredy_cat/ui/components/caps_heading.dart';
+import 'package:scaredy_cat/ui/components/section_heading.dart';
 
 import 'component_harness.dart';
 

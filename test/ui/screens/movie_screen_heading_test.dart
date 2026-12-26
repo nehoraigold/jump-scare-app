@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/components/section_heading.dart';
+import 'package:scaredy_cat/ui/components/section_heading.dart';
 
 import '../../fakes/scare_at.dart';
 import '../app_harness.dart';

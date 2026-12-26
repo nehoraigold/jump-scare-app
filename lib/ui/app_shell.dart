@@ -1,5 +1,5 @@
-import 'package:jump_scare_app/ui/navigation/app_destination.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scaredy_cat/ui/navigation/app_destination.dart';
 
 /// The root page: the selected tab's screen above a bottom navigation bar.
 class AppShell extends StatefulWidget {

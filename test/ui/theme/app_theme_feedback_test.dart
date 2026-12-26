@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jump_scare_app/ui/theme/app_theme.dart';
+import 'package:scaredy_cat/ui/theme/app_theme.dart';
 
 void main() {
   test('AC-3: the theme turns off tap feedback everywhere it can', () {

@@ -23,10 +23,10 @@ void main() {
     }
   });
 
-  test('AC-11: JumpScareApp and AppShell exist', () {
-    final appRoot = _read('lib/app/jump_scare_app.dart');
+  test('AC-11: ScaredyCatApp and AppShell exist', () {
+    final appRoot = _read('lib/app/scaredy_cat_app.dart');
 
-    expect(appRoot, contains('class JumpScareApp '));
+    expect(appRoot, contains('class ScaredyCatApp '));
     expect(_read(_shell), contains('class AppShell '));
   });
 

@@ -27,6 +27,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 ### Clean code
 
 - **Names say what things are and do.** `PlaybackClock.elapsed`, not `currTime`. Booleans read as questions: `isPlaying`. Avoid abbreviations.
+  - The app is named ScaredyCat in anything people see (from lib/ui/app_name.dart in Dart code), scaredy_cat for the Dart package and binary names, and com.nehoraigold.scaredycat for bundle and application IDs; "jump scare" is only a domain term (why: #127).
 - **Small functions:** about 20 lines or fewer, one level of abstraction each, three parameters or fewer (use a parameter object beyond that).
 - **Small files:** 150 lines or fewer (checked by test), **one public type per file**, with the file named after the type (`playback_clock.dart` → `PlaybackClock`).
 - **Minimal comments.** Code explains *what*; a comment may explain *why* when the reason isn't obvious. No commented-out code, no `TODO`s without an issue number, no doc comments that restate the name.
@@ -44,7 +45,7 @@ Every piece of knowledge has one home. Formatting, parsing, constants, theme val
 The lint baseline is `flutter_lints` 6 (`lints` 6.x `recommended` plus the Flutter rules), included from `analysis_options.yaml` (why: #16). Fix findings in code; never add `// ignore:` lines or disable a rule without a tech plan.
 
 - `analysis_options.yaml` enables the strict analyzer modes and a rule list grouped by the standard each rule enforces; correctness and future rules are errors, and rules are added or dropped only through a tech plan (why: #22).
-- Code under `lib/` is always imported as `package:jump_scare_app/...`, so layer checks match one form (why: #22).
+- Code under `lib/` is always imported as `package:scaredy_cat/...`, so layer checks match one form (why: #22).
 - A `TODO` is written `// TODO(#N): ...` and the architecture test rejects any other form (why: #22).
 
 | Standard | Enforced by |

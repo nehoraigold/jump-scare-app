@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:jump_scare_app/app/movie_reader_factory.dart';
-import 'package:jump_scare_app/data/bundled_movie_reader.dart';
-import 'package:jump_scare_app/data/http_movie_reader.dart';
-import 'package:jump_scare_app/domain/movie_reader.dart';
+import 'package:scaredy_cat/app/movie_reader_factory.dart';
+import 'package:scaredy_cat/data/bundled_movie_reader.dart';
+import 'package:scaredy_cat/data/http_movie_reader.dart';
+import 'package:scaredy_cat/domain/movie_reader.dart';
 
 import '../fakes/fake_asset_bundle.dart';
 
