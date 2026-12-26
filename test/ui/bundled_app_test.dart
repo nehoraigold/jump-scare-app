@@ -7,10 +7,13 @@ import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
 import 'package:scaredy_cat/ui/formatting/movie_load_failure_message.dart';
 import 'package:scaredy_cat/ui/screens/movies_screen.dart';
 
+import '../fakes/fake_app_visibility.dart';
 import '../fakes/fake_asset_bundle.dart';
+import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/mock_backend.dart';
 import '../fakes/movie_payloads.dart';
+import '../fakes/recording_background_warning_scheduler.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
 import '../fakes/recording_tap_feedback.dart';
@@ -21,6 +24,9 @@ ScaredyCatApp _app(MovieReader movieReader) => ScaredyCatApp(
   jumpScareAlert: RecordingJumpScareAlert(),
   hapticDevice: RecordingHapticDevice(),
   tapFeedback: RecordingTapFeedback(),
+  backgroundWarningPermission: FakeBackgroundWarningPermission(),
+  backgroundWarningScheduler: RecordingBackgroundWarningScheduler(),
+  createAppVisibility: FakeAppVisibility.new,
 );
 
 void main() {

@@ -87,6 +87,33 @@ void main() {
     expect(problems, contains(exportProblem));
   });
 
+  test('AC-36 (#141): application imports at most flutter/foundation', () {
+    expectPasses('application/a.dart', 'package:flutter/foundation.dart');
+    expectFails('application/a.dart', 'package:flutter/widgets.dart');
+    expectFails('application/a.dart', 'package:flutter/services.dart');
+    expectFails('application/a.dart', 'package:material_ui/material_ui.dart');
+  });
+
+  test('AC-36 (#141): data wraps Flutter libraries, never material', () {
+    expectPasses('data/a.dart', 'package:flutter/services.dart');
+    expectPasses('data/a.dart', 'package:flutter/widgets.dart');
+    expectFails('data/a.dart', 'package:material_ui/material_ui.dart');
+    expectFails('data/a.dart', 'package:flutter/material.dart');
+  });
+
+  test('AC-36 (#141): only data and app/ use the notification plugin', () {
+    const plugin =
+        'package:flutter_local_notifications/'
+        'flutter_local_notifications.dart';
+    const timezone = 'package:timezone/timezone.dart';
+    for (final folder in ['domain', 'application', 'ui']) {
+      expectFails('$folder/a.dart', plugin);
+      expectFails('$folder/a.dart', timezone);
+    }
+    expectPasses('data/a.dart', plugin);
+    expectPasses('app/a.dart', plugin);
+  });
+
   test('AC-12: single- and double-quoted directives are both parsed', () {
     project.write(
       'lib/ui/a.dart',

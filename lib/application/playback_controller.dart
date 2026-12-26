@@ -14,9 +14,6 @@ import 'package:scaredy_cat/domain/playback_range.dart';
 import 'package:scaredy_cat/domain/progress_span.dart';
 import 'package:scaredy_cat/domain/scare_countdown.dart';
 
-/// Lets a jump scare at 0:00:00 fire on the very first tick.
-const _beforeStart = Duration(microseconds: -1);
-
 /// Plays the selected movie, alerts at each scare, and owns its clock.
 class PlaybackController extends ChangeNotifier {
   PlaybackController({
@@ -38,13 +35,16 @@ class PlaybackController extends ChangeNotifier {
   JumpScareSchedule _schedule = JumpScareSchedule.empty;
   MovieEnd _end = MovieEnd.unknown;
   ProgressSpan _progressSpan = ProgressSpan.empty;
-  Duration _checkedUntil = _beforeStart;
+  Duration _checkedUntil = DueJumpScare.beforeStart;
   bool _hasStarted = false;
   bool _isFinished = false;
 
+  /// Whole seconds, for display. Timing uses [exactElapsed].
   Duration get elapsed => Duration(seconds: _clock.elapsed.inSeconds);
+  Duration get exactElapsed => _clock.elapsed;
   bool get isPlaying => _clock.isRunning;
   bool get hasStarted => _hasStarted;
+  JumpScareSchedule get schedule => _schedule;
 
   PlaybackStatus get status {
     if (_isFinished) return PlaybackStatus.finished;
@@ -120,7 +120,7 @@ class PlaybackController extends ChangeNotifier {
 
   void _resetSession() {
     _clock.reset();
-    _checkedUntil = _beforeStart;
+    _checkedUntil = DueJumpScare.beforeStart;
     _hasStarted = false;
     _isFinished = false;
   }

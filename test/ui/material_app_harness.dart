@@ -3,12 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:scaredy_cat/application/movie_selection.dart';
 import 'package:scaredy_cat/application/playback_controller.dart';
+import 'package:scaredy_cat/domain/background_warning_permission.dart';
 import 'package:scaredy_cat/domain/haptic_device.dart';
 import 'package:scaredy_cat/domain/jump_scare.dart';
 import 'package:scaredy_cat/domain/jump_scare_type.dart';
 import 'package:scaredy_cat/domain/movie.dart';
 import 'package:scaredy_cat/domain/tap_feedback.dart';
 
+import '../fakes/fake_background_warning_permission.dart';
 import '../fakes/fake_playback_clock.dart';
 import '../fakes/recording_haptic_device.dart';
 import '../fakes/recording_jump_scare_alert.dart';
@@ -51,6 +53,9 @@ Future<PlaybackController> pumpInMaterialApp(
         ChangeNotifierProvider.value(value: playback),
         Provider<HapticDevice>.value(value: RecordingHapticDevice()),
         Provider<TapFeedback>.value(value: RecordingTapFeedback()),
+        Provider<BackgroundWarningPermission>.value(
+          value: FakeBackgroundWarningPermission(),
+        ),
       ],
       child: MaterialApp(home: Scaffold(body: child)),
     ),

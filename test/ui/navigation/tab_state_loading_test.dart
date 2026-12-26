@@ -1,0 +1,77 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:scaredy_cat/app/scaredy_cat_app.dart';
+import 'package:scaredy_cat/domain/movie_load_failure.dart';
+import 'package:scaredy_cat/domain/movie_reader.dart';
+import 'package:scaredy_cat/ui/components/movie_list_loading_view.dart';
+import 'package:scaredy_cat/ui/components/movie_load_error_view.dart';
+
+import '../../fakes/fake_app_visibility.dart';
+import '../../fakes/fake_background_warning_permission.dart';
+import '../../fakes/fake_movie_reader.dart';
+import '../../fakes/fake_playback_clock.dart';
+import '../../fakes/pending_movie_reader.dart';
+import '../../fakes/recording_background_warning_scheduler.dart';
+import '../../fakes/recording_haptic_device.dart';
+import '../../fakes/recording_jump_scare_alert.dart';
+import '../../fakes/recording_tap_feedback.dart';
+import '../../fakes/sample_movies.dart';
+import '../../fakes/sequenced_movie_reader.dart';
+import 'tab_state_harness.dart';
+
+Future<void> _pumpApp(WidgetTester tester, MovieReader reader) async {
+  await tester.pumpWidget(
+    ScaredyCatApp(
+      movieReader: reader,
+      createPlaybackClock: FakePlaybackClock.new,
+      jumpScareAlert: RecordingJumpScareAlert(),
+      hapticDevice: RecordingHapticDevice(),
+      tapFeedback: RecordingTapFeedback(),
+      backgroundWarningPermission: FakeBackgroundWarningPermission(),
+      backgroundWarningScheduler: RecordingBackgroundWarningScheduler(),
+      createAppVisibility: FakeAppVisibility.new,
+    ),
+  );
+  await tester.pump();
+}
+
+void main() {
+  testWidgets(
+    'E-6: a load that finishes while About shows is shown on return',
+    (tester) async {
+      final reader = PendingMovieReader();
+      await _pumpApp(tester, reader);
+      expect(find.text(MovieListLoadingView.message), findsOneWidget);
+
+      await tapTab(tester, 'About');
+      reader.complete(SampleMovies.two);
+      await tester.pump();
+      await tapTab(tester, 'Movies');
+
+      expect(find.text(MovieListLoadingView.message), findsNothing);
+      expect(find.text(SampleMovies.haunting.title), findsOneWidget);
+    },
+  );
+
+  testWidgets('E-7: a load that fails while About shows can be retried', (
+    tester,
+  ) async {
+    final pending = PendingMovieReader();
+    final reader = SequencedMovieReader([
+      pending,
+      FakeMovieReader.returning(SampleMovies.two),
+    ]);
+    await _pumpApp(tester, reader);
+
+    await tapTab(tester, 'About');
+    pending.fail(const MovieNetworkFailure());
+    await tester.pump();
+    await tapTab(tester, 'Movies');
+    expect(find.text(MovieLoadErrorView.retryLabel), findsOneWidget);
+
+    await tester.tap(find.text(MovieLoadErrorView.retryLabel));
+    await tester.pumpAndSettle();
+
+    expect(find.text(SampleMovies.haunting.title), findsOneWidget);
+    expect(reader.callCount, 2);
+  });
+}

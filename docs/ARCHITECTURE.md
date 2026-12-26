@@ -89,6 +89,7 @@ lib/
 test/architecture_test.dart enforces the dependency rule and a 150-line limit on every lib/ file; lib/ holds only domain/, data/, application/, ui/, app/ and main.dart, and only app/ and main.dart may import every layer (why: #18).
 
 Screens below the shell open as routes pushed on the root `Navigator`, never by swapping widgets in place, and bottom-navigation tabs are a list of `AppDestination`s, never a `switch` (why: #20).
+Every bottom-navigation tab stays mounted in AppShell's IndexedStack with tickers off while hidden, so switching tabs never loses a tab's state; a tab is built lazily only if its own plan needs it (why: #67).
 
 State holders in `application/` are `ChangeNotifier`s exposed with `provider`, and get their dependencies through constructors (why: #2).
 
@@ -101,6 +102,8 @@ Full-screen loading, error and empty states are built with StatusView, and movie
 The composition root injects a factory for each collaborator a state holder owns and disposes, so a remounted provider never receives a disposed instance (why: #18).
 
 Platform side effects (time, haptics, network, storage) always sit behind a domain interface, so tests can substitute fakes.
+
+Background jump scare warnings go only through BackgroundWarningScheduler, which receives times and never scare data, and are pending only while the app is hidden and playing, so the foreground gets exactly one warning per scare; only LocalNotificationBackgroundWarnings uses the notification plugin (why: #141).
 
 Taps never play a system sound: `AppTheme` turns off `enableFeedback` for every button, list tile and tooltip, widgets whose default overrides the theme set it off themselves, and Android's `MainActivity` mutes view sound effects; only play/pause and adjust-time confirm a tap, through `TapFeedback`, which is lighter than `JumpScareAlert` (why: #111).
 
@@ -118,7 +121,7 @@ Whether a movie is over comes only from `MovieEnd`: its optional runtime, never 
 
 ## System
 
-The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (why: #37). Everything that touches the platform (network, assets, time, haptics) sits behind a domain interface.
+The app is a client only. Movie data comes from `assets/movies.json`, bundled with the app, or from a separate backend when the build sets `BACKEND_URL` (why: #37). Everything that touches the platform (network, assets, time, haptics, notifications) sits behind a domain interface.
 
 ```mermaid
 flowchart LR
@@ -127,6 +130,7 @@ flowchart LR
         app[ScaredyCat<br/>Flutter app]
         bundled[(assets/movies.json<br/>bundled in the app)]
         haptics[[Vibration motor]]
+        notifications[[OS notifications]]
     end
     backend[(Movie backend<br/>separate repo)]
     config{{"BACKEND_URL (optional)<br/>--dart-define at build time"}}
@@ -136,7 +140,9 @@ flowchart LR
     app -- GET /movies over HTTPS --> backend
     backend -- JSON: movies and jump scare times --> app
     app -- vibrates at each jump scare --> haptics
+    app -- schedules warnings while hidden and playing --> notifications
     haptics -. feels it .-> viewer
+    notifications -. buzzes with the screen locked .-> viewer
     config -. configures .-> app
 ```
 
@@ -179,4 +185,4 @@ Shared docs and tests never list every file, class, component, screen or token: 
 
 The `pubspec.yaml` SDK lower bounds (Dart `^3.13.0`, Flutter `>=3.47.0`) match the oldest SDK the dependency graph needs, and they rise only in a dedicated PR because the language version drives formatting and lints (why: #11).
 
-UI code and widget tests import `package:material_ui/material_ui.dart`, never `package:flutter/material.dart`. Non-UI layers import at most `package:flutter/foundation.dart` (why: #9).
+UI code and widget tests import package:material_ui/material_ui.dart, never package:flutter/material.dart. domain/ imports no Flutter, application/ at most package:flutter/foundation.dart, and data/ adapters only the Flutter library they wrap (services, widgets binding), never material_ui (why: #9, #141).

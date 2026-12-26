@@ -8,6 +8,10 @@ abstract final class DueJumpScare {
   /// device wakes from sleep).
   static const lateLimit = Duration(seconds: 1);
 
+  /// The `after` of a check before any other, so a jump scare at 0:00:00
+  /// fires on the very first tick.
+  static const beforeStart = Duration(microseconds: -1);
+
   /// The latest scare with `after < time <= upTo`, or null when there is
   /// none or it is more than [lateLimit] before [upTo].
   static JumpScare? find(
